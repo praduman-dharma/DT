@@ -1,6 +1,6 @@
 <?php
 
-    // Test the endpoint at /15-REST-API/03-fetch-single.php with the documented request body.
+    // Test the endpoint at /15-REST-API/05-update.php with the documented request body.
 
     header('Content-Type: application/json');
     header('Access-Control-Allow-Origin: *');
@@ -18,9 +18,9 @@
 
     include("01-config.php");
     
-    $sql = "UPDATE students set student_name = '{$name}', age = {$age}, city = '{$city}' WHERE id = {$id}";
-    
-    if(mysqli_query($conn,$sql)){
+    $stmt = mysqli_prepare($conn, "UPDATE students set student_name = ?, age = ?, city = ? WHERE id = ?");
+    mysqli_stmt_bind_param($stmt, "sisi", $name, $age, $city, $id);
+    if(mysqli_stmt_execute($stmt)){
         echo json_encode(array("message" => "Student Record Updated.","status" => True));
     } else {
     

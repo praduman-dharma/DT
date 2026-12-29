@@ -49,7 +49,7 @@
             var address = $('input[name=address]').val();
             var formData = {name: name, roll: roll, address: address};
 
-            $.ajax({url: "http://localhost/DT/PHP/Ajax/Form/submit.php", type:'POST', data:"formData", success:function(response)
+            $.ajax({url: "02-submit.php", type:'POST', data: formData, success:function(response)
             {
                 console.log(response);
             }});

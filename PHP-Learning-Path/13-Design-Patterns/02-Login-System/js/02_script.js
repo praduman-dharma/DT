@@ -11,7 +11,7 @@ jQuery('#form').validate({
         gender:{ required:true },
         my_image:{
             required: true,
-            accept:"jpg,png,jpeg,gif",
+            extension:"jpg|jpeg|png",
         },  
         country:{
             required:true,
@@ -35,7 +35,7 @@ jQuery('#form').validate({
             },
         my_image:{
             required: "Select Image",
-            accept: "Only image type jpg/png/jpeg/gif is allowed",
+            extension: "Only image type jpg/png/jpeg is allowed",
         },  
         country:{
             required:"Please select your Country",

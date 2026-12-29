@@ -23,9 +23,9 @@
 
     include("01-config.php");
     
-    $sql = "INSERT INTO students(student_name,age,city) VALUES ('{$name}',{$age},'{$city}')";
-    
-    if(mysqli_query($conn,$sql)){
+    $stmt = mysqli_prepare($conn, "INSERT INTO students(student_name,age,city) VALUES (?,?,?)");
+    mysqli_stmt_bind_param($stmt, "sis", $name, $age, $city);
+    if(mysqli_stmt_execute($stmt)){
         echo json_encode(array("message" => "Student Record Inserted.","status" => True));
     
     } else {

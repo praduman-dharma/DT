@@ -1,4 +1,7 @@
-<?php include "01-database-connection.php"; ?>
+<?php
+require_once "02-functions.php";
+requireRole('manager');
+include "01-database-connection.php"; ?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -27,8 +30,9 @@
     <div class="container">
         <div class="row">
             <div class="col-sm-12">
+                <?php if (isset($_GET['error'])) { echo "<p style='color:red'>" . htmlspecialchars($_GET['error']) . "</p>"; } ?>
                 <?php
-                    $sql = "select * from form where id>1";
+                    $sql = "select * from form where role <> 'admin'";
                     $result = mysqli_query($conn,$sql);
                     if(mysqli_num_rows($result) > 0){ ?>
                         <table class='table'>
@@ -46,14 +50,14 @@
                             <tbody><?php
                                 while($row = mysqli_fetch_assoc($result)){ ?>
                                     <tr>
-                                        <td class="data"><?=$row['id']?></td>
-                                        <td><img src="uploads/<?=$row['image_url']?>"></td>
-                                        <td  class="data"><?=$row['name']?></td>
-                                        <td class="data"><?=$row['email']?></td>
-                                        <td class="data"><?=$row['gender']?></td>
-                                        <td class="data"><?=$row['country']?></td>
+                                        <td class="data"><?=(int)$row['id']?></td>
+                                        <td><img src="uploads/<?=htmlspecialchars((string)$row['image_url'])?>"></td>
+                                        <td  class="data"><?=htmlspecialchars((string)$row['name'])?></td>
+                                        <td class="data"><?=htmlspecialchars((string)$row['email'])?></td>
+                                        <td class="data"><?=htmlspecialchars((string)$row['gender'])?></td>
+                                        <td class="data"><?=htmlspecialchars((string)$row['country'])?></td>
                                         <td class="data"><form action="12-update-manager.php" method="post">
-                                                <input type="hidden" name="id" value="<?=$row['id']?>"><input type="submit" class="btn btn-sm btn-warning" name="edit" value="Edit">
+                                                <input type="hidden" name="id" value="<?=(int)$row['id']?>"><input type="submit" class="btn btn-sm btn-warning" name="edit" value="Edit">
                                             </form></td>
                                     </tr>
                             <?php   }  ?>

@@ -4,9 +4,9 @@
 	 if(empty($_REQUEST['fname']) || empty($_REQUEST['lname']) || empty($_REQUEST['email'])  ){
 		echo "<p style='color:red'>Please,Fill All Fields</p>";
 	 } else {
-	 $fname = $database->sanitize($_POST['fname']);
-	 $lname = $database->sanitize($_POST['lname']);
-	 $email = $database->sanitize($_POST['email']);
+	 $fname = $_POST['fname'];
+	 $lname = $_POST['lname'];
+	 $email = $_POST['email'];
 	 $gender = $_POST['gender'];
 	 $age = $_POST['age'];
 
@@ -71,7 +71,7 @@
 			<label for="input1" class="col-sm-2 control-label">Age</label>
 			<div class="col-sm-10">
 				<select name="age" class="form-control">
-					<option>Select Your Age</option>
+					<option value="0">Select Your Age</option>
 					<option value="20">20</option>
 					<option value="21">21</option>
 					<option value="22">22</option>

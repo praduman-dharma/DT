@@ -1,6 +1,6 @@
 # PHP Learning Path - Comprehensive Training Structure
 
-A progressive PHP learning guide that organizes the examples from the original `PHP` folder by topic and learning order. The path currently contains 177 PHP examples, alongside HTML forms, sample data, and project assets.
+A progressive PHP learning guide that organizes the examples from the original `PHP` folder by topic and learning order. The path currently contains 194 PHP examples, alongside HTML forms, sample data, and project assets.
 
 ## 📚 Complete Learning Structure (15 Modules)
 
@@ -34,7 +34,7 @@ Working with databases and permanent data storage.
 ### **Phase 5: Advanced Patterns & Architectures**
 Industrial-strength PHP development.
 
-- **12-Advanced-Features/** — OOP CRUD and image management
+- **12-Advanced-Features/** — OOP CRUD, image upload, and CRUD with images
 - **13-Design-Patterns/** — MVC architecture and complete login system
 - **14-AJAX/** — Asynchronous web requests
 - **15-REST-API/** — RESTful API development
@@ -75,9 +75,9 @@ Industrial-strength PHP development.
 ### Week 6-7: Database & CRUD
 ```
 09-Database-Integration/
-    └─ 01 → 02 → 03 → 04 (in order)
+    └─ 01 (Setup) → 02 (Basics) → 03 (CRUD)
 07-Form-Processing/
-    └─ 02 (File Upload)
+    └─ 01 (Basic Forms) → 02 (File Upload) → 03 (Validation)
 ```
 
 ### Week 8: Advanced Topics
@@ -85,7 +85,7 @@ Industrial-strength PHP development.
 08-Regular-Expressions/
 11-Email-Functionality/
 12-Advanced-Features/
-    └─ 01 (OOP CRUD) → 02 (Image Upload)
+    └─ 01 (OOP CRUD) → 02 (Image Upload) → 03 (CRUD with Image)
 ```
 
 ### Week 9-10: Professional Development
@@ -124,7 +124,7 @@ Industrial-strength PHP development.
 
 1. **Start with 01-Fundamentals/** if you're new to PHP
 2. **Follow the numbered prefixes** within each folder
-3. **Read files in numerical order** (01_ → 02_ → 03_, etc.)
+3. **Read files in numerical order** (01- → 02- → 03-, etc.)
 4. **Run examples locally** to see PHP in action
 5. **Modify and experiment** with the code
 
@@ -154,19 +154,37 @@ Industrial-strength PHP development.
 ## 🔍 File Naming Convention
 
 Files follow a **numbered prefix system** for easy sequencing:
-- `01_filename.php` — First file to read in that section
-- `02_filename.php` — Second file
+- `01-filename.php` — First file to read in that section
+- `02-filename.php` — Second file
 - Numbers indicate learning sequence **within the same folder**
 
 ---
 
 ## ⚡ Prerequisites
 
-- **PHP 7.0+** installed and configured
+- **PHP 7.4+** installed and configured
 - **Local server** (XAMPP, WAMP, LAMP, or similar)
-- **MySQL/MariaDB** for database chapters (09+)
+- **MySQL/MariaDB** for modules 09, 12, 13, 14 and 15
 - **Text editor or IDE** (VS Code, PhpStorm, etc.)
 - Basic HTML/CSS knowledge
+
+### Database Setup
+
+Import `setup.sql` once before module 09. It creates every database and table that the examples use, and does not change tables you already have.
+
+```bash
+mysql -u root -p < setup.sql
+```
+
+The examples connect as `root` with an empty password. If your MySQL uses a password, change it in the connection lines.
+
+### Run the Examples
+
+```bash
+php -S localhost:8000
+```
+
+Start this in the `PHP-Learning-Path` folder and open, for example, `http://localhost:8000/01-Fundamentals/01-Getting-Started/01-hello-world.php`.
 
 ---
 
@@ -189,7 +207,7 @@ Files follow a **numbered prefix system** for easy sequencing:
 
 ## 📖 Content Summary
 
-- **177 PHP examples** organized by topic
+- **194 PHP examples** organized by topic
 - **15 progressive modules** from basics to REST APIs
 - **Real-world examples** including login systems and CRUD apps
 - **Database integration** with MySQL
@@ -218,6 +236,8 @@ By completing this path, you'll master:
 ```
 PHP-Learning-Path/
 │
+├── setup.sql
+│
 ├── 01-Fundamentals/
 │   ├── 01-Getting-Started/
 │   ├── 02-Variables-and-Data-Types/
@@ -231,6 +251,9 @@ PHP-Learning-Path/
 │   └── 02-Arrays/
 │
 ├── 03-Functions/
+│   ├── 01-Basic-Functions/
+│   ├── 02-Advanced-Functions/
+│   └── 03-Scope-and-Globals/
 │
 ├── 04-HTML-and-Forms/
 │   ├── 01-HTML-Integration/
@@ -244,18 +267,19 @@ PHP-Learning-Path/
 │   └── 05-File-Inclusion/
 │
 ├── 06-File-Handling/
+│   └── sample-files/
 │
 ├── 07-Form-Processing/
 │   ├── 01-Basic-Forms/
-│   └── 02-File-Upload/
+│   ├── 02-File-Upload/
+│   └── 03-Form-Validation/
 │
 ├── 08-Regular-Expressions/
 │
 ├── 09-Database-Integration/
-│   ├── 01-Database-Basics/
-│   ├── 02-CRUD-Operations/
-│   ├── 03-Database-Scripts/
-│   └── 04-Table-Management/
+│   ├── 01-Database-Setup/
+│   ├── 02-Database-Basics/
+│   └── 03-CRUD-Operations/
 │
 ├── 10-Sessions-and-Cookies/
 │   ├── 01-Cookies/
@@ -265,7 +289,8 @@ PHP-Learning-Path/
 │
 ├── 12-Advanced-Features/
 │   ├── 01-OOP-CRUD/
-│   └── 02-Image-Upload/
+│   ├── 02-Image-Upload/
+│   └── 03-CRUD-with-Image/
 │
 ├── 13-Design-Patterns/
 │   ├── 01-MVC-Pattern/

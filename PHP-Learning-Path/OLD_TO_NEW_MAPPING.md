@@ -82,6 +82,7 @@ The original files were renamed and reorganized for better learning progression.
 | `PHP/PHP/PhpBasic/PhpBasic1/27_Array_Operator.php` | `08-array-operators.php` | Array operators (union, etc.) |
 | `PHP/PHP/PhpBasic/PhpBasic1/28_MultidimensionalArray.php` | `09-multidimensional-arrays.php` | Multidimensional arrays |
 | `PHP/PHP/PhpBasic/PhpBasic1/29_MultidimensionWithLoop.php` | `10-multidimensional-iteration.php` | Looping through nested arrays |
+| `PHP/PHP/PhpBasic/PhpBasic1/20_Arrow_Operator.php` | `11-double-arrow-operator.php` | The => operator in arrays |
 
 ---
 
@@ -99,7 +100,7 @@ The original files were renamed and reorganized for better learning progression.
 | Original File | New File | Purpose |
 |---|---|---|
 | `PHP/PHP/PhpBasic/PhpBasic1/43_Anonymous_function.php` | `01-anonymous-functions.php` | Closures and anonymous functions |
-| `PHP/PHP/PhpBasic/PhpBasic1/20_Arrow_Operator.php` | `02-arrow-functions.php` | Arrow function syntax (PHP 7.4+) |
+| (new) | `02-arrow-functions.php` | Arrow functions, fn() => (PHP 7.4+) |
 | `PHP/PHP/PhpBasic/PhpBasic1/42_Recursive_function.php` | `03-recursive-functions.php` | Functions calling themselves |
 | `PHP/PHP/PhpBasic/PhpBasic1/40_Variable_Function.php` | `04-variable-functions.php` | Dynamic function calls |
 | `PHP/PHP/PhpBasic/PhpBasic1/41_NestingOf_Function.php` | `05-nested-functions.php` | Functions within functions |
@@ -127,31 +128,32 @@ The original files were renamed and reorganized for better learning progression.
 | Original File | New File | Purpose |
 |---|---|---|
 | `PHP/PHP/PhpBasic/PhpBasic2/03_Form.html` | `01-basic-form.html` | Basic HTML form |
-| `PHP/PHP/PhpBasic/PhpBasic2/03_Form_Sub.php` | `02-form-submission.php` | Process form submission |
-| `PHP/PHP/PhpBasic/PhpBasic2/04_index.html` | `03-form-input.html` | Form input fields |
-| `PHP/PHP/PhpBasic/PhpBasic2/04_testphp.php` | `04-input-processing.php` | Process input data |
-| `PHP/PHP/PhpBasic/PhpBasic2/05_index.html` | `05-form-data.html` | Form data example |
-| `PHP/PHP/PhpBasic/PhpBasic2/05_textphp.php` | `06-data-handling.php` | Process form data |
-| `PHP/PHP/PhpBasic/PhpBasic2/06_isset_function.php` | `07-isset-validation.php` | Check submitted values |
-| `PHP/PHP/PhpBasic/PhpBasic2/07_index.html` | `08-form-elements.html` | Form elements |
-| `PHP/PHP/PhpBasic/PhpBasic2/07_index.php` | `09-element-processing.php` | Process form elements |
-| `PHP/PHP/PhpBasic/PhpBasic2/08_index.html` | `10-checkbox-form.html` | Checkbox form |
-| `PHP/PHP/PhpBasic/PhpBasic2/08_index.php` | `11-checkbox-processing.php` | Process checkboxes |
-| `PHP/PHP/PhpBasic/PhpBasic2/09_index.html` | `12-radio-form.html` | Radio button form |
-| `PHP/PHP/PhpBasic/PhpBasic2/09_index.php` | `13-radio-processing.php` | Process radio buttons |
-| `PHP/PHP/PhpBasic/PhpBasic2/10_index.html` | `14-complex-form.html` | Complex form |
-| `PHP/PHP/PhpBasic/PhpBasic2/10_index.php` | `15-complex-processing.php` | Process complex form |
-| `PHP/PHP/PhpBasic/PhpBasic2/11_index.html` | `16-validation-form.html` | Validation form |
-| `PHP/PHP/PhpBasic/PhpBasic2/11_index.php` | `17-validation-logic.php` | Validate submitted form |
-| `PHP/PHP/PhpBasic/PhpBasic2/12_index.html` | `18-security-form.html` | Security form |
-| `PHP/PHP/PhpBasic/PhpBasic2/12_index.php` | `19-security-validation.php` | Validate security-related input |
-| `PHP/PHP/PhpBasic/PhpBasic2/13_index.html` | `20-user-form.html` | User form |
-| `PHP/PHP/PhpBasic/PhpBasic2/13_index.php` | `21-user-processing.php` | Process user form |
-| `PHP/PHP/PhpBasic/PhpBasic2/14_index.php` | `22-advanced-form.php` | Advanced form example |
-| `PHP/PHP/PhpBasic/PhpBasic2/15_index.php` | `23-form-patterns.php` | Form patterns |
-| `PHP/PHP/PhpBasic/PhpBasic2/16_Practice.html` | `24-practice-form.html` | Practice form |
-| `PHP/PHP/PhpBasic/PhpBasic2/16_practice.php` | `25-practice-processing.php` | Process practice form |
-| `PHP/PHP/PhpBasic/PhpBasic2/17_practice.php` | `26-practice-advanced.php` | Advanced practice |
+| `PHP/PHP/PhpBasic/PhpBasic2/03_Form_Sub.php` | `02-form-submission.php` | Read submitted data with $_GET, $_POST and $_REQUEST |
+| `PHP/PHP/PhpBasic/PhpBasic2/04_index.html` | `03-text-field-form.html` | Text field |
+| `PHP/PHP/PhpBasic/PhpBasic2/04_testphp.php` | `04-text-field-processing.php` | Read a text field |
+| `PHP/PHP/PhpBasic/PhpBasic2/05_index.html` | `05-password-form.html` | Password field |
+| `PHP/PHP/PhpBasic/PhpBasic2/05_textphp.php` | `06-password-processing.php` | Check a password; mix HTML and PHP in if/else |
+| `PHP/PHP/PhpBasic/PhpBasic2/06_isset_function.php` | `07-isset-validation.php` | Check whether a variable is set with isset() |
+| `PHP/PHP/PhpBasic/PhpBasic2/07_index.html` | `08-checkbox-form.html` | Checkboxes |
+| `PHP/PHP/PhpBasic/PhpBasic2/07_index.php` | `09-checkbox-processing.php` | Read checkboxes |
+| `PHP/PHP/PhpBasic/PhpBasic2/08_index.html` | `10-radio-form.html` | Radio buttons |
+| `PHP/PHP/PhpBasic/PhpBasic2/08_index.php` | `11-radio-processing.php` | Read a radio button |
+| `PHP/PHP/PhpBasic/PhpBasic2/09_index.html` | `12-listbox-form.html` | Listbox with multiple selection |
+| `PHP/PHP/PhpBasic/PhpBasic2/09_index.php` | `13-listbox-processing.php` | Loop over the selected values |
+| `PHP/PHP/PhpBasic/PhpBasic2/10_index.html` | `14-textarea-form.html` | Textarea |
+| `PHP/PHP/PhpBasic/PhpBasic2/10_index.php` | `15-textarea-processing.php` | Show line breaks with str_replace() |
+| `PHP/PHP/PhpBasic/PhpBasic2/11_index.html` | `16-date-form.html` | Date input |
+| `PHP/PHP/PhpBasic/PhpBasic2/11_index.php` | `17-date-processing.php` | Format a date with date() and strtotime() |
+| `PHP/PHP/PhpBasic/PhpBasic2/12_index.html` | `18-file-upload-form.html` | File input and enctype |
+| `PHP/PHP/PhpBasic/PhpBasic2/12_index.php` | `19-file-upload-processing.php` | Save an upload with $_FILES and move_uploaded_file() |
+| `PHP/PHP/PhpBasic/PhpBasic2/13_index.html` | `20-multi-field-form.html` | Form with several fields |
+| `PHP/PHP/PhpBasic/PhpBasic2/13_index.php` | `21-multi-field-processing.php` | Loop over all submitted data |
+| `PHP/PHP/PhpBasic/PhpBasic2/14_index.php` | `22-same-page-form.php` | Show and process a form on the same page |
+| `PHP/PHP/PhpBasic/PhpBasic2/15_index.php` | `23-username-validation.php` | Check the length of a username |
+| `PHP/PHP/PhpBasic/PhpBasic2/16_Practice.html` | `24-practice-login-form.html` | Practice: login form |
+| `PHP/PHP/PhpBasic/PhpBasic2/16_practice.php` | `25-practice-login-processing.php` | Practice: process the login form |
+| `PHP/PHP/PhpBasic/PhpBasic2/17_practice.php` | `26-practice-same-page-date.php` | Practice: date form on the same page |
+| `PHP/PHP/PhpBasic/PhpBasic2/images/` | `images/` | Upload folder for `19-file-upload-processing.php` |
 
 ---
 
@@ -164,11 +166,16 @@ The original files were renamed and reorganized for better learning progression.
 | `PHP/PHP/PhpBasic/PhpBasic3/02_this_Keyword.php` | `02-this-keyword.php` | Reference $this in classes |
 | `PHP/PHP/PhpBasic/PhpBasic3/03_Constructor.php` | `03-constructors.php` | Constructor methods |
 | `PHP/PHP/PhpBasic/PhpBasic3/04_Destructor.php` | `04-destructors.php` | Destructor methods |
+| `PHP/PHP/PhpAdvance/Oops/Basic/01_Class&Object.php` | `05-getters-and-setters.php` | Set and read properties through methods; instanceof |
+| `PHP/PHP/PhpAdvance/Oops/Basic/02_Constructor.php` | `06-constructor-with-properties.php` | Set several properties in the constructor |
+| `PHP/PHP/PhpAdvance/Oops/Basic/03_Destructor.php` | `07-destructor-order.php` | See when the destructor runs |
 
 ### 02-Inheritance/
 | Original File | New File | Purpose |
 |---|---|---|
 | `PHP/PHP/PhpBasic/PhpBasic3/05_inheritance.php` | `01-inheritance-basics.php` | Extend parent classes |
+| `PHP/PHP/PhpBasic/PhpBasic3/06_index.php` | `02-multiple-child-classes.php` | Several child classes of one parent |
+| `PHP/PHP/PhpBasic/PhpBasic3/07_index.php` | `03-parent-constructor.php` | Call the parent constructor with parent::__construct() |
 
 ### 03-Access-Modifiers/
 | Original File | New File | Purpose |
@@ -176,6 +183,7 @@ The original files were renamed and reorganized for better learning progression.
 | `PHP/PHP/PhpBasic/PhpBasic3/08_public.php` | `01-public-modifier.php` | Public access modifier |
 | `PHP/PHP/PhpBasic/PhpBasic3/09_private.php` | `02-private-modifier.php` | Private access modifier |
 | `PHP/PHP/PhpBasic/PhpBasic3/10_protected.php` | `03-protected-modifier.php` | Protected access modifier |
+| `PHP/PHP/PhpBasic/PhpBasic3/11_index.php` | `04-private-constructor.php` | A private constructor blocks "new" from outside |
 
 ### 04-Advanced-OOP/
 | Original File | New File | Purpose |
@@ -183,9 +191,14 @@ The original files were renamed and reorganized for better learning progression.
 | `PHP/PHP/PhpBasic/PhpBasic3/12_Static.php` | `01-static-members.php` | Static properties and methods |
 | `PHP/PHP/PhpBasic/PhpBasic3/14_Abstraction.php` | `02-abstract-classes.php` | Abstract classes |
 | `PHP/PHP/PhpBasic/PhpBasic3/15_Const.php` | `03-class-constants.php` | Class constants |
-| `PHP/PHP/PhpBasic/PhpBasic3/16_interface_*.php` | `04-08-interfaces-*.php` | Interface definitions and implementations |
+| `PHP/PHP/PhpBasic/PhpBasic3/16_interface_1.php` | `04-interfaces-basics.php` | Define an interface |
+| `PHP/PHP/PhpBasic/PhpBasic3/16_interface_2.php` | `05-interfaces-implementation.php` | Implement one interface |
+| `PHP/PHP/PhpBasic/PhpBasic3/16_interface_3.php` | `06-interfaces-advanced.php` | Implement several interfaces |
+| `PHP/PHP/PhpBasic/PhpBasic3/16_interface_4.php` | `07-interfaces-multiple.php` | extends and implements together |
+| `PHP/PHP/PhpBasic/PhpBasic3/16_interface_5.php` | `08-interfaces-complete.php` | extends with several interfaces |
 | `PHP/PHP/PhpBasic/PhpBasic3/17_Overriding.php` | `09-method-overriding.php` | Override parent methods |
 | `PHP/PHP/PhpBasic/PhpBasic3/18_final .php` | `10-final-classes-methods.php` | Final classes and methods |
+| `PHP/PHP/PhpBasic/PhpBasic3/13_index.php` | `11-static-with-inheritance.php` | Use a static property of the parent class |
 
 ### 05-File-Inclusion/
 | Original File | New File | Purpose |
@@ -222,20 +235,32 @@ The original files were renamed and reorganized for better learning progression.
 | `PHP/PHP/PhpAdvance/Form/02_isset_function.php` | `05-isset-validation.php` | Validate submitted values |
 | `PHP/PHP/PhpAdvance/Form/03_Radio.html` | `06-radio-form.html` | Radio button form |
 | `PHP/PHP/PhpAdvance/Form/03_Radio.php` | `07-radio-processing.php` | Process radio button form |
+| `PHP/PHP/PhpAdvance/Form/05_form.html` | `08-multi-field-form.html` | Form with several fields and a listbox |
+| `PHP/PHP/PhpAdvance/Form/05_form.php` | `09-multi-field-processing.php` | Loop over all submitted data |
+| `PHP/PHP/PhpAdvance/Form/06_RetriveData.php` | `10-same-page-form.php` | Show and process a form on the same page |
+| `PHP/PHP/PhpAdvance/Form/07_registration_form2.php` | `11-user-registration.php` | Registration with accepted terms |
 
 ### 02-File-Upload/
 | Original File | New File | Purpose |
 |---|---|---|
 | `PHP/PHP/PhpAdvance/Form/04_files.html` | `01-file-upload-form.html` | File upload form |
-| `PHP/PHP/PhpAdvance/Form/04_files.php` | `02-file-upload.php` | Handle file uploads |
-| `PHP/PHP/PhpAdvance/Form/05_form.html` | `03-advanced-upload-form.html` | Advanced upload form |
-| `PHP/PHP/PhpAdvance/Form/05_form.php` | `04-advanced-upload.php` | Process advanced upload form |
-| `PHP/PHP/PhpAdvance/Form/06_RetriveData.php` | `05-retrieve-uploaded.php` | Retrieve uploaded data |
-| `PHP/PHP/PhpAdvance/Form/07_registration_form2.php` | `06-user-registration.php` | Registration form |
-| `PHP/PHP/PhpAdvance/Form/08_image.php` | `07-image-upload.php` | Image upload example |
-| Images folder | `images/` | Sample images for upload |
+| `PHP/PHP/PhpAdvance/Form/04_files.php` | `02-file-upload.php` | Save the uploaded file |
+| `PHP/PHP/PhpAdvance/Form/08_image.php` | `03-image-upload.php` | Upload an image on the same page |
+| `PHP/PHP/PhpAdvance/Form/images/` | `images/` | Sample images and upload folder |
 
-No separate form-validation source files exist under `PhpAdvance/Form`; form validation examples from `PhpBasic2` remain in `04-HTML-and-Forms/02-Form-Handling`.
+### 03-Form-Validation/
+| Original File | New File | Purpose |
+|---|---|---|
+| `PHP/PHP/PhpBasic/PhpBasic5/Form/01_index.php` | `01-registration-form.php` | Registration form with different input types |
+| `PHP/PHP/PhpBasic/PhpBasic5/Form/02_index.php` | `02-registration-processing.php` | Read the registration form |
+| `PHP/PHP/PhpBasic/PhpBasic5/Form/04_index.php` | `03-email-validation.php` | Validate an email with filter_var() |
+| `PHP/PHP/PhpBasic/PhpBasic5/Form/form-validation.php` | `04-form-validation.php` | Validate name, email and password (regex) |
+| `PHP/PHP/PhpBasic/PhpBasic5/Form/05_index.php` | `05-registration-validation.php` | Validate every field of a registration form |
+| `PHP/PHP/PhpBasic/PhpBasic5/Form/07_index.php` | `06-registration-with-cookies.php` | Same form, values stored in cookies |
+| `PHP/PHP/PhpBasic/PhpBasic5/Form/style.css` | `style.css` | Styles for 05 and 06 |
+
+`06_BackupOf_05.php` (05 without styles) and `08_backupOf-07.php` (a copy of 07) are omitted.
+`PHP/Form.rar` is also omitted: it holds only `05_index.php` and `style.css`, which are both listed above.
 
 ---
 
@@ -249,37 +274,33 @@ No separate form-validation source files exist under `PhpAdvance/Form`; form val
 
 ## 09-Database-Integration
 
-### 01-Database-Basics/
+### 01-Database-Setup/
 | Original File | New File | Purpose |
 |---|---|---|
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/01_index.php` | `01-connection.php` | Database connection |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/02_insert.php` | `02-basic-insert.php` | Basic insert operations |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/03_insert.php` | `03-insert-advanced.php` | Advanced insert |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/04_insert_and_Retrieve.php` | `04-insert-and-retrieve.php` | Insert and retrieve data |
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/11_Create_database.php` | `01-create-database.php` | Create a database |
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/12_Create_Table.php` | `02-create-table.php` | Create a table |
 
-### 02-CRUD-Operations/
+### 02-Database-Basics/
 | Original File | New File | Purpose |
 |---|---|---|
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/05_delete.php` | `01-delete-basic.php` | Delete records |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/06_delete.php` | `02-delete-advanced.php` | Advanced delete |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/07_update.php` | `03-update-basic.php` | Basic update |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/08_update.php` | `04-update-advanced.php` | Advanced update |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/09_backup.php` | `05-backup-restore.php` | Backup and restore |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/09_crud.php` | `06-crud-operations.php` | CRUD operations |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/10_crud.php` | `07-crud-complete.php` | Complete CRUD example |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/11_crud.php` | `08-crud-advanced.php` | Advanced CRUD example |
-| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/12_update.php` | `09-update-operations.php` | Update operations |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/01_index.php` | `01-connection.php` | Connect to the database and read rows |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/02_insert.php` | `02-basic-insert.php` | Insert a fixed row |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/03_insert.php` | `03-insert-advanced.php` | Insert form data with a prepared statement |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/04_insert_and_Retrieve.php` | `04-insert-and-retrieve.php` | Insert and show data on one page |
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/12_Practice.php` | `05-practice-select.php` | Practice: select data |
 
-### 03-Database-Scripts/
+### 03-CRUD-Operations/
 | Original File | New File | Purpose |
 |---|---|---|
-| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/11_Create_database.php` | `01-create-database.php` | Create database |
-
-### 04-Table-Management/
-| Original File | New File | Purpose |
-|---|---|---|
-| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/12_Create_Table.php` | `01-create-table.php` | Create tables |
-| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/12_Practice.php` | `02-practice-exercises.php` | Practice |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/05_delete.php` | `01-delete-basic.php` | Delete a fixed row |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/06_delete.php` | `02-delete-advanced.php` | Delete with a button in each row |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/07_update.php` | `03-update-basic.php` | Update a fixed row |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/08_update.php` | `04-update-advanced.php` | Edit a row in a form |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/09_backup.php` | `05-insert-and-delete.php` | Insert and delete on one page (first version) |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/09_crud.php` | `06-crud-operations.php` | Insert and delete on one page (cleaned up) |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/10_crud.php` | `07-crud-complete.php` | Update and delete on one page |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/11_crud.php` | `08-crud-advanced.php` | Full CRUD, with editing on a separate page |
+| `PHP/PHP/PhpBasic/PhpBasic5/PhpMySql/12_update.php` | `09-update-operations.php` | Edit page for 08-crud-advanced.php |
 
 ---
 
@@ -298,7 +319,9 @@ No separate form-validation source files exist under `PhpAdvance/Form`; form val
 | `PHP/PHP/PhpBasic/PhpBasic5/Session/02_index.php` | `02-storing-session-data.php` | Store session data |
 | `PHP/PHP/PhpBasic/PhpBasic5/Session/03_index.php` | `03-accessing-sessions.php` | Access session data |
 | `PHP/PHP/PhpBasic/PhpBasic5/Session/04_index.php` | `04-destroying-sessions.php` | Destroy sessions |
-| Login folder | `Login/01-03-*` | Login system examples |
+| `PHP/PHP/PhpBasic/PhpBasic5/Session/Login/login.php` | `Login/01-login.php` | Login form |
+| `PHP/PHP/PhpBasic/PhpBasic5/Session/Login/homepage.php` | `Login/02-homepage.php` | Page for logged-in users |
+| `PHP/PHP/PhpBasic/PhpBasic5/Session/Login/logout.php` | `Login/03-logout.php` | Log out |
 
 ---
 
@@ -306,9 +329,9 @@ No separate form-validation source files exist under `PhpAdvance/Form`; form val
 
 | Original File | New File | Purpose |
 |---|---|---|
-| `PHP/PHP/PhpBasic/PhpBasic5/Mail/01_index.php` | `01-basic-email.php` | Send basic emails |
-| `PHP/PHP/PhpBasic/PhpBasic5/Mail/02_index.php` | `02-html-email.php` | Send HTML emails |
-| `PHP/PHP/PhpBasic/PhpBasic5/Mail/03_mail.php` | `03-advanced-email.php` | Advanced email features |
+| `PHP/PHP/PhpBasic/PhpBasic5/Mail/01_index.php` | `01-basic-email.php` | Send a simple email with mail() |
+| `PHP/PHP/PhpBasic/PhpBasic5/Mail/02_index.php` | `02-email-with-headers.php` | Add From and CC headers; how to send HTML |
+| `PHP/PHP/PhpBasic/PhpBasic5/Mail/03_mail.php` | `03-email-status-check.php` | Check the return value of mail() |
 
 ---
 
@@ -331,6 +354,19 @@ No separate form-validation source files exist under `PhpAdvance/Form`; form val
 | `PHP/PHP/PhpAdvance/upload-image/upload.php` | `03-upload.php` | Upload handler |
 | `PHP/PHP/PhpAdvance/upload-image/view.php` | `04-view.php` | View uploads |
 | Uploads folder | `uploads/` | Uploaded images |
+
+### 03-CRUD-with-Image/
+| Original File | New File | Purpose |
+|---|---|---|
+| `PHP/PHP/PhpAdvance/CRUD/db_conn.php` | `01-database-connection.php` | Database connection |
+| `PHP/PHP/PhpAdvance/CRUD/index.php` | `02-index.php` | Form with an image field |
+| `PHP/PHP/PhpAdvance/CRUD/upload.php` | `03-upload.php` | Save the image and the row |
+| `PHP/PHP/PhpAdvance/CRUD/view.php` | `04-view.php` | List and delete rows |
+| `PHP/PHP/PhpAdvance/CRUD/01_update.php` | `05-update.php` | Edit a row and replace its image |
+| `PHP/PHP/PhpAdvance/CRUD/update.php` | `06-update-text-only.php` | Edit a row and keep its image |
+| `PHP/PHP/PhpAdvance/CRUD/uploads/` | `uploads/` | Uploaded images |
+
+`backupOfview.php` is omitted. It is `view.php` with a different edit link; `04-view.php` now has both links.
 
 ---
 
@@ -394,10 +430,40 @@ No separate form-validation source files exist under `PhpAdvance/Form`; form val
 
 | Original File | New File | Purpose |
 |---|---|---|
-| `PHP/php_training.md` | `Reference/php_training.md` | Training guide |
-| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/*` | `GSPHPTutorial/` | Additional tutorials |
+| `PHP/php_training.md` | `php_training.md` | Training guide |
 
-The empty source `GSPHPTutorial/style.css` is omitted from the learning path.
+### GSPHPTutorial/
+| Original File | New File | Purpose |
+|---|---|---|
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/01_index.php` | `01-connect-and-select.php` | Connect and select rows |
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/02_index.php` | `02-display-in-table.php` | Show rows in an HTML table |
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/03_index.php` | `03-empty-result.php` | Handle a query without results |
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/04_insert_data.php` | `04-insert-data.php` | Insert a fixed row |
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/05_insert_Data.php` | `05-insert-advanced.php` | Insert form data |
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/06_Retrieve_and_insert.php` | `06-retrieve-insert.php` | Insert and show data on one page |
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/07_Delete_Data.php` | `07-delete-data.php` | Delete a fixed row |
+| `PHP/PHP/PhpBasic/PhpBasic4/GSPHPTutorial/08_Delete_Data.php` | `08-delete-advanced.php` | Delete with a button in each row |
+
+`11_Create_database.php`, `12_Create_Table.php` and `12_Practice.php` are in `09-Database-Integration`.
+The empty `style.css` is omitted.
+
+---
+
+## New files
+
+| New File | Purpose |
+|---|---|
+| `setup.sql` | Creates all databases and tables used by the examples |
+| `03-Functions/02-Advanced-Functions/02-arrow-functions.php` | Arrow function examples |
+
+## Changes in the code
+
+The examples follow the originals, with these corrections:
+
+- Paths, links and redirects use the new file names.
+- SQL with user input uses prepared statements, and output is escaped with `htmlspecialchars()` in the database modules.
+- The login system stores password hashes and checks the role on every page.
+- Errors in the originals were fixed, for example a class declared twice and a call to a function that does not exist.
 
 ---
 
@@ -405,7 +471,7 @@ The empty source `GSPHPTutorial/style.css` is omitted from the learning path.
 
 | Aspect | Change |
 |--------|--------|
-| **Naming** | Removed old prefix style (01_, 33_, etc.) → New style (01-, 02-, etc.) |
+| **Naming** | Removed old prefix style (`01_`, `33_`) → New style (`01-`, `02-`) |
 | **Structure** | Flat files → Organized into logical subfolders |
 | **Grouping** | Mixed file types → Related files grouped together |
 | **Documentation** | Minimal → README files in each module |

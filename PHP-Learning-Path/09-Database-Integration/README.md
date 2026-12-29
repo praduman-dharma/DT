@@ -3,39 +3,38 @@
 ## Overview
 Master database operations with MySQL/MariaDB. Learn to store, retrieve, update, and delete data - the foundation of web applications.
 
+## Before You Start
+Import [`setup.sql`](../setup.sql) once. It creates the databases and tables:
+
+```bash
+mysql -u root -p < setup.sql
+```
+
+On PHP 8.1 and later a failed query stops the script with an exception, so messages such as "Unable to insert" in an `else` block appear only on older versions.
+
 ## Learning Path
 
-### 01-Database-Basics/
-Start with fundamental database operations.
+### 01-Database-Setup/
+- **01-create-database.php** — Create a database
+- **02-create-table.php** — Create a table
 
-- **01-connection.php** — Connect to MySQL database
-- **02-basic-insert.php** — Insert single records
-- **03-insert-advanced.php** — Complex insertions
-- **04-insert-and-retrieve.php** — Insert and read back data
+### 02-Database-Basics/
+- **01-connection.php** — Connect to the database and read rows
+- **02-basic-insert.php** — Insert a fixed row
+- **03-insert-advanced.php** — Insert form data with a prepared statement
+- **04-insert-and-retrieve.php** — Insert and show data on one page
+- **05-practice-select.php** — Practice: select data
 
-### 02-CRUD-Operations/
-Master Create, Read, Update, Delete operations.
-
-- **01-delete-basic.php** — Delete records
-- **02-delete-advanced.php** — Conditional deletion
-- **03-update-basic.php** — Update single records
-- **04-update-advanced.php** — Complex updates
-- **05-backup-restore.php** — Data backup operations
-- **06-crud-operations.php** — Complete CRUD example
-- **07-crud-complete.php** — Full CRUD implementation
-- **08-crud-advanced.php** — Advanced patterns
-- **09-update-operations.php** — Update techniques
-
-### 03-Database-Scripts/
-Set up and initialize databases.
-
-- **01-create-database.php** — Create databases programmatically
-
-### 04-Table-Management/
-Create and manage tables.
-
-- **01-create-table.php** — Define table structure
-- **02-practice-exercises.php** — Practical exercises
+### 03-CRUD-Operations/
+- **01-delete-basic.php** — Delete a fixed row
+- **02-delete-advanced.php** — Delete with a button in each row
+- **03-update-basic.php** — Update a fixed row
+- **04-update-advanced.php** — Edit a row in a form
+- **05-insert-and-delete.php** — Insert and delete on one page (first version)
+- **06-crud-operations.php** — Insert and delete on one page (cleaned up)
+- **07-crud-complete.php** — Update and delete on one page
+- **08-crud-advanced.php** — Full CRUD, with editing on a separate page
+- **09-update-operations.php** — Edit page for 08-crud-advanced.php
 
 ## Key Concepts
 
@@ -48,8 +47,8 @@ Create and manage tables.
 
 ## Database Design
 
-```php
-// Create a users table
+```sql
+-- Create a users table
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -58,7 +57,7 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-// Create a posts table with foreign key
+-- Create a posts table with foreign key
 CREATE TABLE posts (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -98,8 +97,14 @@ $sql = "DELETE FROM users WHERE id = 1";
 // Connect to database
 $conn = new mysqli("localhost", "user", "password", "database");
 
-// Execute query
-$result = $conn->query($sql);
+// Query without user input
+$result = $conn->query("SELECT * FROM users");
+
+// Query with user input: always a prepared statement
+$stmt = $conn->prepare("SELECT * FROM users WHERE id = ?");
+$stmt->bind_param("i", $_GET['id']);
+$stmt->execute();
+$result = $stmt->get_result();
 
 // Fetch results
 while ($row = $result->fetch_assoc()) {

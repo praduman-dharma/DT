@@ -14,12 +14,13 @@
 
     // sql to Delete
     if(isset($_REQUEST['delete'])){
-        $sql = "DELETE FROM student where id = {$_REQUEST['id']}";
-        if(mysqli_query($conn,$sql)){
+        $stmt = mysqli_prepare($conn, "DELETE FROM student where id = ?");
+        mysqli_stmt_bind_param($stmt, "i", $_REQUEST['id']);
+        if(mysqli_stmt_execute($stmt)){
             echo "Record Deleted";
         } 
         else {
-            "Error Unable to Delete";
+            echo "Error Unable to Delete";
         }
     }
 
@@ -59,9 +60,9 @@
                                 while($row = mysqli_fetch_assoc($result)){
                                     echo "<tr>";
                                         echo "<td>" . $row["id"] . "</td>";
-                                        echo "<td>" . $row["name"] . "</td>";
-                                        echo "<td>" . $row["roll"] . "</td>";
-                                        echo "<td>" . $row["address"] . "</td>";
+                                        echo "<td>" . htmlspecialchars((string)$row["name"]) . "</td>";
+                                        echo "<td>" . htmlspecialchars((string)$row["roll"]) . "</td>";
+                                        echo "<td>" . htmlspecialchars((string)$row["address"]) . "</td>";
                                         echo '<td><form action="" method="post">
                                             <input type="hidden" name="id" value='. $row['id'].'><input type="submit" class="btn btn-sm btn-danger" name="delete" value="Delete">
                                         </form></td>';

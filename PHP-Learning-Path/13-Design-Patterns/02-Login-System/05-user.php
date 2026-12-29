@@ -1,5 +1,6 @@
-<?php 
-session_start();
+<?php
+require_once "02-functions.php";
+requireRole('user', 'manager', 'admin');
 include "01-database-connection.php"; ?>
 <!doctype html>
 <html lang="en">
@@ -64,8 +65,10 @@ include "01-database-connection.php"; ?>
             <div class="col-sm-12">
                 <?php
                     $user = $_SESSION['user'];
-                    $sql = "SELECT * from `form` where email='$user'";
-                    $result = mysqli_query($conn,$sql);
+                    $stmt = mysqli_prepare($conn, "SELECT * from `form` where email=?");
+                    mysqli_stmt_bind_param($stmt, "s", $user);
+                    mysqli_stmt_execute($stmt);
+                    $result = mysqli_stmt_get_result($stmt);
                     if(mysqli_num_rows($result) > 0){ ?>
                         <table class='table'>
                             <thead>
@@ -81,12 +84,12 @@ include "01-database-connection.php"; ?>
                             <tbody><?php
                                 while($row = mysqli_fetch_assoc($result)){ ?>
                                     <tr>
-                                        <td class="data"><?=$row['id']?></td>
-                                        <td><img src="uploads/<?=$row['image_url']?>"></td>
-                                        <td  class="data"><?=$row['name']?></td>
-                                        <td class="data"><?=$row['email']?></td>
-                                        <td class="data"><?=$row['gender']?></td>
-                                        <td class="data"><?=$row['country']?></td>
+                                        <td class="data"><?=(int)$row['id']?></td>
+                                        <td><img src="uploads/<?=htmlspecialchars((string)$row['image_url'])?>"></td>
+                                        <td  class="data"><?=htmlspecialchars((string)$row['name'])?></td>
+                                        <td class="data"><?=htmlspecialchars((string)$row['email'])?></td>
+                                        <td class="data"><?=htmlspecialchars((string)$row['gender'])?></td>
+                                        <td class="data"><?=htmlspecialchars((string)$row['country'])?></td>
                                     </tr>
                             <?php   }  ?>
                              </tbody>

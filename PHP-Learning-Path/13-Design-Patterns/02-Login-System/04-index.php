@@ -2,38 +2,35 @@
 session_start();
 if(isset($_REQUEST["create"])){
     header("location:06-new-account.php");
+    exit;
 }
-if (isset($_REQUEST["submit"])) {
+$error = "";
+if (isset($_POST["submit"])) {
     require_once("01-database-connection.php");
-    $user = $_REQUEST["email"];
-    $_SESSION['user'] = $user;
-    $pass = $_REQUEST["pass"];
-    $sql = "SELECT * FROM `form` where email='$user'";
-    $result = mysqli_query($conn, $sql);
-    $num = mysqli_num_rows($result);
-    if ($num != 0) {
-        // LOGIN code
-        while ($row = mysqli_fetch_assoc($result)) {
-            $dbusername = $row['email'];
-            $dbpassword = $row['pass'];
-            $dbuser = $row['role'];
-        }
+    $user = $_POST["email"];
+    $pass = $_POST["pass"];
 
-        // Check to see if username and password match
-        if ($user == $dbusername && $pass == $dbpassword  && $dbuser == 'admin') {
-            header('location:08-admin.php');
-        } elseif($user == $dbusername && $pass == $dbpassword  && $dbuser == 'manager'){
-            header('location:09-manager.php');
-        } elseif($user == $dbusername && $pass == $dbpassword  && $dbuser == 'user'){
-            header("location:05-user.php");
-        }
-        else {
-            echo "Sorry $user. Incorrect password!";
-        }
-    } else {
-        echo "Sorry no username found with this name";
+    $stmt = mysqli_prepare($conn, "SELECT * FROM `form` where email=?");
+    mysqli_stmt_bind_param($stmt, "s", $user);
+    mysqli_stmt_execute($stmt);
+    $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+    // The database holds only a hash, so compare with password_verify().
+    if ($row && password_verify($pass, $row['pass'])) {
+        // Save the user in the session only after the password was checked
+        session_regenerate_id(true);
+        $_SESSION['user'] = $row['email'];
+        $_SESSION['role'] = $row['role'];
+
+        $pages = array("admin" => "08-admin.php", "manager" => "09-manager.php", "user" => "05-user.php");
+        header("location:" . ($pages[$row['role']] ?? "05-user.php"));
+        exit;
     }
-} else { ?>
+    // Same message for a wrong email and a wrong password,
+    // so nobody can find out which emails are registered.
+    $error = "Sorry, incorrect email or password!";
+}
+?>
     <!DOCTYPE html>
     <html>
 
@@ -211,6 +208,7 @@ if (isset($_REQUEST["submit"])) {
             </div>
             <!-- create account div -->
             <div class="login">
+                <?php if ($error !== "") { echo "<p style='color:red'>$error</p>"; } ?>
                 <form action="" id="form" method="POST">
                     <table cellspacing="2" align="center" cellpadding="8" border="0">
                         <tr>
@@ -237,7 +235,6 @@ if (isset($_REQUEST["submit"])) {
             </div>
         </div>
 
-    <?php } ?>
 
     <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>

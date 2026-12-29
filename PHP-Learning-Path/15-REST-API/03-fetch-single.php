@@ -7,13 +7,14 @@
 
     $data = json_decode(file_get_contents('php://input'), true);  // php://input > this can read any kind of data
     
-    $student_id = $data["sid"];
+    $student_id = $data["sid"] ?? 0;
 
     include("01-config.php");
     
-    $sql = "SELECT * from students WHERE id = {$student_id}";
-    
-    $result = mysqli_query($conn,$sql) or die("SQL Query Failed.");
+    $stmt = mysqli_prepare($conn, "SELECT * from students WHERE id = ?");
+    mysqli_stmt_bind_param($stmt, "i", $student_id);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
     
     
     if(mysqli_num_rows($result) > 0){

@@ -20,7 +20,7 @@
 
     // final class 
 
-    final class Father{         // you can't extends final class            
+    final class FinalFather{    // you can't extend a final class
         function disp(){
             echo "Final";
         }

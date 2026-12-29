@@ -17,7 +17,7 @@
 </head>
 <body>
     <?php if(isset($_GET['error'])): ?>
-        <p><?php echo $_GET['error']; ?></p>
+        <p><?php echo htmlspecialchars($_GET['error']); ?></p>
     <?php endif ?>
     <form action="03-upload.php" method="post" enctype="multipart/form-data">
         <input type="file" name="my_image">

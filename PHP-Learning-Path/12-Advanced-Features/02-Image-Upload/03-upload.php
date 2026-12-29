@@ -1,9 +1,6 @@
 <?php
     if(isset($_POST["submit"]) && isset($_FILES["my_image"])){
         include "01-database-connection.php";
-        echo "<pre>";
-        print_r($_FILES["my_image"]);
-        echo "<pre>";
 
         $img_name = $_FILES["my_image"]["name"];
         $img_size = $_FILES["my_image"]["size"];
@@ -14,6 +11,7 @@
             if ($img_size > 125000) {
                 $em = "Sorry, your file is too large.";
                 header("Location: 02-index.php?error=$em");
+                exit;
             } else {
                 $img_ex = pathinfo($img_name, PATHINFO_EXTENSION);
                 $img_ex_lc = strtolower($img_ex);
@@ -26,22 +24,27 @@
                     move_uploaded_file($tmp_name, $img_upload_path);
 
                     // Insert into Database
-                    $sql = "insert into images(image_url) values('$new_img_name')";
-                    mysqli_query($conn,$sql);
+                    $stmt = mysqli_prepare($conn, "insert into images(image_url) values(?)");
+                    mysqli_stmt_bind_param($stmt, "s", $new_img_name);
+                    mysqli_stmt_execute($stmt);
                     header("Location: 04-view.php");
+                    exit;
 
                 } else {
                     $em = "You can't upload files of this type";
                     header("Location: 02-index.php?error=$em");
+                    exit;
                 }
             }
         } else {
             $em = "unknown error occurred!";
             header("Location: 02-index.php?error=$em");
+            exit;
         }
 
 
     } else {
         header("Location: 02-index.php");
+        exit;
     }
 ?>

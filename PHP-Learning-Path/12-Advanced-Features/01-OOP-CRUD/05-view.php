@@ -26,8 +26,8 @@
 				<th>#</th> 
 				<th>Full Name</th> 
 				<th>E-Mail</th> 
-				<th>Age</th> 
 				<th>Gender</th> 
+				<th>Age</th> 
 				<th>Action</th>
 			</tr> 
 		</thead> 
@@ -36,14 +36,14 @@
                 while($r = mysqli_fetch_assoc($res)){
                 ?>
 			<tr>  
-				<td><?php echo $r['id']; ?></td> 
-				<td><?php echo $r['firstname'] . " " . $r['lastname']; ?></td> 
-				<td><?php echo $r['email']; ?></td> 
-				<td><?php echo $r['gender']; ?></td> 
-				<td><?php echo $r['age']; ?></td> 
+				<td><?php echo (int)$r['id']; ?></td> 
+				<td><?php echo htmlspecialchars($r['firstname'] . " " . $r['lastname']); ?></td> 
+				<td><?php echo htmlspecialchars((string)$r['email']); ?></td> 
+				<td><?php echo htmlspecialchars((string)$r['gender']); ?></td> 
+				<td><?php echo htmlspecialchars((string)$r['age']); ?></td> 
 				<td>
-                    <a href="04-update.php?id=<?php echo $r['id']; ?>">Edit</a> 
-                    <a href="03-delete.php?id=<?php echo $r['id']; ?>">Delete</a>
+                    <a href="04-update.php?id=<?php echo (int)$r['id']; ?>">Edit</a> 
+                    <a href="03-delete.php?id=<?php echo (int)$r['id']; ?>">Delete</a>
                 </td>
 			</tr> 
             <?php } ?>

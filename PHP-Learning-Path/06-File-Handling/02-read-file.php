@@ -1,4 +1,5 @@
 <?php
+// __DIR__ is the folder of this file, so the path works from anywhere.
 
 #### Reading File
 // While Loop
@@ -28,14 +29,14 @@
 
 // If no length specified, the length default to 1024 bytes.
 
-// echo file_exists("myfile.txt");         // return 1 if file exists, empty if file not exists
+// echo file_exists(__DIR__ . "/sample-files/myfile.txt");         // return 1 if file exists, empty if file not exists
 
 // readfile
-// $a = readfile("myfile.txt");
+// $a = readfile(__DIR__ . "/sample-files/myfile.txt");
 // echo $a;
 
-$myfile = fopen("myfile.txt","r");
-// echo fread($myfile,filesize("myfile.txt"));             // Read whole file
+$myfile = fopen(__DIR__ . "/sample-files/myfile.txt","r");
+// echo fread($myfile,filesize(__DIR__ . "/sample-files/myfile.txt"));             // Read whole file
 echo fgets($myfile);        // only reads first line of file
 echo fgetc($myfile);        // reads first letter of li
 fclose($myfile);

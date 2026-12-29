@@ -179,8 +179,8 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
   NEXT: 02-array-functions.php
 
 02-array-functions.php
-  PURPOSE: Array functions (count, array, etc.)
-  TEACHES: count(), array(), print_r()
+  PURPOSE: Create, change and copy arrays
+  TEACHES: array(), changing elements, unset(), copying an array
   NEXT: 03-associative-arrays.php
 
 03-associative-arrays.php
@@ -221,6 +221,11 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
 10-multidimensional-iteration.php
   PURPOSE: Looping through nested arrays
   TEACHES: Nested foreach loops, complex iteration
+  NEXT: 11-double-arrow-operator.php
+
+11-double-arrow-operator.php
+  PURPOSE: The => operator in arrays
+  TEACHES: Linking a key to a value
   NEXT: COMPLETE ARRAYS! → Move to 03-Functions/
 ```
 
@@ -319,34 +324,61 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
 ```
 
 #### 02-Form-Handling/ (26 files)
+Open the `.html` form first. It sends its data to the `.php` file that follows it.
+
 ```
 01-basic-form.html
-  PURPOSE: Basic HTML form template
-  TEACHES: HTML form structure, input fields
-  NEXT: 02-form-submission.php
-
+  TEACHES: Basic HTML form
 02-form-submission.php
-  PURPOSE: Process form submission
-  TEACHES: $_REQUEST, $_POST, $_GET handling
-  RELATIONSHIP: Processes data from 01-basic-form.html
-  NEXT: 03-form-input.html
-
-03-form-input.html
-  PURPOSE: Form with various input types
-  TEACHES: input, textarea, select HTML elements
-  NEXT: 04-input-processing.php
-
-04-input-processing.php
-  PURPOSE: Process input form data
-  TEACHES: Extract and process form values
-  RELATIONSHIP: Processes data from 03-form-input.html
-  
-[Continue through files 05-26...]
-
-26-practice-advanced.php
-  PURPOSE: Advanced form practice
-  TEACHES: Complex form handling patterns
-  NEXT: COMPLETE FORMS! → Move to 07-Form-Processing/
+  TEACHES: Read submitted data with $_GET, $_POST and $_REQUEST
+03-text-field-form.html
+  TEACHES: Text field
+04-text-field-processing.php
+  TEACHES: Read a text field
+05-password-form.html
+  TEACHES: Password field
+06-password-processing.php
+  TEACHES: Check a password; mix HTML and PHP in if/else
+07-isset-validation.php
+  TEACHES: Check whether a variable is set with isset()
+08-checkbox-form.html
+  TEACHES: Checkboxes
+09-checkbox-processing.php
+  TEACHES: Read checkboxes
+10-radio-form.html
+  TEACHES: Radio buttons
+11-radio-processing.php
+  TEACHES: Read a radio button
+12-listbox-form.html
+  TEACHES: Listbox with multiple selection
+13-listbox-processing.php
+  TEACHES: Loop over the selected values
+14-textarea-form.html
+  TEACHES: Textarea
+15-textarea-processing.php
+  TEACHES: Show line breaks with str_replace()
+16-date-form.html
+  TEACHES: Date input
+17-date-processing.php
+  TEACHES: Format a date with date() and strtotime()
+18-file-upload-form.html
+  TEACHES: File input and enctype
+19-file-upload-processing.php
+  TEACHES: Save an upload with $_FILES and move_uploaded_file()
+20-multi-field-form.html
+  TEACHES: Form with several fields
+21-multi-field-processing.php
+  TEACHES: Loop over all submitted data
+22-same-page-form.php
+  TEACHES: Show and process a form on the same page
+23-username-validation.php
+  TEACHES: Check the length of a username
+24-practice-login-form.html
+  TEACHES: Practice: login form
+25-practice-login-processing.php
+  TEACHES: Practice: process the login form
+26-practice-same-page-date.php
+  TEACHES: Practice: date form on the same page
 ```
 
 ---
@@ -375,7 +407,14 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
 04-destructors.php
   PURPOSE: Destructor methods (__destruct)
   TEACHES: __destruct(), cleanup
-  NEXT: Move to 02-Inheritance/
+  NEXT: 05-getters-and-setters.php
+
+05-getters-and-setters.php
+  TEACHES: Set and read properties through methods; instanceof
+06-constructor-with-properties.php
+  TEACHES: Set several properties in the constructor
+07-destructor-order.php
+  TEACHES: See when the destructor runs
 ```
 
 #### 02-Inheritance/
@@ -383,7 +422,12 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
 01-inheritance-basics.php
   PURPOSE: Extend parent classes
   TEACHES: extends keyword, parent classes, inheritance
-  NEXT: Move to 03-Access-Modifiers/
+  NEXT: 02-multiple-child-classes.php
+
+02-multiple-child-classes.php
+  TEACHES: Several child classes of one parent
+03-parent-constructor.php
+  TEACHES: Call the parent constructor with parent::__construct()
 ```
 
 #### 03-Access-Modifiers/
@@ -401,10 +445,13 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
 03-protected-modifier.php
   PURPOSE: Protected access modifier
   TEACHES: protected keyword, inheritance access
-  NEXT: Move to 04-Advanced-OOP/
+  NEXT: 04-private-constructor.php
+
+04-private-constructor.php
+  TEACHES: A private constructor blocks "new" from outside
 ```
 
-#### 04-Advanced-OOP/ (10 files)
+#### 04-Advanced-OOP/ (11 files)
 ```
 01-static-members.php
   PURPOSE: Static properties and methods
@@ -420,11 +467,15 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
   PURPOSE: Class constants
   TEACHES: const keyword in classes
   NEXT: 04-interfaces-basics.php
-
-04-interfaces-basics.php
-  PURPOSE: Interface definitions
   TEACHES: interface keyword, contract definition
-  NEXT: [Through files 05-08...]
+05-interfaces-implementation.php
+  TEACHES: Implement one interface
+06-interfaces-advanced.php
+  TEACHES: Implement several interfaces
+07-interfaces-multiple.php
+  TEACHES: extends and implements together
+08-interfaces-complete.php
+  TEACHES: extends with several interfaces
 
 09-method-overriding.php
   PURPOSE: Override parent methods
@@ -434,7 +485,10 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
 10-final-classes-methods.php
   PURPOSE: Final classes and methods
   TEACHES: final keyword, prevent overriding
-  NEXT: Move to 05-File-Inclusion/
+  NEXT: 11-static-with-inheritance.php
+
+11-static-with-inheritance.php
+  TEACHES: Use a static property of the parent class
 ```
 
 #### 05-File-Inclusion/
@@ -505,25 +559,58 @@ sample-files/ folder
 
 ### 📝 Advanced Form Handling
 
-#### 01-Basic-Forms/ (7 files)
+#### 01-Basic-Forms/
 ```
-01-form-template.html → Checkbox & Radio Examples
-02-basic-form.php → Handle submissions
-[Continue...]
+01-form-template.html
+  TEACHES: Registration form with username and password
+02-basic-form.php
+  TEACHES: Check the submitted password
+03-checkbox-form.html
+  TEACHES: Checkboxes
+04-checkbox-processing.php
+  TEACHES: Read checkboxes
+05-isset-validation.php
+  TEACHES: Check whether a variable is set with isset()
+06-radio-form.html
+  TEACHES: Radio buttons
+07-radio-processing.php
+  TEACHES: Read a radio button
+08-multi-field-form.html
+  TEACHES: Form with several fields and a listbox
+09-multi-field-processing.php
+  TEACHES: Loop over all submitted data
+10-same-page-form.php
+  TEACHES: Show and process a form on the same page
+11-user-registration.php
+  TEACHES: Registration with accepted terms
 ```
 
-#### 02-File-Upload/ (7 files)
+#### 02-File-Upload/
 ```
 01-file-upload-form.html
-  PURPOSE: File upload form
-  TEACHES: <input type="file">, enctype="multipart/form-data"
-  NEXT: 02-file-upload.php
-
+  TEACHES: File upload form
 02-file-upload.php
-  PURPOSE: Handle file uploads
-  TEACHES: $_FILES array, move_uploaded_file()
-  RELATIONSHIP: Processes uploads from 01-file-upload-form.html
-  [Continue...]
+  TEACHES: Save the uploaded file
+03-image-upload.php
+  TEACHES: Upload an image on the same page
+```
+
+#### 03-Form-Validation/
+```
+01-registration-form.php
+  TEACHES: Registration form with different input types
+02-registration-processing.php
+  TEACHES: Read the registration form
+03-email-validation.php
+  TEACHES: Validate an email with filter_var()
+04-form-validation.php
+  TEACHES: Validate name, email and password (regex)
+05-registration-validation.php
+  TEACHES: Validate every field of a registration form
+06-registration-with-cookies.php
+  TEACHES: Same form, values stored in cookies
+style.css
+  TEACHES: Styles for 05 and 06
 ```
 
 ---
@@ -544,56 +631,50 @@ sample-files/ folder
 
 ### 💾 MySQL/MariaDB Integration
 
-#### 01-Database-Basics/ (4 files)
-```
-01-connection.php
-  PURPOSE: Database connection
-  TEACHES: mysqli, $conn = new mysqli()
-  NEXT: 02-basic-insert.php
+Import `setup.sql` first. It creates the databases and tables.
 
-02-basic-insert.php
-  PURPOSE: Basic insert operations
-  TEACHES: INSERT SQL, $conn->query()
-  NEXT: 03-insert-advanced.php
-
-03-insert-advanced.php
-  PURPOSE: Advanced insert techniques
-  TEACHES: More complex insertions
-  NEXT: 04-insert-and-retrieve.php
-
-04-insert-and-retrieve.php
-  PURPOSE: Insert and retrieve data
-  TEACHES: Combined INSERT and SELECT
-  NEXT: Move to 02-CRUD-Operations/
-```
-
-#### 02-CRUD-Operations/ (9 files)
-```
-01-delete-basic.php - 09-update-operations.php
-  PURPOSE: Complete CRUD examples
-  TEACHES: CREATE, READ, UPDATE, DELETE operations
-  NEXT: Move to 03-Database-Scripts/
-```
-
-#### 03-Database-Scripts/
+#### 01-Database-Setup/
 ```
 01-create-database.php
-  PURPOSE: Create database programmatically
-  TEACHES: CREATE DATABASE SQL
-  NEXT: Move to 04-Table-Management/
+  TEACHES: Create a database
+02-create-table.php
+  TEACHES: Create a table
 ```
 
-#### 04-Table-Management/
+#### 02-Database-Basics/
 ```
-01-create-table.php
-  PURPOSE: Create tables
-  TEACHES: CREATE TABLE SQL, column definitions
-  NEXT: 02-practice-exercises.php
+01-connection.php
+  TEACHES: Connect to the database and read rows
+02-basic-insert.php
+  TEACHES: Insert a fixed row
+03-insert-advanced.php
+  TEACHES: Insert form data with a prepared statement
+04-insert-and-retrieve.php
+  TEACHES: Insert and show data on one page
+05-practice-select.php
+  TEACHES: Practice: select data
+```
 
-02-practice-exercises.php
-  PURPOSE: Database practice
-  TEACHES: Apply database concepts
-  NEXT: COMPLETE DATABASE! → Move to 10-Sessions-and-Cookies/
+#### 03-CRUD-Operations/
+```
+01-delete-basic.php
+  TEACHES: Delete a fixed row
+02-delete-advanced.php
+  TEACHES: Delete with a button in each row
+03-update-basic.php
+  TEACHES: Update a fixed row
+04-update-advanced.php
+  TEACHES: Edit a row in a form
+05-insert-and-delete.php
+  TEACHES: Insert and delete on one page (first version)
+06-crud-operations.php
+  TEACHES: Insert and delete on one page (cleaned up)
+07-crud-complete.php
+  TEACHES: Update and delete on one page
+08-crud-advanced.php
+  TEACHES: Full CRUD, with editing on a separate page
+09-update-operations.php
+  TEACHES: Edit page for 08-crud-advanced.php
 ```
 
 ---
@@ -653,19 +734,11 @@ Login/ folder (3 files)
 
 ```
 01-basic-email.php
-  PURPOSE: Send basic emails
-  TEACHES: mail() function, basic parameters
-  NEXT: 02-html-email.php
-
-02-html-email.php
-  PURPOSE: Send HTML emails
-  TEACHES: HTML email headers, formatting
-  NEXT: 03-advanced-email.php
-
-03-advanced-email.php
-  PURPOSE: Advanced email features
-  TEACHES: Attachments, headers, advanced mail
-  NEXT: COMPLETE EMAIL! → Move to 12-Advanced-Features/
+  TEACHES: Send a simple email with mail()
+02-email-with-headers.php
+  TEACHES: Add From and CC headers; how to send HTML
+03-email-status-check.php
+  TEACHES: Check the return value of mail()
 ```
 
 ---
@@ -674,32 +747,46 @@ Login/ folder (3 files)
 
 ### 🚀 Real-World Patterns
 
-#### 01-OOP-CRUD/ (5 files)
+#### 01-OOP-CRUD/
 ```
 01-database.php
-  PURPOSE: Database class
-  TEACHES: OOP database abstraction
-  NEXT: 02-index.php
-
-02-index.php - 05-view.php
-  PURPOSE: Complete OOP CRUD application
-  TEACHES: Practical OOP patterns
-  NEXT: Move to 02-Image-Upload/
+  TEACHES: Database class with create, read, update and delete methods
+02-index.php
+  TEACHES: Create a record
+03-delete.php
+  TEACHES: Delete a record
+04-update.php
+  TEACHES: Update a record
+05-view.php
+  TEACHES: List all records
 ```
 
-#### 02-Image-Upload/ (4 files + uploads folder)
+#### 02-Image-Upload/
 ```
 01-database-connection.php
-  PURPOSE: Database setup for uploads
-  NEXT: 02-index.php
+  TEACHES: Database connection
+02-index.php
+  TEACHES: Upload form
+03-upload.php
+  TEACHES: Check and save the image
+04-view.php
+  TEACHES: Show the uploaded images
+```
 
-02-index.php - 04-view.php
-  PURPOSE: Complete image upload system
-  TEACHES: File upload, database storage
-  
-uploads/ folder
-  Contains: Sample uploaded images
-  NEXT: COMPLETE ADVANCED! → Move to 13-Design-Patterns/
+#### 03-CRUD-with-Image/
+```
+01-database-connection.php
+  TEACHES: Database connection
+02-index.php
+  TEACHES: Form with an image field
+03-upload.php
+  TEACHES: Save the image and the row
+04-view.php
+  TEACHES: List and delete rows
+05-update.php
+  TEACHES: Edit a row and replace its image
+06-update-text-only.php
+  TEACHES: Edit a row and keep its image
 ```
 
 ---
@@ -725,26 +812,39 @@ uploads/ folder
   NEXT: Move to 02-Login-System/
 ```
 
-#### 02-Login-System/ (14 files + folders)
+#### 02-Login-System/
 ```
-01-database-connection.php - 14-backup-update.php
-  PURPOSE: Complete login/authentication system
-  TEACHES: Professional login implementation
-  
-Related folders:
-  js/ - JavaScript files
-  img/ - Images (welcome page, etc.)
-  uploads/ - User uploads
-  
-TEACHES: 
-  - User registration
-  - Login authentication
-  - User management
-  - Session handling
-  - File uploads
-  
-NEXT: COMPLETE DESIGN PATTERNS! → Move to 14-AJAX/
+01-database-connection.php
+  TEACHES: Database connection
+02-functions.php
+  TEACHES: Shared functions: role check, create, update, delete, image upload
+03-create-account.php
+  TEACHES: Admin creates an account
+04-index.php
+  TEACHES: Login with password_verify()
+05-user.php
+  TEACHES: Start page for a user
+06-new-account.php
+  TEACHES: Visitor creates an account
+07-user-insert.php
+  TEACHES: Saves the form of 06
+08-admin.php
+  TEACHES: Admin list: edit and delete accounts
+09-manager.php
+  TEACHES: Manager list: edit accounts
+10-user-data.php
+  TEACHES: User sees the own data
+11-update.php
+  TEACHES: Admin edits an account
+12-update-manager.php
+  TEACHES: Manager edits an account
+13-upload.php
+  TEACHES: Saves the form of 03
+14-backup-update.php
+  TEACHES: Older version of 11 without functions, for comparison
 ```
+
+Folders: `js/` (form validation), `img/` (page images), `uploads/` (user photos)
 
 ---
 
@@ -774,37 +874,22 @@ NEXT: COMPLETE DESIGN PATTERNS! → Move to 14-AJAX/
 
 ```
 01-config.php
-  PURPOSE: API configuration
-  TEACHES: Database config, API setup
-  NEXT: 02-fetch-all.php
-
+  TEACHES: Database connection for the API
 02-fetch-all.php
-  PURPOSE: Get all records (GET /api)
-  TEACHES: API endpoint, SELECT all
-
+  TEACHES: GET - all students
 03-fetch-single.php
-  PURPOSE: Get single record (GET /api/:id)
-  TEACHES: API endpoint with parameters
-
+  TEACHES: POST with {"sid": ...} - one student
 04-insert.php
-  PURPOSE: Create record (POST /api)
-  TEACHES: API POST endpoint, INSERT
-
+  TEACHES: POST with JSON body - add a student
 05-update.php
-  PURPOSE: Update record (PUT /api/:id)
-  TEACHES: API PUT endpoint, UPDATE
-
+  TEACHES: PUT with JSON body - change a student
 06-delete.php
-  PURPOSE: Delete record (DELETE /api/:id)
-  TEACHES: API DELETE endpoint, DELETE
-
+  TEACHES: DELETE with {"sid": ...} - delete a student
 07-search.php
-  PURPOSE: Search records (GET /api/search)
-  TEACHES: Search functionality
-
-TEACHES: RESTful API design and implementation
-NEXT: COMPLETE REST API! → Move to Reference/
+  TEACHES: GET ?search=... - search by name
 ```
+
+See `15-REST-API/README.md` for request examples.
 
 ---
 
@@ -812,14 +897,26 @@ NEXT: COMPLETE REST API! → Move to Reference/
 
 ### 📚 Additional Learning Materials
 
-```
-php_training.md
-  PURPOSE: Original training guide
-  TEACHES: Additional concepts and reference
+`php_training.md` is the original training plan with exercises.
 
-GSPHPTutorial/ folder
-  PURPOSE: Additional tutorials
-  TEACHES: Alternative explanations and examples
+#### GSPHPTutorial/
+```
+01-connect-and-select.php
+  TEACHES: Connect and select rows
+02-display-in-table.php
+  TEACHES: Show rows in an HTML table
+03-empty-result.php
+  TEACHES: Handle a query without results
+04-insert-data.php
+  TEACHES: Insert a fixed row
+05-insert-advanced.php
+  TEACHES: Insert form data
+06-retrieve-insert.php
+  TEACHES: Insert and show data on one page
+07-delete-data.php
+  TEACHES: Delete a fixed row
+08-delete-advanced.php
+  TEACHES: Delete with a button in each row
 ```
 
 ---

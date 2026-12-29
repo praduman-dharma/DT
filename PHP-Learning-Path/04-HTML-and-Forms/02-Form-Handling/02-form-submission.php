@@ -17,7 +17,7 @@
         // Navigation:
         // Previous file: 01-basic-form.html (the form)
         // This file: 02-form-submission.php (processes the submission)
-        // Next file: 03-form-input.html (more input examples)
+        // Next file: 03-text-field-form.html (text field example)
 
         // if you submitted the data using method GET, use this for accessing data
         // echo $_GET["username"];

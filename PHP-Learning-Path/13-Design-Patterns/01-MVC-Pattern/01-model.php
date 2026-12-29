@@ -16,8 +16,9 @@
         }
 
         public function create($fname,$lname,$email,$gender,$age){
-            $sql = "INSERT INTO `crud` (firstname, lastname, email, gender, age) VALUES ('$fname', '$lname', '$email', '$gender', '$age')";
-            $res = mysqli_query($this->connection, $sql);
+            $stmt = mysqli_prepare($this->connection, "INSERT INTO `crud` (firstname, lastname, email, gender, age) VALUES (?, ?, ?, ?, ?)");
+            mysqli_stmt_bind_param($stmt, "ssssi", $fname, $lname, $email, $gender, $age);
+            $res = mysqli_stmt_execute($stmt);
             if($res){
                  return true;
             }else{

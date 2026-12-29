@@ -1,4 +1,4 @@
 <?php
-    include("02-functions.php");
+    require_once("02-functions.php");
     userInsert();
 ?>

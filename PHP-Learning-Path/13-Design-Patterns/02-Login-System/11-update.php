@@ -1,11 +1,16 @@
 <?php
+require_once("02-functions.php");
+requireRole('admin');
+
 // Normal way
 /*
 if (isset($_REQUEST["update"]) && isset($_FILES["my_image"])) {
     include "01-database-connection.php";
 
-    $sql = "select * from `form` where id={$_REQUEST['id']}";
-    $result = mysqli_query($conn,$sql);
+    $stmt = mysqli_prepare($conn, "select * from `form` where id=?");
+    mysqli_stmt_bind_param($stmt, "i", $_REQUEST['id']);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
     if($row = mysqli_fetch_assoc($result)){
         unlink("uploads/".$row['image_url']);
     }
@@ -39,8 +44,9 @@ if (isset($_REQUEST["update"]) && isset($_FILES["my_image"])) {
                 move_uploaded_file($tmp_name, $img_upload_path);
 
                 // Insert into Database
-                $sql = "UPDATE `form` set name = '$name', email= '$email', gender='$gender', country= '$country', image_url = '$new_img_name' where id = {$_REQUEST['id']}";
-                mysqli_query($conn, $sql);
+                $stmt = mysqli_prepare($conn, "UPDATE `form` set name = ?, email= ?, gender=?, country= ?, image_url = ? where id = ?");
+                mysqli_stmt_bind_param($stmt, "sssssi", $name, $email, $gender, $country, $new_img_name, $_REQUEST['id']);
+                mysqli_stmt_execute($stmt);
                 echo "Updated Successfuly";
                 header("Location: 08-admin.php");
 
@@ -60,8 +66,12 @@ if (isset($_REQUEST["update"]) && isset($_FILES["my_image"])) {
 */
 
 // with function
-include("02-functions.php");
 Edit();
+
+// Open this page with the Edit button in 08-admin.php
+if (!isset($_POST['edit'])) {
+    redirect("08-admin.php");
+}
 ?>
 
 <!DOCTYPE html>
@@ -261,16 +271,21 @@ Edit();
     <!-- Main div code -->
     <div id="main">
         <div class="h-tag">
-            <h2 class="blink">Create Your Account</h2>
+            <h2 class="blink">Update Account</h2>
         </div>
         <!-- create account div -->
         <div class="login">
             <?php
             include "01-database-connection.php";
             if (isset($_REQUEST['edit'])) {
-                $sql = "select * from form where id = {$_REQUEST['id']}";
-                $result = mysqli_query($conn, $sql);
+                $stmt = mysqli_prepare($conn, "select * from form where id = ?");
+                mysqli_stmt_bind_param($stmt, "i", $_REQUEST['id']);
+                mysqli_stmt_execute($stmt);
+                $result = mysqli_stmt_get_result($stmt);
                 $row = mysqli_fetch_assoc($result);
+                if (!$row) {
+                    die("Account not found");
+                }
             }
             ?>
             <form action="" method="post" id="form" enctype="multipart/form-data">
@@ -278,13 +293,13 @@ Edit();
                     <tr>
                         <td align="right" class="bold">Enter Name :</td>
                         <td><input type="text" placeholder="Enter user here" id="t1" class="tb" name="name" value="<?php if (isset($row['name'])) {
-                                                                                                                        echo $row['name'];
+                                                                                                                        echo htmlspecialchars((string)$row['name']);
                                                                                                                     } ?>"></td>
                     </tr>
                     <tr>
                         <td align="right" class="bold">Enter Email ID :</td>
                         <td><input type="email" placeholder="Enter Email ID here" id="t2" class="tb" name="email" value="<?php if (isset($row['email'])) {
-                                                                                                                                echo $row['email'];
+                                                                                                                                echo htmlspecialchars((string)$row['email']);
                                                                                                                             } ?>"></td>
                     </tr>
 
@@ -292,7 +307,7 @@ Edit();
                         <td align="right" class="bold">Gender :</td>
                         <td>
                             Male<input type="radio" name="gender" value="male" 
-                            <?php if(isset($row['gender']) == 'male'){ echo "checked";} ?>>
+                            <?php if(isset($row['gender']) && $row['gender'] == 'male'){ echo "checked";} ?>>
                             Female<input type="radio" name="gender" value="female" <?php 
                             if(isset($row['gender']) ){
                                 if($row['gender'] == 'female'){
@@ -345,7 +360,7 @@ Edit();
                     <tr>
                         <td align="right" class="bold">Select photo :</td>
                         <td><input type="file" class="img" name="my_image" value="<?php if (isset($row['image_url'])) {
-                                                                                        echo $row['image_url'];
+                                                                                        echo htmlspecialchars((string)$row['image_url']);
                                                                                     }
                                                                                     ?>"></td>
                     </tr>
@@ -353,7 +368,7 @@ Edit();
                     <tr>
                         <td></td>
                         <td>
-                            <input type="hidden" name="id" value="<?php echo $row['id'] ?>">
+                            <input type="hidden" name="id" value="<?php echo isset($row['id']) ? (int)$row['id'] : ''; ?>">
                             <input type="reset" value="Clear Form" id="res" class="btn" />
                             <input type="submit" value="Update" class="btn" id="submitbtn" name="update" />
                         </td>
@@ -370,6 +385,7 @@ Edit();
     </div>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/additional-methods.min.js"></script>
     <script src="js/02_script.js"></script>
 </body>
 

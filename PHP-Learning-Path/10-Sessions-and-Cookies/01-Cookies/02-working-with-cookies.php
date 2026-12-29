@@ -4,6 +4,9 @@
         $cookie_value = $_REQUEST["email"];
         $cookie_expire = time() + 86400 * 1;
         setcookie($cookie_name,$cookie_value,$cookie_expire);
+        // The browser sends the cookie back on the NEXT request,
+        // so set it here as well to show it straight away.
+        $_COOKIE[$cookie_name] = $cookie_value;
     }
 ?>
 
@@ -24,7 +27,7 @@
     <hr>
     <?php
         if(isset($_COOKIE[$cookie_name])){
-            echo " Cookie Name is" . $cookie_name ." and Value is ". $_COOKIE[$cookie_value] . "<br>";
+            echo " Cookie Name is " . $cookie_name ." and Value is ". htmlspecialchars($_COOKIE[$cookie_name]) . "<br>";
         }
     ?>
 </body>

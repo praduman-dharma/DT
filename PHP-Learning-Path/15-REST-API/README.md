@@ -115,7 +115,7 @@ Ensure `01-config.php` is configured to connect to your MySQL database:
 
 ```php
 <?php
-$conn = mysqli_connect("localhost", "root", "", "php_api") or die("Connection failed");
+$conn = mysqli_connect("localhost", "root", "", "test") or die("Connection failed");
 ?>
 ```
 
@@ -133,7 +133,7 @@ $conn = mysqli_connect("localhost", "root", "", "php_api") or die("Connection fa
 ## How to Use
 
 1. Start your local server (e.g., XAMPP).
-2. Import the database and table `students`.
+2. Import `setup.sql` from the `PHP-Learning-Path` folder. It creates the `test` database and the `students` table.
 3. Place the project folder inside your `htdocs`.
 4. Use **Postman** to test the API with correct method and URL.
 5. Modify and expand as needed for learning or production use.

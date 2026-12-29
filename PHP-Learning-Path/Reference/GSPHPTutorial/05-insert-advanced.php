@@ -25,9 +25,9 @@
             $roll = $_REQUEST["roll"];
             $address = $_REQUEST["address"];
 
-            $sql = "INSERT INTO student(name,roll,address) VALUES('$name','$roll',
-            '$address')";
-            if(mysqli_query($conn,$sql)){
+            $stmt = mysqli_prepare($conn, "INSERT INTO student(name,roll,address) VALUES(?,?, ?)");
+            mysqli_stmt_bind_param($stmt, "sss", $name, $roll, $address);
+            if(mysqli_stmt_execute($stmt)){
                 echo "New Record Inserted Successfuly";
             } 
             else {

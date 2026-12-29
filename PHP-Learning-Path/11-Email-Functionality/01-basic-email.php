@@ -17,5 +17,5 @@
     mail("someone@example.com","My subject",$msg);
 
 
-    // This file show you error
+    // mail() needs a mail server. Without one, this file shows a warning.
 ?>

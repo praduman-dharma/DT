@@ -1,4 +1,5 @@
 <?php
+// __DIR__ is the folder of this file, so the path works from anywhere.
 
 ## fclose()
 
@@ -9,7 +10,7 @@
 // Syntax : fclose($file_handle);
 // Ex : fclose($handle);
 
-$handle = fopen("Text.txt","r");
+$handle = fopen(__DIR__ . "/sample-files/Text.txt","r");
 
 while(!feof($handle)){
     $data = fgets($handle);

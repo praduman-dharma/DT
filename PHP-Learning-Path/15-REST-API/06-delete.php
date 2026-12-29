@@ -1,6 +1,6 @@
 <?php
 
-// Test the endpoint at /15-REST-API/03-fetch-single.php with the documented request body.
+// Test the endpoint at /15-REST-API/06-delete.php with the documented request body.
 
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
@@ -31,20 +31,22 @@ header('Access-Control-Allow-Headers: Access-Control-Allow-Headers,Content-Type,
 
 $data = json_decode(file_get_contents('php://input'), true);  // php://input > this can read any kind or data
 
-$student_id = $data["sid"];
+$student_id = $data["sid"] ?? 0;
 
 include("01-config.php");
 
-$sql = "SELECT * from students WHERE id = {$student_id}";
-
-$result = mysqli_query($conn, $sql) or die("SQL Query Failed.");
+$stmt = mysqli_prepare($conn, "SELECT * from students WHERE id = ?");
+mysqli_stmt_bind_param($stmt, "i", $student_id);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 
 
 if (mysqli_num_rows($result) > 0) {
 
-    $sql = "DELETE from students WHERE id = {$student_id}";
+    $stmt = mysqli_prepare($conn, "DELETE from students WHERE id = ?");
+    mysqli_stmt_bind_param($stmt, "i", $student_id);
 
-    if (mysqli_query($conn, $sql)) {
+    if (mysqli_stmt_execute($stmt)) {
         echo json_encode(array("message" => "Student Record Deleted.", "status" => True));
     } else {
 

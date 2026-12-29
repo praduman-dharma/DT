@@ -1,5 +1,8 @@
 <?php
-    // Normal way
+    require_once("02-functions.php");
+    requireRole('admin');
+
+    // Normal way (without a function). upload() in 02-functions.php does the same with more checks.
     /*
     if(isset($_REQUEST["submit"]) && isset($_FILES["my_image"])){
         include "01-database-connection.php";
@@ -8,8 +11,8 @@
         $email = $_REQUEST["email"];
         $gender = $_REQUEST["gender"];
         $country = $_REQUEST["country"];
-        $pass = $_REQUEST["pass"];
-        $role = $_REQUEST["role"];
+        $pass = password_hash($_REQUEST["pass"], PASSWORD_DEFAULT);
+        $role = "user";
 
 
         $img_name = $_FILES["my_image"]["name"];
@@ -34,8 +37,9 @@
                     move_uploaded_file($tmp_name, $img_upload_path);
 
                     // Insert into Database
-                    $sql = "INSERT INTO `form`(name,email,gender,image_url,country,pass,role) values('$name','$email','$gender','$new_img_name','$country','$pass','$role')";
-                    mysqli_query($conn,$sql);
+                    $stmt = mysqli_prepare($conn, "INSERT INTO `form`(name,email,gender,image_url,country,pass,role) values(?,?,?,?,?,?,?)");
+                    mysqli_stmt_bind_param($stmt, "sssssss", $name, $email, $gender, $new_img_name, $country, $pass, $role);
+                    mysqli_stmt_execute($stmt);
                     echo "Uploaded Successfuly";
                     header("Location: 08-admin.php");
 
@@ -59,6 +63,5 @@
 
     // insert using function
 
-    include("02-functions.php");
     upload();
 ?>

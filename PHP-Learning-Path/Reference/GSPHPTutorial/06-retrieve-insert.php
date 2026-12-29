@@ -9,26 +9,27 @@
     
     // Check Connection
     if(!$conn){
-        die("Connection Failed").mysqli_connect_error();
+        die("Connection Failed: " . mysqli_connect_error());
     } else {
         echo "Connection Succesfuly<hr>";
     }
 
     if(isset($_REQUEST["submit"])){
         if(($_REQUEST["name"] == "") || ($_REQUEST["roll"] == "") || ($_REQUEST["address"] == "")){
-            echo "<samll style='color:red'>Fill All Fields</small>";
+            echo "<small style='color:red'>Fill All Fields</small>";
         } 
         else {
             $name = $_REQUEST["name"];
             $roll = $_REQUEST["roll"];
             $address = $_REQUEST["address"];
 
-            $sql = "INSERT INTO student(name,roll,address) VALUES ('$name','$roll','$address')";
-            if(mysqli_query($conn,$sql)){
+            $stmt = mysqli_prepare($conn, "INSERT INTO student(name,roll,address) VALUES (?,?,?)");
+            mysqli_stmt_bind_param($stmt, "sss", $name, $roll, $address);
+            if(mysqli_stmt_execute($stmt)){
                 echo "New Record Inserted Successfully";
             } 
             else {
-                echo "Unable to Insert".mysqli_query_error();
+                echo "Unable to Insert".mysqli_error($conn);
             }
         }
     }
@@ -87,9 +88,9 @@
                                 while($row = mysqli_fetch_assoc($result)){
                                     echo "<tr>";
                                     echo "<td>". $row["id"] . "</td>";
-                                    echo "<td>". $row["name"] . "</td>";
-                                    echo "<td>". $row["roll"] . "</td>";
-                                    echo "<td>". $row["address"] . "</td>";
+                                    echo "<td>". htmlspecialchars((string)$row["name"]) . "</td>";
+                                    echo "<td>". htmlspecialchars((string)$row["roll"]) . "</td>";
+                                    echo "<td>". htmlspecialchars((string)$row["address"]) . "</td>";
                                     echo "</tr>";
                                 } 
                              echo "</tbody>";

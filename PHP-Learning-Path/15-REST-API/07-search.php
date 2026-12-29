@@ -1,6 +1,6 @@
 <?php
 
-    // Test the single-record endpoint at /15-REST-API/03-fetch-single.php.
+    // Test this endpoint at /15-REST-API/07-search.php?search=manoj
 
     header('Content-Type: application/json');
     header('Access-Control-Allow-Origin: *');
@@ -19,9 +19,12 @@
 
     include("01-config.php");
     
-    $sql = "SELECT * from students WHERE student_name LIKE  '%{$search_value}%'";
-    
-    $result = mysqli_query($conn,$sql) or die("SQL Query Failed.");
+    // The % wildcards go into the value, not into the SQL text
+    $like = "%{$search_value}%";
+    $stmt = mysqli_prepare($conn, "SELECT * from students WHERE student_name LIKE ?");
+    mysqli_stmt_bind_param($stmt, "s", $like);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
     
     
     if(mysqli_num_rows($result) > 0){

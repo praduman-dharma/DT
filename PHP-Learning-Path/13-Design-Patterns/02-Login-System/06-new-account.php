@@ -199,6 +199,7 @@
         </div>
         <!-- create account div -->
         <div class="login">
+            <?php if (isset($_GET['error'])) { echo "<p style='color:red'>" . htmlspecialchars($_GET['error']) . "</p>"; } ?>
             <form action="07-user-insert.php" method="post" id="form" enctype="multipart/form-data">
                 <table cellspacing="2" align="center" cellpadding="8" border="0">
                     <tr>
@@ -248,10 +249,6 @@
                     </tr>
 
                     <tr>
-                        <input type="hidden" value="user" name="role">
-                    </tr>
-
-                    <tr>
                         <td><button><a href="04-index.php">Back</a></button></td>
                         <td>
                             <input type="reset" value="Clear Form" id="res" class="btn" />
@@ -264,6 +261,7 @@
     </div>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/additional-methods.min.js"></script>
     <script src="js/02_script.js"></script>
 </body>
 </html>

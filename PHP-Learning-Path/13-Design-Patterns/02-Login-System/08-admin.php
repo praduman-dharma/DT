@@ -1,4 +1,7 @@
-<?php include "01-database-connection.php"; ?>
+<?php
+require_once "02-functions.php";
+requireRole('admin');
+include "01-database-connection.php"; ?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -27,17 +30,21 @@
     <div class="container">
         <div class="row">
             <div class="col-sm-12">
+                <?php if (isset($_GET['error'])) { echo "<p style='color:red'>" . htmlspecialchars($_GET['error']) . "</p>"; } ?>
                 <?php 
                     // Normal way
                     /*
                     if(isset($_REQUEST["delete"])){
-                        $sql = "select * from form where id={$_REQUEST['id']}";
-                        $result = mysqli_query($conn,$sql);
+                        $stmt = mysqli_prepare($conn, "select * from form where id=?");
+                        mysqli_stmt_bind_param($stmt, "i", $_REQUEST['id']);
+                        mysqli_stmt_execute($stmt);
+                        $result = mysqli_stmt_get_result($stmt);
                         if($row = mysqli_fetch_assoc($result)){
                             unlink("uploads/".$row['image_url']);
                         }
-                        $sql = "Delete from form where id= {$_REQUEST['id']}";
-                        if(mysqli_query($conn,$sql)){
+                        $stmt = mysqli_prepare($conn, "Delete from form where id= ?");
+                        mysqli_stmt_bind_param($stmt, "i", $_REQUEST['id']);
+                        if(mysqli_stmt_execute($stmt)){
                             // echo "Record Deleted";
                         } else {
                             echo "Unable to Delete";
@@ -45,7 +52,7 @@
                     }
                     */
                     // with function
-                    include("02-functions.php");
+                    // (02-functions.php is loaded at the top)
                     delete();
                 ?>
                 <?php
@@ -67,17 +74,17 @@
                             <tbody><?php
                                 while($row = mysqli_fetch_assoc($result)){ ?>
                                     <tr>
-                                        <td class="data"><?=$row['id']?></td>
-                                        <td><img src="uploads/<?=$row['image_url']?>"></td>
-                                        <td  class="data"><?=$row['name']?></td>
-                                        <td class="data"><?=$row['email']?></td>
-                                        <td class="data"><?=$row['gender']?></td>
-                                        <td class="data"><?=$row['country']?></td>
+                                        <td class="data"><?=(int)$row['id']?></td>
+                                        <td><img src="uploads/<?=htmlspecialchars((string)$row['image_url'])?>"></td>
+                                        <td  class="data"><?=htmlspecialchars((string)$row['name'])?></td>
+                                        <td class="data"><?=htmlspecialchars((string)$row['email'])?></td>
+                                        <td class="data"><?=htmlspecialchars((string)$row['gender'])?></td>
+                                        <td class="data"><?=htmlspecialchars((string)$row['country'])?></td>
                                         <td class="data"><form action="11-update.php" method="post">
-                                                <input type="hidden" name="id" value="<?=$row['id']?>"><input type="submit" class="btn btn-sm btn-warning" name="edit" value="Edit">
+                                                <input type="hidden" name="id" value="<?=(int)$row['id']?>"><input type="submit" class="btn btn-sm btn-warning" name="edit" value="Edit">
                                             </form></td>
                                         <td class="data"><form action="" method="post">
-                                            <input type="hidden" name="id" value="<?=$row['id']?>"><input type="submit" class="btn btn-sm btn-danger" name="delete" value="Delete">
+                                            <input type="hidden" name="id" value="<?=(int)$row['id']?>"><input type="submit" class="btn btn-sm btn-danger" name="delete" value="Delete">
                                         </form></td>
                                     </tr>
                             <?php   }  ?>

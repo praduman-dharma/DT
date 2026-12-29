@@ -1,5 +1,9 @@
 <?php
  require_once('01-database.php');
+ if(!isset($_GET['id'])){
+    header('location:05-view.php');     // open this page with the Edit link
+    exit;
+ }
  $id = $_GET['id'];
  $res = $database->read($id);
  $r = mysqli_fetch_assoc($res);
@@ -7,14 +11,15 @@
     if(empty($_REQUEST['fname']) || empty($_REQUEST['lname']) || empty($_REQUEST['email'])){
 		echo "<p style='color:red'>Please,Fill All Fields</p>";
 	 } else {
-	 $fname = $database->sanitize($_POST['fname']);
-	 $lname = $database->sanitize($_POST['lname']);
-	 $email = $database->sanitize($_POST['email']);
+	 $fname = $_POST['fname'];
+	 $lname = $_POST['lname'];
+	 $email = $_POST['email'];
 	 $gender = $_POST['gender'];
 	 $age = $_POST['age'];
 
 	$res = $database->update($fname, $lname, $email, $gender, $age, $id);
 	if($res){
+	 	$r = mysqli_fetch_assoc($database->read($id));   // show the new values in the form
 	 	echo "Successfully updated data";
 	}else{
 	 	echo "failed to update data";
@@ -40,21 +45,21 @@
 	<div class="form-group">
 	    <label for="input1" class="col-sm-2 control-label">First Name</label>
 	    <div class="col-sm-10">
-	      <input type="text" name="fname"  class="form-control" id="input1" value="<?php echo $r['firstname'] ?>" placeholder="First Name" />
+	      <input type="text" name="fname"  class="form-control" id="input1" value="<?php echo htmlspecialchars((string)$r['firstname']); ?>" placeholder="First Name" />
 	    </div>
 	</div>
 
 	<div class="form-group">
 	    <label for="input1" class="col-sm-2 control-label">Last Name</label>
 	    <div class="col-sm-10">
-	      <input type="text" name="lname"  class="form-control" id="input1" value="<?php echo $r['lastname'] ?>" placeholder="Last Name" />
+	      <input type="text" name="lname"  class="form-control" id="input1" value="<?php echo htmlspecialchars((string)$r['lastname']); ?>" placeholder="Last Name" />
 	    </div>
 	</div>
 
 	<div class="form-group">
 	    <label for="input1" class="col-sm-2 control-label">E-Mail</label>
 	    <div class="col-sm-10">
-	      <input type="email" name="email"  class="form-control" id="input1" value="<?php echo $r['email'] ?>" placeholder="E-Mail" />
+	      <input type="email" name="email"  class="form-control" id="input1" value="<?php echo htmlspecialchars((string)$r['email']); ?>" placeholder="E-Mail" />
 	    </div>
 	</div>
 
@@ -74,7 +79,7 @@
 	<label for="input1" class="col-sm-2 control-label">Age</label>
 	<div class="col-sm-10">
 		<select name="age" class="form-control">
-			<option>Select Your Age</option>
+			<option value="0">Select Your Age</option>
 			<option value="20" <?php if($r['age'] == '20'){ echo "selected";} ?>>20</option>
 			<option value="21" <?php if($r['age'] == '21'){ echo "selected";} ?>>21</option>
 			<option value="22" <?php if($r['age'] == '22'){ echo "selected";} ?>>22</option>

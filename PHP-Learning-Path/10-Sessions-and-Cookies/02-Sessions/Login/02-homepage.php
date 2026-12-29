@@ -3,7 +3,7 @@
 
     if (!isset($_SESSION['luser'])) {
         echo "Please Login again<br>";
-        echo "<a href='http://localhost/DT/PHP/PHP/PhpBasic5/Session/Login/login.php'>Click Here to Login</a>";
+        echo "<a href='01-login.php'>Click Here to Login</a>";
         
     }
     else {
@@ -11,7 +11,7 @@
 
         if ($now > $_SESSION['expire']) {
             session_destroy();
-            echo "Your session has expired! <br> <a href='http://localhost/DT/PHP/PHP/PhpBasic5/Session/Login/login.php'>Login again</a>";
+            echo "Your session has expired! <br> <a href='01-login.php'>Login again</a>";
         }
         else { //Starting this else one [else1]
 ?>
@@ -21,7 +21,7 @@
                 Welcome
                 <?php
                     echo $_SESSION['luser'] . "</h2><br>";
-                    echo "<a href='http://localhost/DT/PHP/PHP/PhpBasic5/Session/Login/logout.php'>Log out</a>";
+                    echo "<a href='03-logout.php'>Log out</a>";
                 ?>
             </html>
             <script>

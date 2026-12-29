@@ -39,7 +39,7 @@
             while($images = mysqli_fetch_assoc($res)){  ?>
 
             <div class="alb">
-                <img src="uploads/<?=$images['image_url']?>">
+                <img src="uploads/<?=htmlspecialchars((string)$images['image_url'])?>">
             </div>
 
     <?php }  }?>

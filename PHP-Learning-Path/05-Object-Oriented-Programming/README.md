@@ -12,11 +12,16 @@ Understand OOP fundamentals.
 - **02-this-keyword.php** — Reference object properties
 - **03-constructors.php** — Initialize objects with constructors
 - **04-destructors.php** — Cleanup with destructors
+- **05-getters-and-setters.php** — Set and read properties through methods; instanceof
+- **06-constructor-with-properties.php** — Set several properties in the constructor
+- **07-destructor-order.php** — See when the destructor runs
 
 ### 02-Inheritance/
 Extend functionality through inheritance.
 
 - **01-inheritance-basics.php** — Extend parent classes
+- **02-multiple-child-classes.php** — Several child classes of one parent
+- **03-parent-constructor.php** — Call the parent constructor with parent::__construct()
 
 ### 03-Access-Modifiers/
 Control visibility of class members.
@@ -24,6 +29,7 @@ Control visibility of class members.
 - **01-public-modifier.php** — Publicly accessible members
 - **02-private-modifier.php** — Private members (encapsulation)
 - **03-protected-modifier.php** — Protected members (inheritance)
+- **04-private-constructor.php** — A private constructor blocks "new" from outside
 
 ### 04-Advanced-OOP/
 Master advanced OOP concepts.
@@ -38,6 +44,7 @@ Master advanced OOP concepts.
 - **08-interfaces-complete.php** — Complete interface examples
 - **09-method-overriding.php** — Override parent methods
 - **10-final-classes-methods.php** — Prevent overriding with final
+- **11-static-with-inheritance.php** — Use a static property of the parent class
 
 ### 05-File-Inclusion/
 Organize code across multiple files.

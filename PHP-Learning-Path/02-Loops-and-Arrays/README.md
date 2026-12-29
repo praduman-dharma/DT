@@ -18,7 +18,7 @@ Execute code multiple times with different conditions.
 Organize and manipulate collections of data.
 
 - **01-indexed-arrays.php** — Arrays with numeric keys
-- **02-array-functions.php** — count(), array(), etc.
+- **02-array-functions.php** — Create, change and copy arrays
 - **03-associative-arrays.php** — Arrays with string keys
 - **04-count-function.php** — Count array elements
 - **05-array-iteration.php** — Looping through arrays
@@ -27,6 +27,7 @@ Organize and manipulate collections of data.
 - **08-array-operators.php** — Union and comparison operators
 - **09-multidimensional-arrays.php** — Arrays of arrays
 - **10-multidimensional-iteration.php** — Looping nested structures
+- **11-double-arrow-operator.php** — The => operator in arrays
 
 ## Key Concepts
 

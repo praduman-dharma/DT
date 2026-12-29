@@ -1,7 +1,8 @@
 <?php
     session_start();
 
-    echo $_SESSION["favcolor"];         // Accessing data of session variable
+    // Run 02-storing-session-data.php first, it sets this value
+    echo $_SESSION["favcolor"] ?? "favcolor is not set yet ";         // Accessing data of session variable
 
     // print_r($_SESSION);         //  It will show all the session variable values
 

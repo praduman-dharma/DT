@@ -16,8 +16,9 @@
         }
 
         public function create($fname,$lname,$email,$gender,$age){
-            $sql = "INSERT INTO `crud` (firstname, lastname, email, gender, age) VALUES ('$fname', '$lname', '$email', '$gender', '$age')";
-            $res = mysqli_query($this->connection, $sql);
+            $stmt = mysqli_prepare($this->connection, "INSERT INTO `crud` (firstname, lastname, email, gender, age) VALUES (?, ?, ?, ?, ?)");
+            mysqli_stmt_bind_param($stmt, "ssssi", $fname, $lname, $email, $gender, $age);
+            $res = mysqli_stmt_execute($stmt);
             if($res){
                  return true;
             }else{
@@ -26,26 +27,32 @@
         }
 
         public function read($id=null){
-            $sql = "SELECT * FROM `crud`";
-            if($id){ $sql .= " WHERE id=$id";}
-            $res = mysqli_query($this->connection, $sql);
-            return $res;
+            if($id){
+                $stmt = mysqli_prepare($this->connection, "SELECT * FROM `crud` WHERE id = ?");
+                mysqli_stmt_bind_param($stmt, "i", $id);
+                mysqli_stmt_execute($stmt);
+                return mysqli_stmt_get_result($stmt);
+            }
+            return mysqli_query($this->connection, "SELECT * FROM `crud`");
         }
 
         public function update($fname,$lname,$email,$gender,$age, $id){
-            $sql = "UPDATE `crud` SET firstname='$fname', lastname='$lname', email='$email', gender='$gender', age='$age' WHERE id=$id";
-            $res = mysqli_query($this->connection, $sql);
-            return $res;
+            $stmt = mysqli_prepare($this->connection, "UPDATE `crud` SET firstname=?, lastname=?, email=?, gender=?, age=? WHERE id=?");
+            mysqli_stmt_bind_param($stmt, "ssssii", $fname, $lname, $email, $gender, $age, $id);
+            return mysqli_stmt_execute($stmt);
         }
 
+        // Only needed when a value is placed directly inside an SQL string.
+        // The methods above use prepared statements, so they do not need it.
         public function sanitize($var){
             $return = mysqli_real_escape_string($this->connection, $var);
             return $return;
         }
 
         public function delete($id){
-            $sql = "DELETE FROM `crud` WHERE id= $id";
-            $res = mysqli_query($this->connection, $sql);
+            $stmt = mysqli_prepare($this->connection, "DELETE FROM `crud` WHERE id = ?");
+            mysqli_stmt_bind_param($stmt, "i", $id);
+            $res = mysqli_stmt_execute($stmt);
             if($res){
                 return true;
             } else {
