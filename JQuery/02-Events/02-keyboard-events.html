@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mouse Events</title>
+    <title>Keyboard Events</title>
     <style>
         body{
             font-family: arial;
@@ -17,7 +17,14 @@
     </style>
 </head>
 <body>
-    <h1>jQuery Mouse Events</h1>
+    <!--
+        jQuery Keyboard Events
+        keydown   when a key is pressed down
+        keypress  when a key that types a character is pressed (old, use keydown in new code)
+        keyup     when the key is released
+        Click on the page, then press a key to see the colors.
+    -->
+    <h1>jQuery Keyboard Events</h1>
     <div id="box">
         <h2>Test Box</h2>
         <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nostrum, aliquid!</p>
@@ -27,11 +34,11 @@
     <script>
         $(document).ready(function(){ 
 
-            $('body').keypress(function(){
+            $('body').keypress(function(){       // orange while the key is pressed
                 $(this).css('background-color','orange');
             });
 
-            $('body').keyup(function(){
+            $('body').keyup(function(){          // green after the key is released
                 $(this).css('background-color','green');
             })
 

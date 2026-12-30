@@ -6,6 +6,11 @@
       <link rel='stylesheet' href='style.css' type='text/css'/>
    </head>
    <body>
+      <!--
+          Form Validation with the jQuery Validate Plugin
+          The plugin checks the form. We only write the rules and messages in script.js.
+          The rules use the name of the field, not the id.
+      -->
       <h2>jQuery Form Validation</h2>
       <div class="container">
          <form id="frm" method="post"> 
@@ -24,7 +29,7 @@
 			<input type="submit" value="Submit">
          </form>
       </div>
-	  <script src="https://code.jquery.com/jquery-3.6.0.min.js" ></script>
+	  <script src="../../lib/jquery.js" ></script>
 	  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js" ></script>
 	  <script src="script.js" ></script>
    </body>

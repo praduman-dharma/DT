@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Selectors</title>
+    <style>
+        body{
+            font-family: arial;
+        }
+        #box{
+            padding: 10px;
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+<body>
+    <!--
+        jQuery Selectors
+        A selector finds the elements that you want to change.
+        $('#id')     one element by its id
+        $('.class')  all elements with that class
+        $('li')      all elements with that tag
+        css(property, value) changes the style of the selected elements.
+    -->
+    <h1>jQuery Selectors</h1>
+    <div id="box" class="test">
+        <h2>Test Box 2</h2>
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Officiis, recusandae!</p>
+    </div>
+
+    <ul id="list">
+        <li>Orange</li>
+        <li class="test">Banana</li>
+        <li>Grapes</li>
+        <li class="test">Apple</li>
+        <li>Guava</li>
+    </ul>
+    
+    <script src="../lib/jquery.js"></script>
+    <script>
+        $(document).ready(function(){
+            // Run one example at a time: remove the comment from the line you want
+            // and comment out the others.
+
+            // By id
+            // $('#list').css('color','red');                      // text color of the list
+            // $('#list').css('border','2px solid red');           // border around the list
+            // $('#list li').css('border','2px solid blue');       // border on every li in the list
+
+            // By class
+            $('.test').css('border','2px solid red');              // every element with class="test"
+
+            // By position (the index starts from 0)
+            // $('li:first').css('border','2px solid red');        // first li
+            // $('li:last').css('border','2px solid red');         // last li
+            // $('ul li:eq(2)').css('border','2px solid red');     // li with index 2 (the third li)
+            // $('ul li:gt(2)').css('border','2px solid red');     // li with index greater than 2
+            // $('ul li:lt(2)').css('border','2px solid red');     // li with index less than 2
+
+            // All elements
+            // $('*').css('color','blue');                         // text color of all elements
+            // $('*').css('border','2px solid red');               // border on all elements
+        });
+    </script>
+</body>
+</html>

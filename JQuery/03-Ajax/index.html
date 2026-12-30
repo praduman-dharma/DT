@@ -4,9 +4,17 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>jQuery Ajax</title>
 </head>
 <body>
+    <!--
+        jQuery Ajax
+        Ajax loads data from the server without reloading the page.
+        $.get(url, function)         asks the server for data
+        $.post(url, data, function)  sends data to the server
+        data is the answer of the server, status is "success" if it worked.
+        This page needs a web server; see the README.
+    -->
      <div class="container">
          <p id="changehere"> This line is going to be change.. </p>
          <button class="btnclick">Click</button>
@@ -23,7 +31,7 @@
                         alert(status);
                 });
 
-                // Post request  - This file and related file must be in htdocs folder
+                // Post request  - needs a server that runs PHP, because of post.php
                 // $.post('post.php',{name : "Praduman",lname : "Pandey"}, function(data,status){
                 //     $('#changehere').html(data);
                 //     alert(status);

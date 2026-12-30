@@ -1,3 +1,8 @@
+// jQuery Validate Plugin
+//  rules          what every field needs (the key is the name of the field)
+//  messages       the text to show when a rule fails
+//  submitHandler  runs only when all fields are valid
+
 jQuery('#frm').validate({
 	rules:{
 		name:"required",

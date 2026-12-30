@@ -8,6 +8,14 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!--
+        jQuery Syntax:  $(selector).action()
+        $         means jQuery
+        selector  finds the HTML elements, same as in CSS
+        action    is the jQuery method that runs on them
+        $(document).ready() waits until the page is loaded.
+        Open the browser console (F12) to see the output.
+    -->
     <div id="test1">
         <h2>Test Box 1</h2>
         <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Illum, numquam!</p>
@@ -18,11 +26,11 @@
         <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Illum, numquam!</p>
     </div>
 
-    <script src="../../lib/jquery.js"></script>
+    <script src="../lib/jquery.js"></script>
     <script>
         $(document).ready(function(){
             // console.log("hello");
-            var a = $('#test1').html();
+            var a = $('#test1').html();       // html() returns the HTML inside the element
             console.log(a);
 
             var b = $('#test2').html();
