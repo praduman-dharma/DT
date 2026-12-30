@@ -2,9 +2,10 @@
 
 namespace Conceptive\CustomApi\Model\Api;
 
+use Conceptive\CustomApi\Api\CustomInterface;
 use Psr\Log\LoggerInterface;
 
-class Custom
+class Custom implements CustomInterface
 {
     protected $logger;
 

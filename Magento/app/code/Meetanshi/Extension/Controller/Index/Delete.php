@@ -7,8 +7,10 @@ use Magento\Framework\View\Result\PageFactory;
 use Meetanshi\Extension\Model\ExtensionFactory;
 use Magento\Framework\Controller\ResultFactory;
 use Magento\Framework\App\Action\Action;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 
-class Delete extends Action
+// POST only: Magento also checks the form key, so opening a URL cannot delete a record
+class Delete extends Action implements HttpPostActionInterface
 {
     protected $resultPageFactory;
     protected $extensionFactory;
@@ -27,14 +29,14 @@ class Delete extends Action
     public function execute()
     {
         try {
-            $data = (array)$this->getRequest()->getParams();
-            if ($data) {
-                $model = $this->extensionFactory->create()->load($data['id']);
+            $id = (int)$this->getRequest()->getPost('id');
+            $model = $this->extensionFactory->create()->load($id);
+            if ($model->getId()) {
                 $model->delete();
                 $this->messageManager->addSuccessMessage(__("Record Delete Successfully."));
             }
         } catch (\Exception $e) {
-            $this->messageManager->addErrorMessage($e, __("We can\'t delete record, Please try again."));
+            $this->messageManager->addExceptionMessage($e, __("We can't delete record, Please try again."));
         }
         $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
         $resultRedirect->setUrl($this->_redirect->getRefererUrl());

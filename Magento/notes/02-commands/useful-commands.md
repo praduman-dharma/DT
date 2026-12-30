@@ -2,6 +2,8 @@
 
 ## PHP Version Management
 
+Full guide: [How to Install PHP on Ubuntu](../../../Ubuntu/how-to-install-php.md)
+
 ```bash
 # Disable old version and enable new version
 sudo a2dismod php8.1
@@ -51,6 +53,11 @@ sudo rm -rf generated/metadata generated/code
 ## Static Content Deploy
 
 ```bash
+
+alias magento="php bin/magento"
+
+mage s:up && mage s:d:c && mage s:s:d -f && mage c:f
+
 sudo bin/magento setup:static-content:deploy -l en_US -l ar_SA -a frontend -t Vendor/theme -t Vendor/theme_rtl -f
 ```
 
@@ -111,15 +118,74 @@ rm filename
 zip -r archive_name.zip folder_name/
 zip archive_name.zip file1.txt file2.txt
 zip -r archive_name.zip folder_name -x "*.log"
+zip -r archive_name.zip folder_name -x "excluded_folder_name/*"
+zip -r archive_name.zip folder_name -x "excluded_folder_name/*" -x "excluded_folder_name_2/*"
 zip -r archive_name.zip folder1/ folder2/
 
 # Extract zip
 unzip my_archive.zip
 unzip my_archive.zip -d /path/to/destination/
-unzip -l my_archive.zip
+unzip -l my_archive.zip # List contents of zip without extracting
 unzip my_archive.zip file1.txt file2.txt
 unzip -o my_archive.zip
 unzip -n my_archive.zip
+
+
+# Create tar
+tar -cvf archive_name.tar folder_name/
+tar -cvf archive_name.tar file1.txt file2.txt
+tar -cvf archive_name.tar folder_name --exclude="*.log"
+tar -cvf archive_name.tar folder_name --exclude="excluded_folder_name"
+tar -cvf archive_name.tar folder_name --exclude="excluded_folder_name" --exclude="excluded_folder_name_2"
+tar -cvf archive_name.tar folder1/ folder2/
+
+# Create tar.gz (compressed)
+tar -czvf archive_name.tar.gz folder_name/
+tar -czvf archive_name.tar.gz folder_name --exclude="*.log"
+tar -czvf archive_name.tar.gz folder_name --exclude="excluded_folder_name" --exclude="excluded_folder_name_2"
+tar -czvf archive_name.tar.gz folder1/ folder2/
+
+# List contents of tar
+tar -tf archive_name.tar
+tar -tzvf archive_name.tar.gz
+
+# Extract tar
+tar -xvf archive_name.tar
+tar -xzvf archive_name.tar.gz
+tar -xvf archive_name.tar -C /path/to/destination/
+tar -xzvf archive_name.tar.gz -C /path/to/destination/
+
+# Extract specific files
+tar -xvf archive_name.tar file1.txt
+tar -xzvf archive_name.tar.gz folder_name/file2.txt
+
+# Test tar without extracting (dry-run)
+tar -tvf archive_name.tar
+tar -tzvf archive_name.tar.gz
+```
+
+## Download / Upload TAR via SSH (Using Key File)
+```bash
+# Download file from server using key (.pem / .rsa)
+scp -i /path/to/key.pem user@server:/path/to/archive_name.tar.gz .
+
+# Upload file to server
+scp -i /path/to/key.pem archive_name.tar.gz user@server:/path/to/destination/
+
+# Download entire folder using tar + ssh
+ssh -i /path/to/key.pem user@server "tar -czf - /path/to/folder" > folder_backup.tar.gz
+
+# Using rsync
+rsync -avz user@server:/path/to/folder/ ./local_folder/
+
+# Using rsync with progress
+rsync -avzh --progress user@server:/path/to/folder/ ./local_folder/
+
+# Using rsync with key file
+rsync -avz -e "ssh -i /path/to/key.pem" user@server:/path/to/folder/ ./local_folder/
+
+# Resume interrupted download with rsync (recommended for large files)
+rsync -P -avz -e "ssh -i /path/to/key.pem" user@server:/path/to/large_file.tar.gz .
 ```
 
 ## Search Operations
@@ -130,12 +196,21 @@ grep -rnw 'vendor/' -e '#ff5501' --include \*.less
 grep -rnw 'vendor/' -e '@color-orange-red1' --include \*.less
 grep -r "Vendor_Module" --include="config.php" .
 
+grep -r "domReady" --include="requirejs-config.js" app vendor
+
+grep -RFi --include="*.xml" "Magento\\Theme\\Block\\Html\\Topmenu" app vendor
+
+
+
+
 # Find files
 find /path/to/magento/root -type f -name "product_form.xml"
 find . -type f -name "swatch-renderer.js"
 find /path/to/search -type f -regex '.*\(bkp\|bk\|backup\|copy\|old\|bak\|tmp\).*'
 find /var/www/html -name "product_listing.xml"
 find /var/www/html -iname "product_listing.xml"
+find vendor -type f -name "*-bkp-08-06-2026*"
+
 ```
 
 ## File Content Operations
@@ -158,7 +233,7 @@ tail -n 100 user.log | grep "demo@example.com"
 ```bash
 # Download files
 wget http://example.com/path/to/file.zip
-wget --mirror --convert-links https://demo.example.com/index.html
+wget --mirror --convert-links https://carousel-slider.uiinitiative.com/
 wget --mirror --convert-links --wait=2 https://test.example.com/
 ```
 
@@ -169,6 +244,30 @@ wget --mirror --convert-links --wait=2 https://test.example.com/
 sudo kill -9 59799
 ps -a  # Check process IDs
 ```
+
+## Hard Link Creation
+Hard links allow multiple filenames to reference the same inode on disk.   
+
+```bash
+# Create hard link
+ln TARGET LINK_NAME
+ln /path/to/original /path/to/hardlink
+ln /var/www/html/magento2/pub/media/image.jpg /home/demo_user/media_image_link.jpg
+```
+
+
+## Sylink Creation
+Symbolic links are useful for creating shortcuts or references to files and directories.
+
+```bash
+# Create symbolic link
+ln -s TARGET LINK_NAME
+ln -s /path/to/original /path/to/symlink
+
+ln -s /var/www/html/magento2/pub/media/ /home/demo_user/media_link
+ln -s actindo pub/actindo
+```
+
 
 # Service Management
 
@@ -251,21 +350,71 @@ git revert -n 93303edee
 
 # Search logs
 git log --grep="search_term"
+
+# Search for changes in specific file
+git log -S "classyllama/module-avatax" -- composer.json
+
+# Search for changes in specific file with patch details
+git log -p -S "classyllama/module-avatax" -- composer.json
+
+
+# Search for changes in specific file with patch details and file name
+git status --porcelain vendor/magento | grep '\.phtml$'
+
+
+# Search for changes in specific file with patch details and file name using diff
+git diff --name-only vendor/magento | grep '\.phtml$'
+
+
+# Fix Aborting Issue
+1. git restore --source=HEAD --staged --worktree vendor/
+
+2. git clean -fd vendor/
+
+3. git pull origin your-branch-name
+
+# or
+
+git checkout -f branch
+
+# Fetch all branches and tags from remote repository
+git fetch --all
+
+# Fetch specific branch from remote repository
+git fetch origin
+
+# List all remote branches
+git branch -r
+
+# don't show the file mode changes in git status and git diff
+git config core.fileMode false
+
+
+# Generate a patch file for a specific commit
+git format-patch -1 <commit-hash>
+
+# Generate a patch file for the last commit
+git format-patch -1 HEAD
+
+# Generate patch files for a range of commits
+git format-patch <start-commit-hash>..<end-commit-hash>
+
 ```
+
 
 # Magento 2 Commands
 
 ## Admin User
 
 ```bash
-sudo bin/magento admin:user:create --admin-user=admin --admin-password=admin123 --admin-email=admin@example.com --admin-firstname=Admin --admin-lastname=User
+sudo bin/magento admin:user:create --admin-user=<admin-username> --admin-password=<your-password> --admin-email=admin@example.com --admin-firstname=Admin --admin-lastname=User
 ```
 
 ## Configuration
 
 ```bash
 # Minify CSS/JS
-php bin/magento config:show dev/js/merge_files 1
+php bin/magento config:set dev/js/merge_files 1
 php bin/magento config:set dev/js/minify_files 1
 php bin/magento config:set dev/css/minify_files 1
 php bin/magento config:set dev/css/merge_css_files 1
@@ -332,6 +481,9 @@ $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/exception.log');
 $logger = new \Zend_Log();
 $logger->addWriter($writer);
 $logger->info("log message");
+$logger->info("data: " . print_r($data, true));
+
+$logger->info("Current URL:" . $this->getRequest()->getUriString());
 ```
 
 ## Export Process

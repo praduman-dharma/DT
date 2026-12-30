@@ -111,6 +111,8 @@ composer clear-cache
 
 ## 🩹 Custom Patches
 
+The files are in [patches/magento-2.4.7](../../patches/magento-2.4.7/). Copy the one you need to the Magento root folder and run the command there.
+
 ### Fix: Unable to Filter Orders by Date in Admin
 ```bash
 patch -p1 < BUNDLE-3357-unable-to-filter-order-in-admin-by-date.patch
@@ -118,5 +120,5 @@ patch -p1 < BUNDLE-3357-unable-to-filter-order-in-admin-by-date.patch
 
 ### Fix: `di:info` Command Issue
 ```bash
-patch -p1 < di-info-command-fix.patch
+patch -p1 < dev-di-info-command-fix.patch
 ```

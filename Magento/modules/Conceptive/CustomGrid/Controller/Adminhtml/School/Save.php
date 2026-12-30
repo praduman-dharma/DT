@@ -13,6 +13,11 @@ use Magento\Framework\Exception\LocalizedException;
 
 class Save extends Action
 {
+    /**
+     * Authorization level of a basic admin session
+     */
+    const ADMIN_RESOURCE = 'Conceptive_CustomGrid::save';
+
     protected $schoolFactory;
     protected $schoolProductFactory;
     protected $filesystem;

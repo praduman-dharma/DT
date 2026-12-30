@@ -25,7 +25,7 @@ app/code/Conceptive/CustomCache/
 ### 1. **Custom Cache Type**
 
 - Defined in `etc/cache.xml`
-- Cache type name: `conceptivecustomcache`
+- Cache type name: `conceptive_custom_cache`
 - Cache identifier: `conceptive_custom_cache`
 - Cache tag: `CONCEPTIVE_CUSTOM_CACHE`
 - Registered for management under **System > Cache Management**
@@ -59,7 +59,7 @@ After installing the module, manage your custom cache using Magento CLI:
 
 ```bash
 php bin/magento cache:status
-php bin/magento cache:clean conceptivecustomcache
+php bin/magento cache:clean conceptive_custom_cache
 php bin/magento cache:flush
 ```
 

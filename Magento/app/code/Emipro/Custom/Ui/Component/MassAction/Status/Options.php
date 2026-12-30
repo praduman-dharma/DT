@@ -6,7 +6,7 @@
 namespace Emipro\Custom\Ui\Component\MassAction\Status;
 
 use Magento\Framework\UrlInterface;
-use Zend\Stdlib\JsonSerializable;
+use JsonSerializable;
 
 class Options implements JsonSerializable
 {
@@ -68,6 +68,7 @@ class Options implements JsonSerializable
      *
      * @return array
      */
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         if ($this->options === null) {

@@ -74,28 +74,23 @@ If you need a **separate queue** for your module’s cron jobs, you can define a
 
 ### **Steps to Create a Custom Cron Group**
 
-#### **1. Define the Cron Group in `di.xml`**
+#### **1. Define the Cron Group in `cron_groups.xml`**
 
-📂 `app/code/Conceptive/CustomModule/etc/di.xml`
+📂 `app/code/Conceptive/CustomModule/etc/cron_groups.xml`
 
 ```xml
+<?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:noNamespaceSchemaLocation="urn:magento:framework/ObjectManager/etc/config.xsd">
-
-    <type name="Magento\Cron\Model\Groups\Config">
-        <arguments>
-            <argument name="groups" xsi:type="array">
-                <item name="custom_group" xsi:type="array">
-                    <item name="schedule_generate_every" xsi:type="string">1</item>
-                    <item name="schedule_ahead_for" xsi:type="string">10</item>
-                    <item name="schedule_lifetime" xsi:type="string">5</item>
-                    <item name="history_cleanup_every" xsi:type="string">10</item>
-                    <item name="history_success_lifetime" xsi:type="string">60</item>
-                    <item name="history_failure_lifetime" xsi:type="string">600</item>
-                </item>
-            </argument>
-        </arguments>
-    </type>
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/cron_groups.xsd">
+    <group id="custom_group">
+        <schedule_generate_every>1</schedule_generate_every>
+        <schedule_ahead_for>10</schedule_ahead_for>
+        <schedule_lifetime>5</schedule_lifetime>
+        <history_cleanup_every>10</history_cleanup_every>
+        <history_success_lifetime>60</history_success_lifetime>
+        <history_failure_lifetime>600</history_failure_lifetime>
+        <use_separate_process>1</use_separate_process>
+    </group>
 </config>
 ```
 

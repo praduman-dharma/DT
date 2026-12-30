@@ -1,6 +1,6 @@
 <?php
 
-namespace Conceptive\DeliveryDdate\Plugin\Checkout;
+namespace Conceptive\DeliveryDate\Plugin\Checkout;
 
 /**
  * One page checkout processing model
@@ -22,22 +22,22 @@ class PaymentInformationManagementPlugin
         \Closure $proceed,
         $cartId,
         \Magento\Quote\Api\Data\PaymentInterface $paymentMethod,
-        \Magento\Quote\Api\Data\AddressInterface $billingAddress = null
+        ?\Magento\Quote\Api\Data\AddressInterface $billingAddress = null
     ) {
         $result = $proceed($cartId, $paymentMethod, $billingAddress);
 
         if ($result) {
 
-            $orderComment = $paymentMethod->getExtensionAttributes();
-            if ($orderComment->getComment())
-                $comment = trim($orderComment->getComment());
-            else
-                $comment = '';
+            $extensionAttributes = $paymentMethod->getExtensionAttributes();
+            $comment = $extensionAttributes ? trim((string) $extensionAttributes->getComment()) : '';
 
-
-            $history = $order->addStatusHistoryComment($comment);
-            $history->save();
-            $order->setCustomerNote($comment);
+            if ($comment !== '') {
+                // $result is the ID of the order that was just placed
+                $order = $this->orderRepository->get($result);
+                $order->addCommentToStatusHistory($comment);
+                $order->setCustomerNote($comment);
+                $this->orderRepository->save($order);
+            }
         }
 
         return $result;

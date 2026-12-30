@@ -54,7 +54,9 @@ Returns the email of the logged-in customer or `Guest Email Not Available` if no
 ```
 
 ### `recentOrders(limit: Int = 5): [Order]`
-Returns the recent orders of a logged-in customer.
+Returns the most recent orders.
+
+> **Testing only:** the customer check in `Model/Resolver/RecentOrders.php` is commented out, so this returns the orders of all customers to anyone. Uncomment it before real use.
 
 #### Example Query:
 ```graphql

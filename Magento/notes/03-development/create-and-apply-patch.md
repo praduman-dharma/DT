@@ -88,21 +88,55 @@ composer update --lock
 
 ## **2. Creating and Applying a Git Patch (For Local Development)**
 
-If you have local changes and want to apply them as a patch:
+Run all commands in the Magento root directory. The example changes one file in `vendor/`.
 
-### **Step 1: Create a Patch**
+### **Step 1: Stage the Original File**
 
-Navigate to the Magento root directory and run:
-
-```sh
-git diff > my-fix.patch
-```
-
-### **Step 2: Apply the Patch**
+`vendor/` is usually ignored by Git, so use `-f` to add the file:
 
 ```sh
-patch -p1 < my-fix.patch
+git add -f vendor/magento/module-customer/Block/CustomerData.php
 ```
+
+### **Step 2: Make Your Changes**
+
+Edit and save the file.
+
+### **Step 3: Create the Patch File**
+
+```sh
+git diff vendor/magento/module-customer/Block/CustomerData.php > your-patch-name.patch
+```
+
+This creates `your-patch-name.patch` in the root directory. To include all changed files, run `git diff > your-patch-name.patch`.
+
+### **Step 4: Undo the Changes in the Original File**
+
+Undo your edits in the editor (`Ctrl + Z`), or restore the staged version:
+
+```sh
+git restore vendor/magento/module-customer/Block/CustomerData.php
+```
+
+If you do not want to commit the vendor file, unstage it:
+
+```sh
+git restore --staged vendor/magento/module-customer/Block/CustomerData.php
+```
+
+### **Step 5: Apply the Patch**
+
+```sh
+git apply your-patch-name.patch
+```
+
+Or use the `patch` command:
+
+```sh
+patch -p1 < your-patch-name.patch
+```
+
+> The `-p1` option removes the first part of the file path (`a/` or `b/`).
 
 ---
 

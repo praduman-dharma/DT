@@ -44,11 +44,10 @@ class OperateCustomCache
     public function getCache() {
         $cacheKey  = \Conceptive\CustomCache\Model\Cache\Type\CacheType::TYPE_IDENTIFIER;
 
-        $data = $this->serializer->unserialize( 
-            $this->cache->load($cacheKey)
-        );
+        $data = $this->cache->load($cacheKey);
 
-        return $data;
+        // load() returns false when the cache is empty, for example after a clean
+        return $data ? $this->serializer->unserialize($data) : null;
     }
 
     public function invalidateCache() {

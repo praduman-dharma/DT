@@ -23,19 +23,23 @@ if ($collection->count()) {
                 <?php echo $item->getId() ?>
             </td>
             <td data-th="<?= $block->escapeHtml(__('Name')) ?>" class="col name">
-                <?php echo $item->getName() ?>
+                <?= $block->escapeHtml($item->getName()) ?>
             </td>
             <td data-th="<?= $block->escapeHtml(__('Email')) ?>" class="col email">
-                <?php echo $item->getEmail() ?>
+                <?= $block->escapeHtml($item->getEmail()) ?>
             </td>
             <td data-th="<?= $block->escapeHtml(__('Telephone')) ?>" class="col telephone">
-                <?php echo $item->getTelephone() ?>
+                <?= $block->escapeHtml($item->getTelephone()) ?>
             </td>
             <td data-th="<?= $block->escapeHtml(__('Created At')) ?>"
                 class="col title"><?php echo date('Y-m-d', strtotime($item->getCreatedAt())); ?>
             </td>
             <td data-th="<?= $block->escapeHtml(__('Action')) ?>" class="col delete">
-                <a href="<?php echo $block->getDeleteAction() . 'id/' . $item->getId(); ?>"><?php echo __('Delete') ?></a>
+                <form action="<?= $block->escapeUrl($block->getDeleteAction()) ?>" method="post">
+                    <?= $block->getBlockHtml('formkey') ?>
+                    <input type="hidden" name="id" value="<?= (int)$item->getId() ?>">
+                    <button type="submit" class="action delete"><?= $block->escapeHtml(__('Delete')) ?></button>
+                </form>
             </td>
         </tr>
         <?php endforeach; ?>

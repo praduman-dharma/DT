@@ -174,7 +174,7 @@ PluginA.around -> PluginB.around -> realMethod() -> PluginB.after -> PluginA.aft
 
 ### 🔒 Can `around` skip original method?
 
-Yes. If `aroundFoo()` does **not call `$proceed()`**, the **original method (and any after plugin)** is never called.
+Yes. If `aroundFoo()` does **not call `$proceed()`**, the **original method** is never called, and neither are the plugins with a higher `sortOrder` that it wraps. The `after` methods of the same plugin and of plugins with a lower `sortOrder` still run.
 
 Example:
 

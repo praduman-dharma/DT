@@ -238,13 +238,15 @@ Query:
 
 ---
 
-### **7. Get Payment Methods**
+### **7. Get Payment Methods for a Cart**
 Query:
 ```graphql
 {
-  availablePaymentMethods {
-    code
-    title
+  cart(cart_id: "xxxxxxxxxxxxxxxx") {
+    available_payment_methods {
+      code
+      title
+    }
   }
 }
 ```
@@ -252,16 +254,18 @@ Response:
 ```json
 {
   "data": {
-    "availablePaymentMethods": [
-      {
-        "code": "checkmo",
-        "title": "Check / Money order"
-      },
-      {
-        "code": "paypal_express",
-        "title": "PayPal Express Checkout"
-      }
-    ]
+    "cart": {
+      "available_payment_methods": [
+        {
+          "code": "checkmo",
+          "title": "Check / Money order"
+        },
+        {
+          "code": "paypal_express",
+          "title": "PayPal Express Checkout"
+        }
+      ]
+    }
   }
 }
 ```

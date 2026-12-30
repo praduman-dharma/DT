@@ -4,6 +4,11 @@ namespace Conceptive\CustomGrid\Controller\Adminhtml\School;
 
 class Product extends \Magento\Catalog\Controller\Adminhtml\Product
 {
+    /**
+     * Authorization level of a basic admin session
+     */
+    const ADMIN_RESOURCE = 'Conceptive_CustomGrid::save';
+
     protected $resultLayoutFactory;
 
     public function __construct(

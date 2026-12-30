@@ -9,7 +9,7 @@
             </argument>
         </arguments>
     </virtualType>
-    <virtualType name="ExtensionExtensionFilterPool" type="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider">
+    <virtualType name="ExtensionExtensionDataProvider" type="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider">
         <arguments>
             <argument name="collection" xsi:type="object" shared="false">Meetanshi\Extension\Model\ResourceModel\Extension\Collection</argument>
             <argument name="filterPool" xsi:type="object" shared="false">ExtensionExtensionFilterPool</argument>

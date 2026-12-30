@@ -28,6 +28,8 @@ class RecentOrders implements ResolverInterface
         array $value = null,
         array $args = null
     ) {
+        // TESTING ONLY: the customer check below is commented out, so this returns
+        // the orders of all customers to anyone. Uncomment both parts before real use.
         /*
         $customer = $this->getCustomer->execute($context);
         $customerId = $customer->getId();
