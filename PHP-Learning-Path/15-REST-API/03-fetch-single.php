@@ -1,6 +1,6 @@
 <?php
 
-    // Test this endpoint at /15-REST-API/03-fetch-single.php with the documented request body.
+    // Test in Postman: POST > URL: /15-REST-API/03-fetch-single.php > Body > raw > {"sid":"2"} > Send.
 
     header('Content-Type: application/json');
     header('Access-Control-Allow-Origin: *');

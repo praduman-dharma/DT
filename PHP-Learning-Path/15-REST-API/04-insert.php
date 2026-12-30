@@ -1,6 +1,6 @@
 <?php
     /*
-    Test this endpoint at /15-REST-API/04-insert.php with the documented request body:
+    Test in Postman: POST > URL: /15-REST-API/04-insert.php > Body > raw > {
                                             "sname": "Manoj Kumar",
                                             "sage": 25,
                                             "scity":"Bhopal"

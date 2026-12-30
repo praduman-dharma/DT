@@ -1,6 +1,6 @@
 <?php
 
-    // Test this endpoint at /15-REST-API/07-search.php?search=manoj
+    // Test in Postman: GET > URL: /15-REST-API/07-search.php?search=manoj > Send.
 
     header('Content-Type: application/json');
     header('Access-Control-Allow-Origin: *');

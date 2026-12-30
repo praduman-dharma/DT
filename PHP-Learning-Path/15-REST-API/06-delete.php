@@ -1,6 +1,6 @@
 <?php
 
-// Test the endpoint at /15-REST-API/06-delete.php with the documented request body.
+// Test in Postman: DELETE > URL: /15-REST-API/06-delete.php > Body > raw > {"sid":"2"} > Send.
 
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');

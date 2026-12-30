@@ -1,6 +1,6 @@
 <?php
 
-    // Test the endpoint at /15-REST-API/05-update.php with the documented request body.
+    // Test in Postman: PUT > URL: /15-REST-API/05-update.php > Body > raw > {"sid":"2","sname":"Manoj Kumar","sage":25,"scity":"Bhopal"} > Send.
 
     header('Content-Type: application/json');
     header('Access-Control-Allow-Origin: *');
