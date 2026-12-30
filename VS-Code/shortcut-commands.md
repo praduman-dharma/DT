@@ -27,6 +27,11 @@ Alt + File Number
 Ctrl + B
 ```
 
+## Toggle Left Search
+```
+Ctrl + Shift + F
+```
+
 ## Zoom In and Out
 ```
 Ctrl + - (Zoom Out)
@@ -40,6 +45,11 @@ Ctrl + \ (Backslash)
 - Switch Between Split Screens:
   - `Ctrl + 1`
   - `Ctrl + 2`
+
+## Open Terminal
+```
+Ctrl + `
+```
 
 ## Clear Terminal
 ```
