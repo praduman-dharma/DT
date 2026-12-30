@@ -1,10 +1,14 @@
 # MySQL Database Guide
 
+This guide explains MySQL from the basics to joins, indexes and transactions. The examples use a database called `school_db`.
+
+The file `sample-data.sql` creates this database with sample students, courses and enrollments. See [Import the Sample Data](#import-the-sample-data).
+
 ## 1. Database Fundamentals
 
 ### What is a Database?
 
-Is a Collection of data (Information) stored in format that can easliy be accessed.
+It is a collection of data (information) stored in a format that can easily be accessed.
 
 A database is an organized collection of structured data stored electronically in a computer system. Databases allow for efficient data storage, retrieval, and management.
 
@@ -33,7 +37,20 @@ mysql -u root -p -h localhost
 **Important Notes:**
 - Start MySQL service in XAMPP first
 - For Windows, change drive first: `c:`
-- To exit MySQL: `Ctrl + C` or type `exit`
+- To exit MySQL, type `exit`. In MySQL 8, `Ctrl + C` only cancels the current command
+
+### Import the Sample Data
+Run this in the folder that contains `sample-data.sql`:
+
+```bash
+mysql -u root -p < sample-data.sql
+```
+
+You can run it more than once. It adds only the sample rows that are missing and never deletes tables or data.
+
+After the import, the tables `students`, `courses` and `enrollments` already exist, so skip the `CREATE TABLE` examples for them.
+
+To import and export other databases, see [How to Import and Export Database](../Ubuntu/guides/how-to-import-export-database.md).
 
 ## 3. Database Operations
 
@@ -70,7 +87,7 @@ SHOW DATABASES;
 DROP DATABASE database_name;
 
 -- Example
-DROP DATABASE school_db;
+DROP DATABASE IF EXISTS old_school_db;
 ```
 
 **Via phpMyAdmin:**
@@ -123,7 +140,7 @@ CREATE TABLE students (
 - Use plural names for tables (e.g., `students`)
 - Separate column definitions with commas
 - Always specify NOT NULL for required fields
-- The value is not known.Null doest not mean zero.
+- `NULL` means the value is not known. It does not mean zero
 
 ### Viewing Table Structure
 ```sql
@@ -139,28 +156,27 @@ SHOW COLUMNS FROM students;
 ### Modifying Tables
 ```sql
 -- Add new column
-ALTER TABLE students ADD COLUMN email VARCHAR(100);
+ALTER TABLE students ADD COLUMN phone VARCHAR(20);
 
 -- Drop column
-ALTER TABLE students DROP COLUMN age;
+ALTER TABLE students DROP COLUMN phone;
 
--- Add default value
-ALTER TABLE students MODIFY COLUMN enrollment_date DATE DEFAULT CURDATE();
+-- Add default value (MySQL 8 needs the brackets around CURDATE())
+ALTER TABLE students MODIFY COLUMN enrollment_date DATE DEFAULT (CURDATE());
 ```
 
 ### Deleting Tables
 ```sql
-DROP TABLE students;
+-- Deletes the table and all its data (irreversible!)
+DROP TABLE IF EXISTS old_students;
 ```
 
-### Show wrarning of Table
-```sql
-show warnings;
-```
+### Show Warnings and Errors
+These show the messages from the last command you ran:
 
-### Show Errors of Table
 ```sql
-show errors;
+SHOW WARNINGS;
+SHOW ERRORS;
 ```
 
 ## 6. CRUD Operations
@@ -210,8 +226,15 @@ UPDATE students SET enrollment_date = '2023-09-01' WHERE age < 21;
 -- Delete specific records
 DELETE FROM students WHERE student_id = 3;
 
--- Delete all records (careful!)
-DELETE FROM students;
+-- Delete all records (careful! remove the -- at the start to run it)
+-- DELETE FROM students;
+```
+
+**Note:** With the sample data, the first command fails with a foreign key error, because student 3 has enrollments. This protects your data. Delete the enrollments first:
+
+```sql
+DELETE FROM enrollments WHERE student_id = 3;
+DELETE FROM students WHERE student_id = 3;
 ```
 
 ## 7. Advanced Querying
@@ -229,20 +252,20 @@ SELECT * FROM students WHERE first_name LIKE 'J%';  -- Starts with J
 SELECT * FROM students WHERE last_name LIKE '%son'; -- Ends with son
 ```
 
-### LOGICAL Operator
-The logical operators are those that are true or false. They return a true or false values to combine one or more true or false values.
+### Comparison and Logical Operators
+Comparison operators (`>`, `<`, `=`, `!=`) compare values. Logical operators (`AND`, `OR`, `NOT`) combine conditions. The result is true or false.
 
 ```sql
 SELECT * FROM students WHERE age > 25;
 SELECT * FROM students WHERE age < 25;
 SELECT * FROM students WHERE age != 25;
 SELECT * FROM students WHERE age <= 25;
-SELECT * FROM students WHERE age >= 20 or age <= 25;
-SELECT * FROM students WHERE age <= 25 and age >= 22;
+SELECT * FROM students WHERE age >= 20 and age <= 25;
+SELECT * FROM students WHERE age < 20 or age > 25;
 SELECT * FROM students WHERE age between 22 and 25;
 SELECT * FROM students WHERE age not between 22 and 25;
-SELECT * FROM students WHERE fname = 'John' or fname = 'Jerry';
-select * from students WHERE fname IN('John','Jerry');
+SELECT * FROM students WHERE first_name = 'John' or first_name = 'Sarah';
+SELECT * FROM students WHERE first_name IN ('John', 'Sarah');
 ```
 
 ### Aggregate Functions
@@ -266,10 +289,21 @@ SELECT SUM(age) FROM students;
 SELECT age, COUNT(*) FROM students GROUP BY age;
 ```
 
+### HAVING
+`WHERE` filters rows before they are grouped. `HAVING` filters the groups.
+
+```sql
+-- Ages that at least 2 students have
+SELECT age, COUNT(*) AS total
+FROM students
+GROUP BY age
+HAVING COUNT(*) >= 2;
+```
+
 ## 8. Constraints
 
 ### Primary Key
-The primery key constraint uniquely identifies each record in a table.
+The primary key constraint uniquely identifies each record in a table.
 
 ```sql
 CREATE TABLE courses (
@@ -294,8 +328,19 @@ CREATE TABLE enrollments (
 );
 ```
 
-# AUTO_INCREMENT Constraint
-Auto increment allows a unique number to be generated automatically when a new record is inserted into table.
+### AUTO_INCREMENT
+Auto increment allows a unique number to be generated automatically when a new record is inserted into a table.
+
+```sql
+CREATE TABLE departments (
+    department_id INT NOT NULL AUTO_INCREMENT,
+    department_name VARCHAR(100) NOT NULL,
+    PRIMARY KEY (department_id)
+);
+
+-- department_id is filled in automatically: 1, 2
+INSERT INTO departments (department_name) VALUES ('Science'), ('History');
+```
 
 ### NOT NULL Constraint
 ```sql
@@ -311,9 +356,31 @@ CREATE TABLE teachers (
 CREATE TABLE attendance (
     record_id INT NOT NULL AUTO_INCREMENT,
     student_id INT,
-    date DATE DEFAULT CURDATE(),  -- Default to current date
+    date DATE DEFAULT (CURDATE()),  -- Default to current date
     status VARCHAR(10) DEFAULT 'Present',
     PRIMARY KEY (record_id)
+);
+```
+
+### UNIQUE Constraint
+All values in the column must be different.
+
+```sql
+CREATE TABLE users (
+    user_id INT NOT NULL AUTO_INCREMENT,
+    email VARCHAR(100) NOT NULL UNIQUE,  -- The same email cannot be added twice
+    PRIMARY KEY (user_id)
+);
+```
+
+### CHECK Constraint
+The value must match a condition. MySQL checks it from version 8.0.16.
+
+```sql
+CREATE TABLE exam_results (
+    result_id INT NOT NULL AUTO_INCREMENT,
+    marks INT CHECK (marks BETWEEN 0 AND 100),
+    PRIMARY KEY (result_id)
 );
 ```
 
@@ -342,10 +409,11 @@ LEFT JOIN courses ON enrollments.course_id = courses.course_id;
 The RIGHT JOIN keyword returns all records from right table (table1), and matched records from the left table (table2). The result is NULL from the left side, if there is no match.
 
 ```sql
-SELECT courses.course_name, COUNT(enrollments.student_id)
-FROM courses
-RIGHT JOIN enrollments ON courses.course_id = enrollments.course_id
-GROUP BY courses.course_name;
+-- Number of students in each course, including courses without students
+SELECT courses.course_name, COUNT(enrollments.student_id) AS total_students
+FROM enrollments
+RIGHT JOIN courses ON enrollments.course_id = courses.course_id
+GROUP BY courses.course_id, courses.course_name;
 ```
 
 ## 10. Useful Functions
@@ -377,7 +445,44 @@ SELECT DATE_FORMAT(enrollment_date, '%W, %M %e %Y') FROM students;
 SELECT DATE_ADD(enrollment_date, INTERVAL 1 MONTH) FROM students;
 ```
 
-## 11. Best Practices
+## 11. Indexes
+
+An index helps MySQL find rows faster, like the index of a book. It also makes inserts and updates a little slower, so add indexes only to columns you often search or sort by. Primary keys, unique columns and foreign keys already have one.
+
+```sql
+-- Create an index
+CREATE INDEX idx_last_name ON students (last_name);
+
+-- Show the indexes of a table
+SHOW INDEX FROM students;
+
+-- Check whether a query uses the index (see the "key" column)
+EXPLAIN SELECT * FROM students WHERE last_name = 'Smith';
+
+-- Delete an index
+DROP INDEX idx_last_name ON students;
+```
+
+## 12. Transactions
+
+A transaction groups several commands, so that either all of them are saved or none. It works with InnoDB tables, the default in MySQL.
+
+```sql
+-- Save the changes
+START TRANSACTION;
+UPDATE students SET age = 21 WHERE student_id = 1;
+UPDATE students SET age = 22 WHERE student_id = 2;
+COMMIT;
+
+-- Undo the changes
+START TRANSACTION;
+DELETE FROM enrollments WHERE student_id = 1;
+ROLLBACK;  -- The enrollments are still there
+```
+
+Commands that change the structure, such as `CREATE TABLE` or `DROP TABLE`, cannot be rolled back.
+
+## 13. Best Practices
 
 1. **Naming Conventions**:
    - Use meaningful names (e.g., `student_id` instead of `sid`)
