@@ -65,10 +65,9 @@ Moves up to the parent directory.
 ## rm - Remove Files and Directories
 ```sh
 rm file
-rm directory_name
-rm -r directory_name   # For removing non-empty directories
+rm -r directory_name   # Remove a directory and everything in it
 ```
-Removes files or directories. Use `-r` to remove non-empty directories.
+Removes files. To remove a directory, use `-r`, or `rmdir` if it is empty. Deleted files do not go to the trash.
 
 ---
 

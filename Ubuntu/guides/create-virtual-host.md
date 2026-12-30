@@ -7,7 +7,13 @@ You can follow this [YouTube tutorial](https://youtu.be/6Guk-lv7QJQ?si=ItxBKtdji
 
 ## Step 1: Edit `/etc/hosts` File  
 
-Add your custom URL at the bottom of the file:
+Open the file:
+
+```sh
+sudo nano /etc/hosts
+```
+
+Add your custom URL at the bottom:
 
 ```sh
 127.0.0.1    custom-url
@@ -29,7 +35,17 @@ Create a new configuration file named `custom-url.conf`. The file name will foll
 project.local.conf
 ```
 
-Now, copy the contents from `000-default.conf` into your newly created file.
+Copy the default file to create it:
+
+```sh
+sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/project.local.conf
+```
+
+Then open it:
+
+```sh
+sudo nano /etc/apache2/sites-available/project.local.conf
+```
 
 ### Changes to Make in the Created File:
 
@@ -71,7 +87,13 @@ After running this command, your configuration file will appear in `/etc/apache2
 
 ---
 
-## Step 4: Restart Apache
+## Step 4: Test the Configuration and Restart Apache
+
+Check the configuration first. It should print `Syntax OK`:
+
+```sh
+sudo apache2ctl configtest
+```
 
 To apply the changes, restart Apache:
 

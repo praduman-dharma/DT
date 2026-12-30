@@ -1,4 +1,6 @@
-# How to Create a Bootable USB for Ubuntu Installation
+# How to Install Ubuntu from a Bootable USB
+
+> **Warning:** These steps delete all data on the USB drive and, when you install Ubuntu, on the computer's disk. Back up your files first.
 
 ## Video URL:
 [Watch the video](https://youtu.be/weJGM29CIkY)
@@ -62,7 +64,7 @@ First, download the [Rufus application](https://rufus.ie/en/).
 
 ### Step 3: Select USB Storage Device
 
-1. Once the Boot Option menu is open, select **USB Storage Device** under **LEGACY BOOT**.
+1. Once the Boot Option menu is open, select **USB Storage Device** under **LEGACY BOOT**. On newer PCs, select the USB drive under **UEFI BOOT**.
 2. Press **Enter**.
 
 ### Step 4: Start Ubuntu Installation
@@ -76,6 +78,8 @@ First, download the [Rufus application](https://rufus.ie/en/).
 2. Choose your network and press **Continue**.
 3. Select **Normal installation** and press **Continue**.
 4. In the "Installation Type" section, select **Erase disk and install Ubuntu**, then press **Install Now**.
+   - **Warning:** This deletes everything on the disk, including Windows and all your files.
+   - To keep Windows, select **Install Ubuntu alongside Windows** instead, if it is shown.
 5. Press **Continue**.
 6. Select your country for time zone settings and press **Continue**.
 7. On the **Who are you?** page:

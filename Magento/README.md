@@ -21,7 +21,7 @@ Notes, custom modules, practice code and patches for Magento 2.
 | `04-api-and-graphql/` | API permissions, authentication, GraphQL basics and queries |
 | `05-interview/` | PHP and Magento questions, job preparation, useful websites |
 
-To install PHP, see [How to Install PHP on Ubuntu](../Ubuntu/how-to-install-php.md).
+To install PHP, see [How to Install PHP on Ubuntu](../Ubuntu/guides/how-to-install-php.md).
 
 ## Modules
 

@@ -10,6 +10,12 @@ mysql -u root1 -p -S /var/run/mysqld/mysqld.sock
 ```
 
 ### Step 2: Select the Database
+If the database does not exist yet, create it first:
+
+```sql
+CREATE DATABASE Databasename;
+```
+
 To select the database you want to import data into, run:
 
 ```sql
@@ -41,20 +47,27 @@ SOURCE /var/www/html/project-name/project_database.sql;
 To export a database, run:
 
 ```sh
-mysqldump databasename > file_name.sql
+mysqldump -u username -p databasename > file_name.sql
 ```
 
 **Example:**
 ```sh
-mysqldump project-name > project-name_backup.sql
+mysqldump -u root -p project-name > project-name_backup.sql
 ```
 
 ### Step 2: Export from a Remote Server
-If the database is on a remote server, use:
+If the database is on a remote server, add its address with `-h`:
 
 ```sh
-mysqldump -h localhost -u root -p project-name > project-name_backup.sql
+mysqldump -h remote_host -u username -p databasename > file_name.sql
 ```
+
+**Example:**
+```sh
+mysqldump -h db.example.com -u demo_user -p project-name > project-name_backup.sql
+```
+
+This works only if the server accepts remote MySQL connections. If it doesn't, connect with [SSH](connect-ssh-in-linux.md) and run the export there.
 
 The exported `.sql` file will be generated in the directory where you ran the `mysqldump` command.
 

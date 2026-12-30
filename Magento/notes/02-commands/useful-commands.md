@@ -2,7 +2,7 @@
 
 ## PHP Version Management
 
-Full guide: [How to Install PHP on Ubuntu](../../../Ubuntu/how-to-install-php.md)
+Full guide: [How to Install PHP on Ubuntu](../../../Ubuntu/guides/how-to-install-php.md)
 
 ```bash
 # Disable old version and enable new version

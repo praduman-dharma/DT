@@ -41,11 +41,12 @@ vgdisplay
 # Create a new logical volume
 lvcreate -L 10G -n mylv myvg
 
-# Extend a logical volume
-lvextend -L +5G /dev/myvg/mylv
+# Extend a logical volume and its file system (-r resizes the file system too)
+lvextend -r -L +5G /dev/myvg/mylv
 
-# Reduce a logical volume
-lvreduce -L -5G /dev/myvg/mylv
+# Reduce a logical volume and its file system
+# WARNING: back up first. Without -r, the file system is not reduced and data can be lost.
+lvreduce -r -L -5G /dev/myvg/mylv
 
 # Remove a logical volume
 lvremove /dev/myvg/mylv
@@ -93,6 +94,6 @@ umount /mnt
 
 ### Examples
 ```bash
-# Resize a file system
+# Resize a file system (not needed after lvextend -r or lvreduce -r)
 resize2fs /dev/myvg/mylv 15G
 ```

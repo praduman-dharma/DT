@@ -10,7 +10,7 @@
 
 ## PHP Configuration
 
-> On Ubuntu, install PHP with this guide: [How to Install PHP on Ubuntu](../../../Ubuntu/how-to-install-php.md).
+> On Ubuntu, install PHP with this guide: [How to Install PHP on Ubuntu](../../../Ubuntu/guides/how-to-install-php.md).
 
 Update your `php.ini` file with the following values:
 

@@ -25,8 +25,11 @@ To create a user with a specific home directory and shell:
 sudo useradd -d /home/[username] -s /bin/bash [username]
 ```
 
-Check user list by running commands
+Check the user list by running:
+
+```sh
 cat /etc/passwd
+```
 
 ---
 
@@ -106,8 +109,11 @@ To create a group with a specific group ID:
 sudo groupadd -g [GID] [groupname]
 ```
 
-Check user list by running commands
+Check the group list by running:
+
+```sh
 cat /etc/group
+```
 
 ---
 

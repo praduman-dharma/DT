@@ -29,7 +29,8 @@ traceroute youtube.com
 
 ## traceroute vs tracepath
 - `traceroute` and `tracepath` are both used to trace the route packets take to a network host.
-- `traceroute` typically uses ICMP Echo Request packets, while `tracepath` uses UDP packets.
+- Both use UDP packets by default on Linux. `traceroute` can also use ICMP (`sudo traceroute -I`) or TCP (`sudo traceroute -T`).
+- `tracepath` does not need root access and has fewer options.
 - `tracepath` can also discover the MTU (Maximum Transmission Unit) of the path, which can be useful for diagnosing network issues.
 
 ## mtr - my traceroute
@@ -42,7 +43,7 @@ traceroute youtube.com
 
 ## telnet
 - Connects to a remote host using the Telnet protocol.
-- Its same like nslookup and its just provide the port option.
+- It is often used to check whether a port is open on a server.
 - Usage: `telnet <hostname_or_ip> <port>`
 
 - port 80 is equal to http and port 443 is equal to https.

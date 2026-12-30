@@ -108,11 +108,6 @@ chmod 600 file.txt      # Set rw------- permissions
 The `-R` option can be used with `chmod` to change permissions recursively for all files and directories within a specified directory.
 ```bash
 chmod -R 777 /path/to/directory   # Set rwxrwxrwx permissions for all files and directories
-
-```bash
-chmod -R 755 /path/to/directory   # Set rwxr-xr-x permissions for all files and directories
-#### Example:
-```bash
 chmod -R 755 /path/to/directory   # Set rwxr-xr-x permissions for all files and directories
 ```
 
