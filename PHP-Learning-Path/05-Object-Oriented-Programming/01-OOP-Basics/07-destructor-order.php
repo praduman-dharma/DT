@@ -1,4 +1,8 @@
 <?php
+# When Does the Destructor Run?
+# The object is destroyed at the end of the script,
+# so "Hello" is printed first and the destructor message after it.
+
 class Fruit {
   public $name;
   public $color;

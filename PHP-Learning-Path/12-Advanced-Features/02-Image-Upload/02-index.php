@@ -16,6 +16,12 @@
     </style>
 </head>
 <body>
+    <?php
+        # Image Upload Form
+        # The image is sent to 03-upload.php.
+        # If the upload fails, that file returns here with ?error=... in the URL,
+        # and the message is shown below.
+    ?>
     <?php if(isset($_GET['error'])): ?>
         <p><?php echo htmlspecialchars($_GET['error']); ?></p>
     <?php endif ?>

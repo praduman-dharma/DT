@@ -1,4 +1,9 @@
 <?php
+    # Practice: Date Form on the Same Page
+    # Before submit the form is shown, after submit the date is shown.
+    # strtotime() converts the date text to a timestamp,
+    # and date("d-m-Y") shows it as day-month-year.
+
     if(isset($_POST["submit"])){
         echo "Date of Birth :";
         $new_date = date("d-m-Y",strtotime($_REQUEST["d"]));

@@ -8,6 +8,11 @@
 </head>
 <body>
     <?php
+        # Read All Fields with a Loop
+        # Open 08-multi-field-form.html first and submit the form.
+        # $_REQUEST is an array: the key is the field name, the value is the data.
+        # is_array() finds fields that have many values, such as a listbox.
+
         foreach($_REQUEST as $key => $value){
             if(is_array($value)){
                 foreach($value as $data){

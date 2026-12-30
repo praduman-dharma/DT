@@ -8,6 +8,10 @@
 </head>
 <body>
     <?php
+    # Practice: Check a Login Name
+    # Open 24-practice-login-form.html first and submit the form.
+    # The message is shown only when the name is "Hello".
+
     if($_REQUEST["name"] == "Hello"){
         echo "<h1> Login Succefull </h1>";
     }

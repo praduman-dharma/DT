@@ -7,6 +7,12 @@
     <title>Document</title>
 </head>
 <body>
+    <?php
+        # Registration Form
+        # This page only shows the form.
+        # The data is sent to 02-registration-processing.php, which checks it.
+        # location[] has [ ] because the user can select many cities.
+    ?>
     <h1>Registration Form</h1>
     <form action="02-registration-processing.php" method="post">
         Firstname : <input type="text" name="firstname" required><br><br>

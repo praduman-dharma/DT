@@ -8,6 +8,10 @@
 </head>
 <body>
     <?php
+        # Read Checkboxes
+        # Open 03-checkbox-form.html first and submit the form.
+        # Only checked checkboxes are sent, so check each one with isset().
+
         if(isset($_REQUEST["check1"])){
             echo $_REQUEST["check1"] . "<br>";
         }

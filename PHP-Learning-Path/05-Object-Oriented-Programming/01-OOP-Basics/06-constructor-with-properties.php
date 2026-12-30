@@ -1,4 +1,9 @@
 <?php
+    # Constructor that Sets Properties
+    # The values given in new Fruit(...) go to __construct(),
+    # which saves them in the properties of the object.
+    # get_name() and get_color() return the saved values.
+
     class Fruit {
         public $name;
         public $color;

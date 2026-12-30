@@ -1,4 +1,9 @@
 <?php
+    # Hierarchical Inheritance
+    # Many child classes extend the same parent class.
+    # Son and Daughter both get $a, $b and getValue() from Father,
+    # and each one adds its own methods.
+
     class Father{
         public $a;
         public $b;

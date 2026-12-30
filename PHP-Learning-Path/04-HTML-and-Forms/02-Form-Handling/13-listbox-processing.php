@@ -8,6 +8,11 @@
 </head>
 <body>
     <?php
+        # Read a Listbox (multiple select)
+        # Open 12-listbox-form.html first and submit the form.
+        # The field name is location[], so PHP receives an array.
+        # foreach prints every selected option.
+
         if(isset($_REQUEST["location"])){
             foreach($_REQUEST["location"] as $place){
                 echo $place;

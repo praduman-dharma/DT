@@ -1,4 +1,9 @@
 <?php
+    # Delete Data from a Table
+    // Syntax: DELETE FROM table_name WHERE condition
+    # Important: without WHERE, all rows of the table are deleted.
+    # "Record Deleted" is shown even if no row has this id.
+
     $db_host = "localhost";
     $db_user = "root";
     $db_password = "";

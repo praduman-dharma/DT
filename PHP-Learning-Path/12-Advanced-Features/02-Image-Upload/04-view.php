@@ -30,6 +30,11 @@
     </style>
 </head>
 <body>
+    <?php
+        # Show the Uploaded Images
+        # The database stores only the image name. The file is in the uploads folder.
+        # order by id desc shows the newest image first.
+    ?>
     <a href="02-index.php">&#8592;</a>
     <?php
         $sql = "select * from images order by id desc";

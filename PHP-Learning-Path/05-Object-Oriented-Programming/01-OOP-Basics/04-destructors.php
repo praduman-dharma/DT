@@ -1,4 +1,8 @@
 <?php
+    # Destructor   __destruct()
+    # It runs automatically when an object is destroyed
+    # or when the script ends. It can't take parameters.
+
     class Student{
         public $roll;
         function __construct($enroll){

@@ -1,4 +1,8 @@
 <?php
+    # Validate the Length of a Username
+    # strlen() returns the number of characters in a string.
+    # The form sends its data to this same file, because action is empty.
+
     if(isset($_POST["submit"])){
         $username = $_POST["username"];
         $password = $_POST["pass"];

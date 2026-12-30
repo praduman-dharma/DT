@@ -8,6 +8,10 @@
 </head>
 <body>
     <?php
+        # Read a Radio Button
+        # Open 10-radio-form.html first and submit the form.
+        # isset() checks that the user selected an option.
+
         if(isset($_REQUEST["ready"])){
             echo $_REQUEST["ready"];
         } else {

@@ -8,6 +8,10 @@
 </head>
 <body>
     <?php
+        # Form and Result on the Same Page
+        # action is empty, so the form sends its data to this same file.
+        # After submit the data is shown, before submit the form is shown.
+
         if(isset($_REQUEST["name"]) && isset($_REQUEST["roll"])){
             echo "<h1>Form Submitted</h1>";
             echo "Your Name is ". $_POST["name"] . "<br>";
