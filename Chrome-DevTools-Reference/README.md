@@ -350,9 +350,17 @@ demos/
 
 ---
 
-## Content Mapping
+## Workshops
 
-For a detailed mapping of how original Chrome-Dev-Tools content was reorganized into this reference, see [mapping.md](mapping.md).
+Material for three practical sessions:
+
+| Session | Topics |
+|---|---|
+| [Session 01](workshops/session-01/README.md) | Elements and Console |
+| [Session 02](workshops/session-02/README.md) | Sources panel and JavaScript debugging |
+| [Session 03](workshops/session-03/README.md) | Network, Coverage, Lighthouse and Overrides |
+
+The planning notes are in [Chrome-DevTools-Session-Plan.md](Chrome-DevTools-Session-Plan.md).
 
 ---
 

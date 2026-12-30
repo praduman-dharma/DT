@@ -9,7 +9,6 @@
   "author": "Praduman",
   "license": "ISC",
   "dependencies": {
-    "express": "^5.1.0",
-    "expresss": "^0.0.0"
+    "express": "^5.1.0"
   }
 }

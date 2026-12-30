@@ -1,3 +1,11 @@
+# Shopify
+
+| File | Content |
+|---|---|
+| [setup-guide.md](setup-guide.md) | Accounts and tools to set up first |
+| [theme-development/info.md](theme-development/info.md) | Theme commands |
+| [app-development/info.md](app-development/info.md) | App commands and links |
+
 **Shopify Developer Learning Path** designed to guide you from beginner to expert, focusing on **theme development**, **Storefront API**, and **app development** (using both **Shopify CLI** and **Shopify Admin API**):
 
 ---
@@ -39,12 +47,12 @@
 * Shopify CLI for themes:
 
   * `shopify theme init`
-  * `shopify theme serve`
+  * `shopify theme dev`
 * Use **Dawn theme** (Shopify’s reference theme) as a base
 
 ### ✅ Projects:
 
-* Modify `product.liquid` to add custom fields
+* Modify the product section (`sections/main-product.liquid` in Dawn) to add custom fields
 * Create a custom section (e.g., testimonials, banners)
 * Customize the cart or product pages
 
@@ -56,14 +64,14 @@
 
 ### 📘 Learn:
 
-* Shopify Admin API (REST & GraphQL)
+* Shopify Admin API (GraphQL). The REST Admin API is legacy, and new public apps must use GraphQL
 * Shopify App Bridge
 * OAuth authentication flow
 * Webhooks (listen to events like order creation)
 
 ### ✅ Tools:
 
-* **Shopify CLI** (`shopify app create`)
+* **Shopify CLI** (`shopify app init`)
 * Frameworks:
 
   * **Node.js + Express**
@@ -112,7 +120,3 @@
 | 5-6  | Shopify CLI and Basic App Development                  |
 | 7-8  | API, Webhooks, Metafields                              |
 | 9-10 | Checkout Extensibility, Hydrogen, and Headless options |
-
----
-
-Would you like me to prepare a Notion page or a markdown checklist for this roadmap?

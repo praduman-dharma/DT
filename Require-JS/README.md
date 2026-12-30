@@ -6,11 +6,27 @@ Using a modular script loader like RequireJS improves the **speed**, **structure
 
 ---
 
+## Lessons
+
+| File | Topic |
+|---|---|
+| `01-why-requirejs.html` | The problem with many script tags |
+| `02-setup.html` | Adding RequireJS and `data-main` |
+| `03-require-function.html` | What `require` does and when it runs |
+| `04-config-file.html` | Loading a file with the settings in `config.js` |
+| `05-define-function.html` | The `define` function |
+| `06-amd.html` | AMD modules, with a button click example |
+| `07-separate-loader-file.html` | Same example, with the loading code in `script-loader.js` |
+
+The modules used by the lessons are in `js/CustomScripts/`. Lesson 1 shows script tags for files that don't exist, so "not found" messages in the Console are expected there.
+
+---
+
 ## Why Use RequireJS?
 
 In simple terms:
 
-> **RequireJS bundles all your JavaScript files into one manageable module and handles how they are loaded.**
+> **RequireJS loads your JavaScript files for you, in the right order, so you don't need a separate `<script>` tag for each file.**
 
 This makes your JavaScript code more maintainable and efficient, especially in larger projects.
 
@@ -21,8 +37,8 @@ This makes your JavaScript code more maintainable and efficient, especially in l
 To use RequireJS in your HTML, you'll need to use the `data-main` attribute. This attribute specifies the path to your main configuration file for RequireJS.
 
 ```html
-<script data-main="js/config" src="require-2.3.6.js"></script>
-````
+<script data-main="config" src="require-2.3.6.js"></script>
+```
 
 ### Notes:
 
@@ -49,7 +65,7 @@ To initialize your RequireJS application, use the `require` function inside a `<
 ## Summary
 
 * **Step 1:** Include `require.js` with the `data-main` attribute.
-* **Step 2:** Point `data-main` to your configuration file (e.g., `js/config`).
+* **Step 2:** Point `data-main` to your configuration file (e.g., `config`).
 * **Step 3:** Initialize RequireJS using the `require()` function.
 
 ---

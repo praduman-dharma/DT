@@ -1,11 +1,14 @@
-# Session 03: Network Panel and API Debugging
+# Session 03: Network, Coverage, Lighthouse and Overrides
 
-This session focuses on understanding how the browser loads resources and communicates with APIs, using the Chrome DevTools Network panel.
+This session focuses mainly on the Network panel: how the browser loads resources and communicates with APIs. The folder also has demo pages for Coverage, Lighthouse and Overrides.
 
 - **Network**: record all requests, inspect headers and payloads, filter by type or status, simulate slow connections, block requests, and analyse timing to find bottlenecks.
+- **Coverage**: find CSS and JavaScript that the page loads but never uses.
+- **Lighthouse**: audit performance, accessibility, SEO and best practices.
+- **Overrides**: test CSS, JavaScript and API response changes locally, without deploying.
 - **Debugging workflow**: identify the failing request, read the status and response, check the payload, inspect timing, block to test error states, and replay with cURL.
 
-Use the detailed notes and demo file inside the `network` folder for hands-on practice.
+The step-by-step notes are in the `network` folder. For the other three topics, use the demo pages with the linked reference notes.
 
 ## Open DevTools
 
@@ -25,7 +28,22 @@ Record and inspect every request, filter by type or status, simulate throttling,
 - [Network notes](network/session-03-network.md)
 - [Network workshop demo](network/network-workshop.html)
 
-## Topic Coverage
+### Coverage
+
+- [Coverage workshop demo](coverage/coverage-workshop.html)
+- [Coverage reference notes](../../docs/05-coverage.md)
+
+### Lighthouse
+
+- [Lighthouse workshop demo](lighthouse/lighthouse-workshop.html)
+- [Lighthouse reference notes](../../docs/06-lighthouse.md)
+
+### Overrides
+
+- [Overrides workshop demo](overrides/overrides-workshop.html)
+- [Overrides reference notes](../../docs/07-overrides.md)
+
+## Network Topic Coverage
 
 | Topic | Demo Section | Practice Area |
 |---|---|---|
@@ -47,14 +65,14 @@ Record and inspect every request, filter by type or status, simulate throttling,
 | Disable cache | Section 11 | Compare cached vs uncached response size |
 | Waterfall | Section 12 | Compare parallel vs sequential total load time |
 
-## Suggested Time Split
+## Suggested Time Split for Network
 
 - 5 minutes: Recap JavaScript debugging (Session 2) and connect it to API behavior.
 - 15 minutes: Explain the request table, detail tabs, and filtering.
 - 30 minutes: Live demo and guided practice using `network/network-workshop.html`.
 - 10 minutes: Q&A, recap, and network investigation task.
 
-## Quick Practice
+## Quick Practice for Network
 
 1. Open `network/network-workshop.html` in Chrome.
 2. Open DevTools with `F12` and go to the **Network** tab.

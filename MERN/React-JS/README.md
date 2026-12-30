@@ -2,6 +2,8 @@
 
 A structured path following the React course with key concepts, components, and mini-projects.
 
+The paths below are inside the `react-app` folder, except Project 3 and Redux, which have their own folders.
+
 ---
 
 ## 📦 01 - Components Creation and Usage
@@ -19,7 +21,6 @@ A structured path following the React course with key concepts, components, and 
 
 > **What:** Reusable components help you avoid code duplication and create a consistent UI by reusing logic/UI across the app.
 
-- `src/components/02_Product.jsx`
 - `src/components/02_Person3.jsx`
 
 ---
@@ -92,7 +93,7 @@ A structured path following the React course with key concepts, components, and 
 
 > **What:** Allows performing side effects like fetching data, timers, etc., in components.
 
-- `src/components/10_FilterProduct.jsx`
+- `src/components/10_UseEffect.jsx`
 
 ---
 
@@ -100,7 +101,7 @@ A structured path following the React course with key concepts, components, and 
 
 > **What:** Use `fetch()` or Axios inside `useEffect()` to retrieve external data.
 
-- `src/components/11_FilterProduct.jsx`
+- `src/components/11_Fetch_Data_API.jsx`
 
 ---
 
@@ -124,7 +125,7 @@ A structured path following the React course with key concepts, components, and 
 
 > **Project to use API, filtering, search, and rendering**
 
-- `src/components/MovieZone`
+- `src/components/FoodRecipe`
 
 ---
 
@@ -151,7 +152,7 @@ A structured path following the React course with key concepts, components, and 
 - `src/pages/15_Course_Data.js`
 
 ### Links Example
-- `src/pages/Home.jsx`
+- `src/pages/14_Home.jsx`
 
 ---
 
@@ -187,8 +188,8 @@ A structured path following the React course with key concepts, components, and 
 > **What:** Solves props drilling by sharing data via context across multiple levels.
 
 - `src/components/Home/18_District.jsx`
-- `src/context/Home/18_MoneyContext.jsx`
-- `src/components/Home/18_MoneyState.jsx`
+- `src/context/18_MoneyContext.jsx`
+- `src/context/18_MoneyState.jsx`
 - `src/main.jsx`
 
 ---

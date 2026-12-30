@@ -6,6 +6,25 @@
 
 ---
 
+## Lessons (`Tutorial-1/`)
+
+| File | Topic |
+|---|---|
+| `01-basic-binding.html` | `applyBindings` and the `text` binding |
+| `02-observable.html` | Observables and the `value` binding |
+| `03-subscribe-and-keyup.html` | `subscribe` and updating while typing |
+| `04-computed.html` | Computed values |
+| `05-observable-array.html` | Observable arrays and `foreach` |
+| `06-checked-and-visible.html` | `checked` and `visible` bindings |
+| `07-add-and-remove.html` | Adding and removing items |
+| `08-count-and-enable.html` | Counting items and the `enable` binding |
+| `09-mapping-plugin.html` | Using the mapping plugin |
+| `10-if-binding.html` | The `if` binding |
+
+Open any file in the browser. No setup is needed.
+
+---
+
 ## What is Knockout.js?
 
 Knockout (KO) is a lightweight **JavaScript library** that helps create **rich, responsive, and interactive user interfaces** by connecting your data model directly to the UI.

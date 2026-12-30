@@ -42,6 +42,4 @@ To learn **React.js**, you should have a solid understanding of the following pr
 ### Recommended Learning Path:
 1. **Master JavaScript (ES6+)** → [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript)  
 2. **Learn React Basics** → [Official React Docs](https://react.dev/learn)  
-3. **Practice with small projects** (Todo App, Weather App, etc.).  
-
-Would you like recommendations for free resources or project ideas? 😊
+3. **Practice with small projects** (Todo App, Weather App, etc.).

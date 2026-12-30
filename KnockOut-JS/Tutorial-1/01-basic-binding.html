@@ -1,0 +1,34 @@
+<!--Include Knockout Js library-->
+<script src="../knockout-3.5.1.js" ></script>
+
+<!-- Example One -->
+<!-- Basic of Knockout Js -->
+<div id="example-one">
+    <p>Firstname:<span data-bind="text:firstname"></span></p>
+</div>
+
+<script>
+    // created object
+    var obj = {
+        firstname:"Praduman"
+    };
+    // this applyBindings binds the viewModel to view.
+    // second argument is the element in which the binding should work
+    ko.applyBindings(obj, document.getElementById("example-one"));
+</script>
+
+<!-- Example two -->
+<!-- Basic of Knockout Js -->
+<div id="example-two">
+    <p>Firstname:<span data-bind="text:firstname"></span></p>
+</div>
+
+<script>
+    // created object
+    var myViewModel = {
+        firstname:"Praduman"
+    };
+    // applyBindings can be used only one time on the same element,
+    // that's why both examples have their own div
+    ko.applyBindings(myViewModel, document.getElementById("example-two"));
+</script>
