@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <ict_sendpulse>
+            <general>
+                <enabled>0</enabled>
+                <mailing_list_id/>
+                <debug>0</debug>
+            </general>
+            <newsletter>
+                <mailing_list_id/>
+            </newsletter>
+            <order>
+                <mailing_list_id/>
+                <purchase_event_enabled>0</purchase_event_enabled>
+                <purchase_event_url/>
+            </order>
+            <abandoned_cart>
+                <mailing_list_id/>
+                <event_enabled>0</event_enabled>
+                <event_url/>
+                <delay_minutes>60</delay_minutes>
+            </abandoned_cart>
+        </ict_sendpulse>
+    </default>
+</config>

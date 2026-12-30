@@ -1,0 +1,15 @@
+{
+    "name": "ict/module-sendpulse",
+    "description": "Synchronizes Magento customers and newsletter subscribers with SendPulse mailing lists",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {
+            "Ict\\SendPulse\\": ""
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "ict_sendpulse_abandoned_cart": {
+        "column": {
+            "entity_id": true,
+            "quote_id": true,
+            "email": true,
+            "items_hash": true,
+            "sent_at": true,
+            "processed_at": true,
+            "removed_at": true
+        },
+        "index": {
+            "ICT_SENDPULSE_ABANDONED_CART_EMAIL": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "ICT_SENDPULSE_ABANDONED_CART_QUOTE_ID": true,
+            "ICT_SENDPULSE_ABANDONED_CART_QUOTE_ID_QUOTE_ENTITY_ID": true
+        }
+    }
+}

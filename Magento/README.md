@@ -5,7 +5,8 @@ Notes, custom modules, practice code and patches for Magento 2.
 | Folder | Content |
 |---|---|
 | `notes/` | Notes by topic, see below |
-| `modules/Conceptive/` | Custom modules, one feature each. Every module has its own README |
+| `modules/Conceptive/` | Learning modules, one feature each. Every module has its own README |
+| `modules/Ict/` | Complete modules for real store features |
 | `app/` | Modules, themes and language packs used for learning. See [app/README.md](app/README.md) |
 | `patches/` | Patches for Magento 2.4.7 |
 | `scripts/` | PHP scripts that run a Magento command when there is no terminal access |
@@ -25,6 +26,8 @@ To install PHP, see [How to Install PHP on Ubuntu](../Ubuntu/guides/how-to-insta
 
 ## Modules
 
+### Conceptive
+
 | Module | Purpose |
 |---|---|
 | `CheckoutField` | Checkbox in the checkout, saved with the order |
@@ -39,6 +42,13 @@ To install PHP, see [How to Install PHP on Ubuntu](../Ubuntu/guides/how-to-insta
 | `GraphQl` | Custom GraphQL queries |
 | `NewProductType` | Custom product type |
 | `ProductSlider` | Product grid or slider |
+
+### Ict
+
+| Module | Purpose |
+|---|---|
+| [`CombinedDiscount`](modules/Ict/CombinedDiscount/README.md) | Adds a volume discount and a coupon percentage together, instead of one after the other |
+| [`SendPulse`](modules/Ict/SendPulse/README.md) | Sends customers, newsletter subscribers, orders and abandoned carts to SendPulse |
 
 ## Patches
 

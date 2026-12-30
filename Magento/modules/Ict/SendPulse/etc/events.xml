@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Customer create/update through CustomerRepository (storefront, admin, REST/GraphQL) -->
+    <event name="customer_save_after_data_object">
+        <observer name="ict_sendpulse_customer_save" instance="Ict\SendPulse\Observer\CustomerSaveObserver"/>
+    </event>
+    <!-- Default address changes (telephone) from the storefront address book -->
+    <event name="customer_address_save_commit_after">
+        <observer name="ict_sendpulse_customer_address_save" instance="Ict\SendPulse\Observer\CustomerAddressSaveObserver"/>
+    </event>
+    <!-- Newsletter subscribe / unsubscribe / status change (fired after DB commit) -->
+    <event name="newsletter_subscriber_save_commit_after">
+        <observer name="ict_sendpulse_subscriber_save" instance="Ict\SendPulse\Observer\SubscriberSaveObserver"/>
+    </event>
+    <event name="newsletter_subscriber_delete_commit_after">
+        <observer name="ict_sendpulse_subscriber_delete" instance="Ict\SendPulse\Observer\SubscriberDeleteObserver"/>
+    </event>
+</config>

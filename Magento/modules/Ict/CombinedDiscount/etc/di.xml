@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Ict\CombinedDiscount\Model\Rule\FixedOrStaffelRuleIdentifier">
+        <arguments>
+            <argument name="nameKeywords" xsi:type="array">
+                <item name="fixed" xsi:type="string">fixed</item>
+                <item name="staffel" xsi:type="string">staffel</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\SalesRule\Model\Quote\Discount">
+        <plugin name="ict_combineddiscount_reset_state" type="Ict\CombinedDiscount\Plugin\ResetAdditiveDiscountStatePlugin"/>
+    </type>
+</config>

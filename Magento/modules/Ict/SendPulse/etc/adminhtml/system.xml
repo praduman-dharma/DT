@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="ict" translate="label" sortOrder="400">
+            <label>ICT</label>
+        </tab>
+        <section id="ict_sendpulse" translate="label" type="text" sortOrder="300"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>SendPulse Integration</label>
+            <tab>ict</tab>
+            <resource>Ict_SendPulse::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="api_key" translate="label comment" type="obscure" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>SendPulse API Key</label>
+                    <comment>Static API key from SendPulse: Account Settings &gt; API &gt; API keys. Stored encrypted.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+                <field id="mailing_list_id" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Mailing List ID</label>
+                    <comment>ID of the SendPulse mailing list (address book) that customers are synchronized to. Newsletter subscribers go to the separate list configured under Newsletter Subscribers.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="debug" translate="label comment" type="select" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Debug Logging</label>
+                    <comment>Logs the full request (URL, headers, JSON body with customer values) and response of every API call to var/log/ict_sendpulse.log. The API key is always masked. Failed calls are always logged in full. Enable only while testing.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="newsletter" translate="label" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Newsletter Subscribers</label>
+                <field id="mailing_list_id" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Mailing List ID</label>
+                    <comment>ID of the SendPulse mailing list (address book) that newsletter subscribers are added to and unsubscribed from. When empty, newsletter subscriptions are not sent to SendPulse.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+            <group id="order" translate="label" type="text" sortOrder="30"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Orders</label>
+                <field id="mailing_list_id" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Mailing List ID</label>
+                    <comment>ID of the SendPulse mailing list (address book) that buyers are added to when an order is placed, with the order fields (order_id, order_total, order_date, order_count). When empty, orders are not sent to a mailing list.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="purchase_event_enabled" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Send Purchase Event</label>
+                    <comment>Sends the SendPulse Purchase event when an order is placed. Works independently of the Mailing List ID above.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="purchase_event_url" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Purchase Event URL</label>
+                    <comment>Event URL from SendPulse Automation360 &gt; Events Manager, e.g. https://events.sendpulse.com/events/id/{event_id}/{user_id}. Only https://events.sendpulse.com/ URLs are accepted.</comment>
+                    <validate>required-entry validate-url</validate>
+                    <depends>
+                        <field id="purchase_event_enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="abandoned_cart" translate="label" type="text" sortOrder="40"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Abandoned Carts</label>
+                <field id="mailing_list_id" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Mailing List ID</label>
+                    <comment>ID of the SendPulse mailing list (address book) that buyers with an abandoned cart are added to. They are removed from it when they place an order. When empty, abandoned carts are not sent to a mailing list.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="event_enabled" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Send Abandoned Cart Event</label>
+                    <comment>Sends the SendPulse Abandoned cart event for each abandoned cart. Works independently of the Mailing List ID above.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="event_url" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Abandoned Cart Event URL</label>
+                    <comment>Event URL from SendPulse Automation360 &gt; Events Manager, e.g. https://events.sendpulse.com/events/id/{event_id}/{user_id}. Only https://events.sendpulse.com/ URLs are accepted.</comment>
+                    <validate>required-entry validate-url</validate>
+                    <depends>
+                        <field id="event_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="delay_minutes" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Abandoned After (minutes)</label>
+                    <comment>A cart counts as abandoned when it has not changed for this many minutes and no order was placed. Carts are checked every 5 minutes by cron.</comment>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

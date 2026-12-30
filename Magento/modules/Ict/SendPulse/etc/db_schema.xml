@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="ict_sendpulse_abandoned_cart" resource="checkout" engine="innodb"
+           comment="Carts sent to SendPulse as abandoned">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="int" name="quote_id" unsigned="true" nullable="false" comment="Quote ID"/>
+        <column xsi:type="varchar" name="email" nullable="false" length="255" comment="Contact email (lowercased)"/>
+        <column xsi:type="varchar" name="items_hash" nullable="false" length="64"
+                comment="Hash of the cart lines that were sent; a different hash is a new cart"/>
+        <column xsi:type="timestamp" name="sent_at" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Sent to SendPulse at"/>
+        <column xsi:type="timestamp" name="processed_at" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Last checked at; the cart is checked again only when it is updated after this"/>
+        <column xsi:type="timestamp" name="removed_at" nullable="true"
+                comment="Removed from the abandoned cart mailing list at (order placed)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="ICT_SENDPULSE_ABANDONED_CART_QUOTE_ID">
+            <column name="quote_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="ICT_SENDPULSE_ABANDONED_CART_QUOTE_ID_QUOTE_ENTITY_ID"
+                    table="ict_sendpulse_abandoned_cart" column="quote_id"
+                    referenceTable="quote" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="ICT_SENDPULSE_ABANDONED_CART_EMAIL" indexType="btree">
+            <column name="email"/>
+        </index>
+    </table>
+</schema>

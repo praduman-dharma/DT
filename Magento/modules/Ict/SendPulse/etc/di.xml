@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Ict\SendPulse\Api\MailingListClientInterface" type="Ict\SendPulse\Model\Api\Client"/>
+    <preference for="Ict\SendPulse\Api\ContactSyncInterface" type="Ict\SendPulse\Model\ContactSync"/>
+    <preference for="Ict\SendPulse\Api\EventClientInterface" type="Ict\SendPulse\Model\Api\Client"/>
+    <preference for="Ict\SendPulse\Api\OrderSyncInterface" type="Ict\SendPulse\Model\OrderSync"/>
+    <preference for="Ict\SendPulse\Api\AbandonedCartSyncInterface" type="Ict\SendPulse\Model\AbandonedCartSync"/>
+
+    <!-- Dedicated logger writing to var/log/ict_sendpulse.log -->
+    <type name="Ict\SendPulse\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">ict_sendpulse</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="ict_sendpulse" xsi:type="object">Ict\SendPulse\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Contact variable providers. Add further providers (e.g. customer type, tags) here. -->
+    <type name="Ict\SendPulse\Model\ContactBuilder">
+        <arguments>
+            <argument name="variableProviders" xsi:type="array">
+                <item name="customer_data" xsi:type="object">Ict\SendPulse\Model\Contact\VariableProvider\CustomerData</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Keep the API key out of app:config:dump / config.php -->
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="ict_sendpulse/general/api_key" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

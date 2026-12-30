@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Order success page: shown once per placed order, a refresh redirects to the cart -->
+    <event name="checkout_onepage_controller_success_action">
+        <observer name="ict_sendpulse_order_success" instance="Ict\SendPulse\Observer\OrderSuccessObserver"/>
+    </event>
+</config>

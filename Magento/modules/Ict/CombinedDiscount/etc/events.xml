@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="salesrule_validator_process">
+        <observer name="ict_combineddiscount_apply_additive_discount" instance="Ict\CombinedDiscount\Observer\ApplyAdditiveDiscountObserver"/>
+    </event>
+</config>
