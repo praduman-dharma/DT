@@ -38,4 +38,4 @@ Notes, examples and small projects from learning web development. Each folder ha
 | [Ubuntu](Ubuntu/README.md) | Ubuntu setup guides and Linux commands |
 | [Docker](Docker/README.md) | Docker basics |
 | [Github](Github/README.md) | Git guide and cheat sheet |
-| [VS-Code](VS-Code/shortcut-commands.md) | VS Code shortcuts |
+| [VS-Code](VS-Code/shortcut-commands.md) | VS Code shortcuts and [text snippets](VS-Code/text-snippets.md) |

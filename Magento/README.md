@@ -9,16 +9,16 @@ Notes, custom modules, practice code and patches for Magento 2.
 | `modules/Ict/` | Complete modules for real store features |
 | `app/` | Modules, themes and language packs used for learning. See [app/README.md](app/README.md) |
 | `patches/` | Patches for Magento 2.4.7 |
-| `scripts/` | PHP scripts that run a Magento command when there is no terminal access |
+| `scripts/` | PHP scripts to run a Magento command without terminal access and to read an encrypted config value. Browser console scripts to sort attribute options, find missing images and show placeholder images |
 | `resources/` | Installation slides and general notes (Word, PowerPoint) |
 
 ## Notes
 
 | Folder | Topics |
 |---|---|
-| `01-setup/` | Install Magento on Windows, Elasticsearch, OpenSearch, Grunt, upgrade Magento |
+| `01-setup/` | Install Magento on Windows, Elasticsearch, OpenSearch, Grunt, Hyvä theme, upgrade Magento |
 | `02-commands/` | Magento, Linux, Git, MySQL and server commands |
-| `03-development/` | Developer guide, training plan, design patterns, plugins, view models, ACL, cron, patches |
+| `03-development/` | Developer guide, training plan, design patterns, plugins, view models, ACL, cron, code patches, setup patches |
 | `04-api-and-graphql/` | API permissions, authentication, GraphQL basics and queries |
 | `05-interview/` | PHP and Magento questions, job preparation, useful websites |
 
