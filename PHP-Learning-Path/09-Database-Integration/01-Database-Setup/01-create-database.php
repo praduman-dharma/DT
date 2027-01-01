@@ -4,15 +4,15 @@
     $db_password = "";
 
     // Create Connection
-    // When you ceate database don not specify database  name here
+    // Do not write a database name here, because the database does not exist yet
     $conn = mysqli_connect($db_host,$db_user,$db_password);
 
-    // Chec Connection
+    // Check Connection
     if(!$conn){
         die("Connection Failed");
     }
         
-    echo "Connected Successfuly<hr>";
+    echo "Connected Successfully<hr>";
 
     // Sql query to Create database;
     $sql = "create database if not exists new_db";

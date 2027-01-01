@@ -1,42 +1,37 @@
 <?php
 // __DIR__ is the folder of this file, so the path works from anywhere.
 
-#### Reading File
-// While Loop
+#### Reading a File
+// while loop
 // feof() function
 // fgets() function
 
-### feof() funtion
+### feof() function
 
-// feof() >> this funtion return true,if you are able to reach at the end of file.
-//        >> this funtion return true,jab ham file ke end me pahoch jate he.
-//        >> file ke content ko starting se check karta he aur agar end tak pahoch jata 
-//           he to true return karta he.
-//           agar aapko ko file ka end nahi malum ho to file ka end pata karne ke   
-//           liye ye function ka use karte he.
+// feof() >> this function returns true when we reach the end of the file.
+//        >> It is useful in a loop when we don't know how long the file is.
 
 // Syntax : feof($file_handle);
 // Ex :     feof($handle);
 
-
 ## fgets() function
-// This funtion reads the line in file.
-// This Function is used to read a single line from a file.You can pass this function a file handle corresponding to an open file, and optional length.
+
+// This function reads a single line from a file.
+// You pass it the file handle of an open file and, if you want, a length.
 
 // Syntax : fgets($file_handle,length);
 // Ex : fgets($handle);
 
+// If no length is given, it reads until the end of the line.
 
-// If no length specified, the length default to 1024 bytes.
+// echo file_exists(__DIR__ . "/sample-files/myfile.txt");    // prints 1 if the file exists, nothing if it does not
 
-// echo file_exists(__DIR__ . "/sample-files/myfile.txt");         // return 1 if file exists, empty if file not exists
-
-// readfile
+// readfile() prints the whole file and returns the number of bytes
 // $a = readfile(__DIR__ . "/sample-files/myfile.txt");
 // echo $a;
 
 $myfile = fopen(__DIR__ . "/sample-files/myfile.txt","r");
-// echo fread($myfile,filesize(__DIR__ . "/sample-files/myfile.txt"));             // Read whole file
-echo fgets($myfile);        // only reads first line of file
-echo fgetc($myfile);        // reads first letter of li
+// echo fread($myfile,filesize(__DIR__ . "/sample-files/myfile.txt"));    // Read the whole file
+echo fgets($myfile);        // reads only the first line of the file
+echo fgetc($myfile);        // reads one character, here the first letter of the next line
 fclose($myfile);

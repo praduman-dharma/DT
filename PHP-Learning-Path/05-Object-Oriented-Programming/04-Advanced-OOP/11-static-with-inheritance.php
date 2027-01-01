@@ -9,8 +9,8 @@
 
     // Father::disp();
 
-    # static properties ko aap non static method me aap access kar sakte he
-    # non static properties ko static method me access nahi kar sakte he
+    # We can access static properties in a non-static method.
+    # We can't access non-static properties in a static method, because there is no $this.
 
     # Static with Inheritance
 

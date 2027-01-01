@@ -36,7 +36,7 @@ if (isset($_REQUEST["update"]) && isset($_FILES["my_image"])) {
             $img_ex = pathinfo($img_name, PATHINFO_EXTENSION);
             $img_ex_lc = strtolower($img_ex);
 
-            $allowed_exs = array("jpg", "jpeg", "png");
+            $allowed_exs = ["jpg", "jpeg", "png"];
 
             if (in_array($img_ex_lc, $allowed_exs)) {
                 $new_img_name = uniqid("IMG-", true) . '.' . $img_ex_lc;
@@ -47,7 +47,7 @@ if (isset($_REQUEST["update"]) && isset($_FILES["my_image"])) {
                 $stmt = mysqli_prepare($conn, "UPDATE `form` set name = ?, email= ?, gender=?, country= ?, image_url = ? where id = ?");
                 mysqli_stmt_bind_param($stmt, "sssssi", $name, $email, $gender, $country, $new_img_name, $_REQUEST['id']);
                 mysqli_stmt_execute($stmt);
-                echo "Updated Successfuly";
+                echo "Updated Successfully";
                 header("Location: 09-manager.php");
 
             } else {

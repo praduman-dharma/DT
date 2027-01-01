@@ -1,14 +1,13 @@
 <?php
-    // include function - it helps in handling multiple php files in proper way
-    include("02-header-file.php");      // this will include content of header file
+    // include loads another file, so we can use the same code in many pages
+    include("02-header-file.php");      // loads the header
 ?>
     <h2>Main Content</h2>
 
-<?php include("03-footer-file.php");   // this will include content of footer
+<?php include("03-footer-file.php");   // loads the footer
 
-// include - agar file exist nahi hogi to bhi aage ka block of code run karega 
-// lekin in 
-// require - agar file exist nahi hogi to aage ka block of code run NAHI karega
+// include - if the file does not exist, PHP shows a warning and the rest of the code still runs.
+// require - if the file does not exist, PHP shows an error and the script stops.
 // Example
 
 require("02-header-file.php");

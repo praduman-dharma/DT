@@ -7,7 +7,7 @@
 
     //  The fwrite() function is used to write to a file.
 
-    // The first parameter of fwrite() contains the name of the file to write to and the second parameter is the string to be written.
+    // The first parameter of fwrite() is the file handle returned by fopen(). The second parameter is the string to write.
  
 
     $myfile = fopen(__DIR__ . "/sample-files/testfile.txt","w");
@@ -25,7 +25,7 @@
 <?php
 
     // PHP Overwriting
-    // Now that "newfile.txt" contains some data we can show what happens when we open an existing file for writing. All the existing data will be ERASED and we start with an empty file.
+    // Now that "testfile.txt" contains some data we can show what happens when we open an existing file for writing. All the existing data will be ERASED and we start with an empty file.
 
     $myfile = fopen(__DIR__ . "/sample-files/testfile.txt","w");
 
@@ -42,7 +42,7 @@
 
 <?php
     // The copy() function copies a file.
-    // Note: If the to_file file already exists, it will be overwritten.
+    // Note: If the target file already exists, it will be overwritten.
     // echo copy(__DIR__ . "/sample-files/myfile.txt",__DIR__ . "/sample-files/target.txt");
 ?>
 

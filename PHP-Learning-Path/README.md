@@ -162,7 +162,7 @@ Files follow a **numbered prefix system** for easy sequencing:
 
 ## ⚡ Prerequisites
 
-- **PHP 7.4+** installed and configured
+- **PHP 8.0+** installed and configured
 - **Local server** (XAMPP, WAMP, LAMP, or similar)
 - **MySQL/MariaDB** for modules 09, 12, 13, 14 and 15
 - **Text editor or IDE** (VS Code, PhpStorm, etc.)

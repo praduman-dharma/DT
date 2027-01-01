@@ -5,12 +5,12 @@
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: DELETE');
-header('Access-Control-Allow-Headers: Access-Control-Allow-Headers,Content-Type,Access-Control-Allow-Methods, Authorization, X-Ray-Requested-With');
+header('Access-Control-Allow-Headers: Access-Control-Allow-Headers,Content-Type,Access-Control-Allow-Methods, Authorization, X-Requested-With');
 
 
 // Without Validation 
 
-// $data = json_decode(file_get_contents('php://input'), true);  // php://input > this can read any kind or data
+// $data = json_decode(file_get_contents('php://input'), true);  // php://input > reads the raw data of the request body
 
 // $student_id = $data["sid"];
 
@@ -19,17 +19,17 @@ header('Access-Control-Allow-Headers: Access-Control-Allow-Headers,Content-Type,
 // $sql = "DELETE from students WHERE id = {$student_id}";    
 
 // if(mysqli_query($conn,$sql)){
-//     echo json_encode(array("message" => "Student Record Deleted.","status" => True));
+//     echo json_encode(["message" => "Student Record Deleted.","status" => True]);
 // } else {
 
-//     echo json_encode(array("message" => "Student Record Not Deleted.","status" => false));
+//     echo json_encode(["message" => "Student Record Not Deleted.","status" => false]);
 
 // }
 
 
 // With the Validation.
 
-$data = json_decode(file_get_contents('php://input'), true);  // php://input > this can read any kind or data
+$data = json_decode(file_get_contents('php://input'), true);  // php://input > reads the raw data of the request body
 
 $student_id = $data["sid"] ?? 0;
 
@@ -47,12 +47,12 @@ if (mysqli_num_rows($result) > 0) {
     mysqli_stmt_bind_param($stmt, "i", $student_id);
 
     if (mysqli_stmt_execute($stmt)) {
-        echo json_encode(array("message" => "Student Record Deleted.", "status" => True));
+        echo json_encode(["message" => "Student Record Deleted.", "status" => True]);
     } else {
 
-        echo json_encode(array("message" => "Student Record Not Deleted.", "status" => false));
+        echo json_encode(["message" => "Student Record Not Deleted.", "status" => false]);
     }
 } else {
 
-    echo json_encode(array("message" => "No Record Found.", "status" => false));
+    echo json_encode(["message" => "No Record Found.", "status" => false]);
 }

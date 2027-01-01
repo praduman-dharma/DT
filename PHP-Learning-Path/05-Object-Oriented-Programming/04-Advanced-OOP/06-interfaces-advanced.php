@@ -1,5 +1,5 @@
 <?php
-    // More than one interface can be implemented in a single class.
+    # A class can implement more than one interface.
 
     interface Father{
         const sci = 101;
@@ -17,7 +17,7 @@
             echo Father::sci;
             echo Mother::math;
         }
-        // if you don't wont to define the interface method than define it like below method
+        // if you don't need a method of the interface, you still have to write it with an empty body
         public function getValue(){}
     }
 

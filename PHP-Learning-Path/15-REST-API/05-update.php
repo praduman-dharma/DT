@@ -5,11 +5,11 @@
     header('Content-Type: application/json');
     header('Access-Control-Allow-Origin: *');
     header('Access-Control-Allow-Methods: PUT');
-    header('Access-Control-Allow-Headers: Access-Control-Allow-Headers,Content-Type,Access-Control-Allow-Methods, Authorization, X-Ray-Requested-With');
+    header('Access-Control-Allow-Headers: Access-Control-Allow-Headers,Content-Type,Access-Control-Allow-Methods, Authorization, X-Requested-With');
 
-    // X-Ray-Requested-With > this is use for inserting data that comes from ajax only
+    // X-Requested-With > many AJAX libraries send this header, so the server can recognise an AJAX request
 
-    $data = json_decode(file_get_contents('php://input'), true);  // php://input > this can read any kind or data
+    $data = json_decode(file_get_contents('php://input'), true);  // php://input > reads the raw data of the request body
     
     $id = $data["sid"];
     $name = $data["sname"];
@@ -21,9 +21,9 @@
     $stmt = mysqli_prepare($conn, "UPDATE students set student_name = ?, age = ?, city = ? WHERE id = ?");
     mysqli_stmt_bind_param($stmt, "sisi", $name, $age, $city, $id);
     if(mysqli_stmt_execute($stmt)){
-        echo json_encode(array("message" => "Student Record Updated.","status" => True));
+        echo json_encode(["message" => "Student Record Updated.","status" => True]);
     } else {
     
-        echo json_encode(array("message" => "Student Record Not Updated.","status" => false));
+        echo json_encode(["message" => "Student Record Not Updated.","status" => false]);
 
     }

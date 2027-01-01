@@ -15,7 +15,7 @@
     echo $withTax(100) . "<br>";    // 118
 
     # Example 3 - useful with array functions
-    $numbers = array(1, 2, 3, 4, 5, 6);
+    $numbers = [1, 2, 3, 4, 5, 6];
     $even = array_filter($numbers, fn($n) => $n % 2 == 0);
     $square = array_map(fn($n) => $n * $n, $numbers);
     echo implode(", ", $even) . "<br>";     // 2, 4, 6

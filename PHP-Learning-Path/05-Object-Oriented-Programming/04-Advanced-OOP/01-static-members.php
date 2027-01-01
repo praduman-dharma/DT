@@ -1,5 +1,8 @@
 <?php
-# Example 1
+    # Static Properties and Methods
+    # They belong to the class, so we can use them without an object: ClassName::name
+
+    # Example 1
     // class Father{
     //     public static $a = 10;
     //     public function disp(){
@@ -7,18 +10,18 @@
     //     }
     // }
 
-    // // Father::$a = 20;        // for accessing static variable use this  
+    // // Father::$a = 20;        // to access a static property, use this
     // $obj = new Father;
     // $obj->disp();
 
     # Example 2
     // class Father{
     //     public static function disp(){
-    //         echo " $a Hello GeekyShows";
+    //         echo "Hello GeekyShows";
     //     }
     // }
 
-    // Father::disp();         // You Don't have to create object in static method
+    // Father::disp();         // you don't have to create an object
 
     # Example 3
     class Father{

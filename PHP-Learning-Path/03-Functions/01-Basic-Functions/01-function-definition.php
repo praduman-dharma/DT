@@ -6,13 +6,13 @@
     //     echo "Welcome to GeekyShows";       
     // }
 
-    // display();              # calling function
+    // display();              # calling the function
 
     # Example 2
 
     // echo "First line <br>";
-    // display();                 # you can call function before declaring    
-    //                            # but  there is some function to define first than call 
+    // display();                 # you can call a function before its definition,
+    //                            # but a conditional function must be defined first
     // echo "Second line <br>";
     // function display()
     // {
@@ -50,7 +50,7 @@
 
     // display("Welcome","Your");
     // display("Welcome","Your","PHP");
-    // display("Welcome");                 // It will show you error
+    // display("Welcome");                 // Error, $name2 is missing
 
 
     # Example of Default Argument

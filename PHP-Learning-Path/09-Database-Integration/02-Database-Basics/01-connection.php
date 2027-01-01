@@ -4,7 +4,7 @@
     
     // // Check connection
     // if($conn){
-    //     echo "<h1>Connected Succesfully <hr>";
+    //     echo "<h1>Connected Successfully <hr>";
     // }
 
 
@@ -22,7 +22,7 @@
     if(!$conn){
         die("Connection Failed" . mysqli_connect_error());
     } 
-    echo "Connected Successfuly<hr>";
+    echo "Connected Successfully<hr>";
 
     $sql = "Select * from students";
     $result = mysqli_query($conn,$sql);

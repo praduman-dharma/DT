@@ -1,5 +1,5 @@
 <?php
-    # Nesting function - Function inside function
+    # Nested function - a function inside another function
     function outer_display()
     {
         echo "I am Outer function <br>";
@@ -12,6 +12,6 @@
     outer_display();
     inner_display();
 
-    // We can't call inner function without calling outer function.
-    // First make call to outer then inner.
+    // The inner function exists only after the outer function has run,
+    // so call the outer function first.
 ?>

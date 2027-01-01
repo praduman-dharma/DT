@@ -1,6 +1,6 @@
 <?php
     # for loop with Numeric array
-    // $name = array("Rahul","Sonam","Sumit","Rohan");  # both array will work same
+    // $name = ["Rahul","Sonam","Sumit","Rohan"];  # same array as below, written in one line
 
     $name[0] = "Rahul";
     $name[1] = "Sonam";
@@ -10,14 +10,14 @@
     // for ($i=0;$i<=3;$i++)
     // {
     //     echo "$name[$i] <br>";
-    //     // echo $name[$i] . "<br>";        # both echo will work same
+    //     // echo $name[$i] . "<br>";        # both echo lines print the same
     // }
 
-    for ($i=0;$i<count($name);$i++)         # you can use count() function,if don't know
-                                            # how many elements store in your array.
+    for ($i=0;$i<count($name);$i++)         # use count() if you don't know
+                                            # how many elements the array has.
     {
         // echo $name[$i] . "<br>";
-        echo "\$name[$i] = " .$name[$i] . "<br>";  # for better underdstaning 
+        echo "\$name[$i] = " .$name[$i] . "<br>";  # shows the index and the value
     }
 
     

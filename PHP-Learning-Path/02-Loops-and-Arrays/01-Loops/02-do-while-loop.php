@@ -1,6 +1,7 @@
 <?php
     # do while loop
-    # there is no any other format for writing do while loop
+    # It runs the code once first and checks the condition after that.
+    # There is no other format for writing a do while loop.
     #  Example
 
     // $num =1;

@@ -1,8 +1,8 @@
 <?php
-    // isset() function  use to check, a value store in variable or not
-    // if value is store in variable,isset() function return 1
-    // if value is not store in variable or variable is not declare than,isset() function 
-    // will return empty
+    // isset() checks if a variable exists and is not null.
+    // It returns true if the variable has a value.
+    // It returns false if the variable does not exist or is null.
+    // echo prints true as 1 and false as an empty string.
 
     // Example 1
     // $a = "GeekyShows";
@@ -12,7 +12,7 @@
     $a = "GeekyShows";
     if(isset($a))
     {
-        echo "Data is Set";            // variable me 
+        echo "Data is Set";
     }
     else{
         echo "Data is not Set";

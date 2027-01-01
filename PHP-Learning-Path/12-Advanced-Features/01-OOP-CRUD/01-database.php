@@ -12,7 +12,7 @@
             if(mysqli_connect_error()){
                 die("Database Connection Failed" . mysqli_connect_error() . mysqli_connect_errno());
             }
-            // echo "Connection Successfully<hr>";
+            // echo "Connection Successful<hr>";
         }
 
         public function create($fname,$lname,$email,$gender,$age){

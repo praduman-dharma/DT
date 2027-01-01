@@ -8,7 +8,7 @@
     // for searching using post method >
     // URL: /15-REST-API/07-search.php
 
-    // $data = json_decode(file_get_contents('php://input'), true);  // php://input > this can read any kind or data
+    // $data = json_decode(file_get_contents('php://input'), true);  // php://input > reads the raw data of the request body
     
     // $search_value = $data["search"];
 
@@ -30,11 +30,11 @@
     if(mysqli_num_rows($result) > 0){
         $output = mysqli_fetch_all($result, MYSQLI_ASSOC);
     
-        echo json_encode($output);  // json_encode - convert array to json
+        echo json_encode($output);  // json_encode converts an array to JSON
     
     } else {
     
-        echo json_encode(array("message" => "No Search Found.","status" => false));
+        echo json_encode(["message" => "No Search Found.","status" => false]);
     }
 
 ?>

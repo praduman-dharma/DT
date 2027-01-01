@@ -1,7 +1,6 @@
 <?php
-    #
-    // Local variable - The variable which is dedicated inside a fuction has a LOCAL scope.
-    // Its value remains valid just within the function.
+    # Local Variable
+    // A variable created inside a function has LOCAL scope. It works only inside that function.
 
     // function display()
     // {
@@ -10,31 +9,27 @@
     // }
     // display();
     
-    // below code will not work,can't access $a outside function
+    // the code below will not work, because $a can't be used outside the function
     // echo "Accessing Value outside Function = $a <br>";
 
-    # 
-    // Global Variable - The variable which is declared outside a function has GLOBAL scope. 
-    // Its accessibility is just outside the function
+    # Global Variable
+    // A variable created outside a function has GLOBAL scope.
+    // It is not available inside a function by default.
 
-    // Global Keyword - If we want to access data outside a fuction from code 
-    // inside a function we have to use global keyword within the function.
+    // To use it inside a function, write the global keyword in that function.
 
-    
-    
     // $a = 10;            // Global Variable
     // function display()
     // {
-    //     global $a;      // defining its global
+    //     global $a;      // use the global $a
     //     echo "Accessing Value Inside Function = $a <br>";
     // }
     // display();
     // echo "Accessing Value Outside Function = $a <br>";
 
-    #
-    // Static Variable - A variable within a function reset every time when we call it.
-    // In case we need, variable values to remain save even outside the function then we have // to use static keyword
-    // Static Variable scope is local
+    # Static Variable
+    // A local variable starts again every time the function is called.
+    // A static variable keeps its value between the calls. Its scope is still local.
 
     function disp()
     {
@@ -42,10 +37,7 @@
         $a++;
         return $a;
     }
-    echo disp() . "</br>";      // 1
-    echo disp() . "</br>";      // 2
-    echo disp() . "</br>";      // 3
-
-
-    
+    echo disp() . "<br>";      // 1
+    echo disp() . "<br>";      // 2
+    echo disp() . "<br>";      // 3
 ?>

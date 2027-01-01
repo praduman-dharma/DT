@@ -1,7 +1,7 @@
 <?php
-    # Passing array to Function 
+    # Passing an array to a function
 
-    // $marks = array(10,20,30,40);  // defining array
+    // $marks = [10,20,30,40];  // defining array
     // function total($subject)      // Array Parameter
     // {
     //     $sum = 0;
@@ -16,8 +16,8 @@
 
     # Example 2
 
-    $marks = array(10,20,30,40);  
-    function total($subject = array(10,20,30))   // Default argument
+    $marks = [10,20,30,40];  
+    function total($subject = [10,20,30])   // Default argument
     {
         $sum = 0;
         foreach($subject as $num)
@@ -31,9 +31,9 @@
     // echo total();       
     
     
-    # Returning array from Function 
-    # Fucntion can't return multiple values 
-    # but in the form of array we can return multiple values from function
+    # Returning an array from a function
+    # A function can return only one value,
+    # but that value can be an array with many values.
 
     function mathop($num1, $num2)
     {
@@ -42,7 +42,7 @@
         $mul = $num1 * $num2;       // 50 * 10 = 500
         $div = $num1 / $num2;       // 50 / 10 = 5
 
-        $solution = array($sum,$sub,$mul,$div);
+        $solution = [$sum,$sub,$mul,$div];
 
         return $solution;
     }

@@ -1,7 +1,9 @@
 <?php
-    # jese condition true milega ,vo run karke baki ke code  ko skip kardega
+    # if elseif else
+    # PHP checks the conditions from top to bottom.
+    # It runs the first block whose condition is true and skips the rest.
 
-    # Example 3
+    # Example 1
 
     // $price = 10;
     // if ($price > 40)
@@ -14,16 +16,16 @@
     // }
     // elseif ($price > 20)
     // {
-    //     echo "2nd Else If Conditon is True <br>";
+    //     echo "2nd Else If Condition is True <br>";
     // }
     // else
     // {
-    //     echo "All Condition is False <br>";
+    //     echo "All Conditions are False <br>";
     // }
 
     // echo "Rest of the code <br>";
 
-    # Example 2
+    # Example 2 - Example 1 written in another format
 
     $price = 40;
 
@@ -34,10 +36,8 @@
     elseif ($price > 20):
         echo "2nd Else If Condition is True <br>";
     else:
-        echo "All Condtion is False <br>";
+        echo "All Conditions are False <br>";
     endif;
-    
-    echo "Rest of the code <br>";
-        
 
+    echo "Rest of the code <br>";
 ?>

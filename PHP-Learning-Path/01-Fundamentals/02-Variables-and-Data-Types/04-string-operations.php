@@ -1,5 +1,5 @@
 <?php
-   # String is group of character
+   # A string is a group of characters
    # Ex 
         // "Welcome";
         // "Geeky Shows";
@@ -15,8 +15,8 @@
     //     Ex : - 'Geeky Shows'
     // 2.Double Quoted
     //     Ex : - "Geeky Shows"
-    // 3.heredoc - It works similar as double quotes.It means it can also print
-    //             variable's value.
+    // 3.heredoc - It works like double quotes, so it can also print
+    //             the value of a variable.
 
     #  Example of heredoc
     // echo<<<MYDATA
@@ -25,7 +25,7 @@
     // This is third line
     // MYDATA;
 
-    // 4.nowdoc - It works similar as single qutoes.
+    // 4.nowdoc - It works like single quotes.
 
     #  Example of nowdoc
     // echo<<< 'MYDATA'
@@ -35,41 +35,37 @@
     // MYDATA;
 
     # Access Character in String
-    // $name = "GeekyShows";
-    // echo $name[0];
+    $name = "GeekyShows";
+    echo $name[0] . "<br>";          # G
 
-    # Diffrence between Single Quote and Double Quote
+    # Difference between Single Quote and Double Quote
 
-    // 1.Single qoute is said to be literal.It doesn't parse the data.Double quote is said to be interpreted.
+    // 1. A single-quoted string is literal, it is printed as it is. In a double-quoted string, variables are replaced by their values.
 
     // Example
-    // $number = 564;
-    // echo "$number <br>";  # it will print the value of $number
-    // echo '$number'        # it will print $number as it is as string
+    $number = 564;
+    echo "$number <br>";             # 564, it prints the value of $number
+    echo '$number';                  # $number, it prints the text as it is
 
     // 2.
-    // # We can't use single quote within single qoute.
-    // # We can't use double quote within double qoute.
+    // # We can't use a single quote within single quotes.
+    // # We can't use a double quote within double quotes.
     // Example
     // echo 'I am 'PHP' <br>';     # it will show you error
     // echo "I am "PHP" <br>";
 
     // 3.
-    // # We can use double quote within single qoute.
-    // # We can use single quote within double qoute.
+    // # We can use a double quote within single quotes.
+    // # We can use a single quote within double quotes.
     // Example
     // echo 'I am "PHP" <br>';     # it will not show error
     // echo "I am 'PHP' <br>";
 
     // 4.
-    # use escape \ to use double qoute within double qoute.
-    # use escape \ to use single qoute within single qoute.
+    # Use the escape character \ to write a double quote within double quotes.
+    # Use the escape character \ to write a single quote within single quotes.
     // Example
-    // echo 'I am \'PHP\' <br>';    # single qoute ke andar single qoute use karna ho to
-    // echo "I am \"PHP\" <br>";    # double qoute ke andar double qoute use karna ho to
+    // echo 'I am \'PHP\' <br>';    # a single quote inside single quotes
+    // echo "I am \"PHP\" <br>";    # a double quote inside double quotes
     // echo '\\';                   # it will print only 1 \  and skip 1 \
-
-
-
-
 ?>

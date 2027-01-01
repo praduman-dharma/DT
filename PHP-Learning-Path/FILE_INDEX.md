@@ -31,7 +31,7 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
 
 03-constants.php
   PURPOSE: Define and use constants
-  TEACHES: const keyword, define(), constant values
+  TEACHES: const, define(), defined(), constant arrays
   NEXT: 04-string-operations.php
 
 04-string-operations.php
@@ -119,13 +119,13 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
   NEXT: 04-ternary-conditional.php
 
 04-ternary-conditional.php
-  PURPOSE: Ternary conditional operator
-  TEACHES: ? : shorthand, condition ? true : false
+  PURPOSE: Short ways to choose a value
+  TEACHES: ternary (? :), nested ternary, short ternary (?:), null coalescing (?? and ??=)
   NEXT: 05-switch-statement.php
 
 05-switch-statement.php
   PURPOSE: Switch statement for multiple cases
-  TEACHES: switch/case, break, default
+  TEACHES: switch/case, break, default, match (PHP 8+)
   NEXT: Continue with 06-Math-Functions/
 ```
 
@@ -175,12 +175,12 @@ This document provides a quick reference to every file in the PHP-Learning-Path 
 ```
 01-indexed-arrays.php
   PURPOSE: Indexed arrays with numeric keys
-  TEACHES: $array = [], numeric indices, [0], [1], etc.
+  TEACHES: [] and the older array(), numeric indices, [0], [1], etc.
   NEXT: 02-array-functions.php
 
 02-array-functions.php
   PURPOSE: Create, change and copy arrays
-  TEACHES: array(), changing elements, unset(), copying an array
+  TEACHES: changing elements, unset(), copying an array
   NEXT: 03-associative-arrays.php
 
 03-associative-arrays.php

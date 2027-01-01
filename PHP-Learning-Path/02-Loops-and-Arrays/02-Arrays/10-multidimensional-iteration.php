@@ -1,22 +1,22 @@
 <?php
     # Multi D Numeric Array access using foreach loop.
     /*
-    $laptop = array(
-        array("Rahul","dell",10),
+    $laptop = [
+        ["Rahul","dell",10],
 
-        array("Sonam","hp",20),
+        ["Sonam","hp",20],
 
-        array("Sumit","zed",30)
-    );
+        ["Sumit","zed",30]
+    ];
     */
     
-    // above array return in another way for explanation
+    // above array written in another way for explanation
 
     // $laptop[0][] = "Rahul";
     // $laptop[0][] = "dell";
     // $laptop[0][] = 10;
 
-    // $laptop[1][0] = "Sonam";  # You can empty second bracket but you can't empty first bracket
+    // $laptop[1][0] = "Sonam";  # You can leave the second bracket empty, but not the first one
     // $laptop[1][1] = "hp";
     // $laptop[1][2] = 20;
 
@@ -50,14 +50,14 @@
     # Multi D Associative Array access using foreach loop.
 
     /*
-    $fees = array(
-        "Rahul" => array("php" => 10,"java" => 20,"css" => 30),
-        "Sonam" => array("php" => 30, "java"  => 40, "css" => 10),
-        "Sumit" => array("php" => 50, "java" => 60, "css" => 40)
-    );
+    $fees = [
+        "Rahul" => ["php" => 10,"java" => 20,"css" => 30],
+        "Sonam" => ["php" => 30, "java"  => 40, "css" => 10],
+        "Sumit" => ["php" => 50, "java" => 60, "css" => 40]
+    ];
     */
 
-    // above array return in another way for explanation
+    // above array written in another way for explanation
     $fees["Rahul"]["php"] = 10;
     $fees["Rahul"]["java"] = 20;
     $fees["Rahul"]["css"]  = 30;

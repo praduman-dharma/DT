@@ -1,6 +1,6 @@
 <?php
-    // extends and implements together
-    // multiple inheritance using Interface
+    # extends and implements together
+    # A class can extend only one class, but it can also implement interfaces.
 
    class Father{
         public $sci = 101;

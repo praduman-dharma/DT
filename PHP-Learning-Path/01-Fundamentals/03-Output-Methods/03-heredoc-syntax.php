@@ -1,5 +1,6 @@
 <?php
-    # heredoc
+    # heredoc - It works like double quotes.
+    # Since PHP 7.3 the closing word (MYDATA) can be indented, as below.
 
     // echo<<<MYDATA
     // <b>This is first line</b>
@@ -14,7 +15,7 @@
     // MYDATA;
     // echo $info;
 
-    # nowdoc - It works similar as single quotes.
+    # nowdoc - It works like single quotes.
 
     # Example of nowdoc
 

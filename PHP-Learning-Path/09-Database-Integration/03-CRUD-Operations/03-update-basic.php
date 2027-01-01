@@ -12,7 +12,7 @@
     if(!$conn){
         die("Connection Failed: " . mysqli_connect_error());
     } else {
-        echo "Connection Succesfuly<hr>";
+        echo "Connection Successful<hr>";
     }
 
 

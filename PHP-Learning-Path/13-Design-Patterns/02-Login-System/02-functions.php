@@ -36,7 +36,7 @@
         }
 
         $img_ex_lc = strtolower(pathinfo($_FILES["my_image"]["name"], PATHINFO_EXTENSION));
-        $allowed_exs = array("jpg", "jpeg", "png");
+        $allowed_exs = ["jpg", "jpeg", "png"];
 
         // Check the extension and also that the file really is an image.
         // @ hides the notice PHP prints when the file is not an image.

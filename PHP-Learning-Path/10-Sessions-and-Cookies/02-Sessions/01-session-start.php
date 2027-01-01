@@ -1,6 +1,6 @@
 <?php
 
-session_start(); // start the PHP_session function 
+session_start(); // starts the session or opens the current one
 
 if(isset($_SESSION['page_count']))
 {
@@ -16,6 +16,6 @@ else
 
 <?php
 
-//  session_destroy(); //destroy entire session 
+//  session_destroy(); // destroys the entire session
 
 ?>

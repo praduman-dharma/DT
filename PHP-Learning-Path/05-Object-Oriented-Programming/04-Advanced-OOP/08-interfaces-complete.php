@@ -1,5 +1,5 @@
 <?php
-    // implements multiple interface in class
+    # extends one class and implements many interfaces
 
     class Father{
       public $sci = 101;
@@ -10,11 +10,11 @@
      public function disp();
    }
 
-   interface uncle {
+   interface Uncle {
 
    }
    
-   class Son extends Father implements Mother, uncle{
+   class Son extends Father implements Mother, Uncle{
      public function disp(){
           echo $this->sci;
           echo Mother::math;

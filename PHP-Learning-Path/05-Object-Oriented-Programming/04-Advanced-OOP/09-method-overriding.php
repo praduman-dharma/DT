@@ -1,4 +1,7 @@
 <?php
+    # Method Overriding
+    # The child class writes its own version of a parent method.
+
     class Father{
         function disp(){
             echo "Super Class <br>";
@@ -6,8 +9,8 @@
     }
 
     class Son extends Father{
-        function disp(){            // redefining parent method,if parent have parameter you
-                                    // have to write parameter in child class also
+        function disp(){            // redefines the parent method. If the parent method has
+                                    // parameters, the child method must accept them too
             echo "Son Class <br>";
         }
     }

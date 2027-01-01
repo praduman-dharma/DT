@@ -1,36 +1,39 @@
 <?php
-    # mostly while ham jab use karte jab hame end condition nahi malum hota he
-    // # Example 1
+    # while loop
+    # We mostly use a while loop when we don't know in advance how many times it will run.
+
+    # Example 1
+
     // $num = 1;
-    // while($num <= 5)
+    // while ($num <= 5)
     // {
     //     echo "GeekyShows Count: $num <br>";
     //     $num++;
     // }
     // echo "Rest of the code";
 
-    # Example 2 - Example 1 return in another format
+    # Example 2 - Example 1 written in another format
 
     // $num = 1;
-    // while ($num <=5):                   # first { (curly bracket) replace by :(colon)
+    // while ($num <= 5):                  # first { (curly bracket) is replaced by : (colon)
     //     echo "GeekyShows Count: $num <br>";
     //     $num++;
-    // endwhile;                           # and } (ending curly bracket)replace  by endwhile;
+    // endwhile;                           # and } (ending curly bracket) is replaced by endwhile;
     // echo "Rest of the code";
 
     # Example 3
 
     // $num = 1;
-    // while (TRUE)
+    // while (true)
     // {
     //     echo "GeekyShows Count: $num <br>";
     //     $num++;
-    //     if ($num==5)
+    //     if ($num == 5)
     //         break;
     // }
-    // echo "Rest of the code"
+    // echo "Rest of the code";
 
-    # Nested While loop
+    # Nested while loop
 
     # Example 1
 
@@ -47,18 +50,16 @@
     //     }
     // }
 
+    # Example 2 - Example 1 written in another format
 
-    # Example 1 return in another format
-
-        $num = 1;
-        while($num <= 2):
-            echo "GeekyShows Count: $num <br> ";
-            $num++;
-            $val = 1;
-            while($val <= 3):
-                echo "Val: $val <br>";
-                $val++;
-            endwhile;
+    $num = 1;
+    while ($num <= 2):
+        echo "GeekyShows Count: $num <br>";
+        $num++;
+        $val = 1;
+        while ($val <= 3):
+            echo "Val: $val <br>";
+            $val++;
         endwhile;
-
+    endwhile;
 ?>

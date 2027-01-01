@@ -38,8 +38,8 @@ Make decisions in your code.
 - **01-if-statement.php** — The if construct
 - **02-if-else-statement.php** — If-else branching
 - **03-if-elseif-statement.php** — Multiple conditions
-- **04-ternary-conditional.php** — Shorthand conditionals
-- **05-switch-statement.php** — Switch statements
+- **04-ternary-conditional.php** — Ternary (`? :`), short ternary (`?:`), `??` and `??=`
+- **05-switch-statement.php** — Switch statements and `match`
 
 ### 06-Math-Functions/
 Use built-in functions for common numeric operations.

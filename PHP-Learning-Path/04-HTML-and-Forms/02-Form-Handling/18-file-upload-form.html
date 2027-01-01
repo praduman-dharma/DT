@@ -2,13 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Handle Files in PHP</title>
 </head>
 <body>
     <form action="19-file-upload-processing.php" method="post" enctype="multipart/form-data">
-        <!-- When you use type="file" in input ,you can't use Get method in form  -->
+        <!-- A form with type="file" must use method="post", get does not work -->
         <input type="file" name="myfile"> <br>  
         <input type="submit" value="Submit">
     </form>

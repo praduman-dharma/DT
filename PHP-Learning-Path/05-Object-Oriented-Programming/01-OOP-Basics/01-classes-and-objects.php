@@ -1,24 +1,27 @@
 <?php
-# Object
-# Example 1
+    # Classes and Objects
+    # A class is a template. An object is made from it with the new keyword.
+    // Older code uses "var $model;". It still works and means the same as "public $model;".
+
+    # Example 1 - with a global variable (not the usual way, see Example 2)
     // class Mobile{
-    //     var $model;         // properties
+    //     public $model;         // properties
     //     function showModel($number){
     //         global $model;
     //         $model = $number;
     //         echo "Model Number is : $model <br>";
     //     }
     // }
-    // $samsung = new Mobile;          // you can write paranthese $samsung = new Mobile();
+    // $samsung = new Mobile;          // you can also write brackets: $samsung = new Mobile();
     // $samsung -> showModel('J2');
 
     // $Gionee = new Mobile;
     // $Gionee -> showModel('P5W');
 
-    # Example 2 ,Example 1 is return using old method
+    # Example 2 - Example 1 written with $this
 
     // class Mobile{
-    //     var $model;
+    //     public $model;
     //     function showModel($number){
     //         $this->model = $number;
     //         echo "Model Number is : $this->model";
@@ -30,24 +33,24 @@
 
     # Example 3 
 
-class Mobile{
-    var $model;
-    function showModel(){
-        echo "Model Number is: $this->model <br>";      // dont give spaces $this-> model;
+    class Mobile{
+        public $model;
+        function showModel(){
+            echo "Model Number is: $this->model <br>";      // don't write a space: $this-> model
+        }
     }
-}
 
-$samsung = new Mobile;
-$samsung ->model = "A8";
-$samsung ->showModel();
+    $samsung = new Mobile;
+    $samsung->model = "A8";
+    $samsung->showModel();
 
-$lg = new Mobile;
-$lg ->model = "G5";
-$lg ->showModel();
+    $lg = new Mobile;
+    $lg->model = "G5";
+    $lg->showModel();
 
-$Nokia = new Mobile;
-$Nokia ->model = "Nokia 800";
-$Nokia ->showModel();
+    $nokia = new Mobile;
+    $nokia->model = "Nokia 800";
+    $nokia->showModel();
 
 
 ?>

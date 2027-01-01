@@ -11,7 +11,7 @@
     if(!$conn){
         die("Connection Failed" . mysqli_connect_error());
     }
-    echo "Connected Successfuly <hr>";
+    echo "Connected Successfully <hr>";
 
 ?>
 
@@ -30,7 +30,7 @@
   <body>
       <div class="container">
         <?php
-            $sql = "select * from emp";         // No data in emp ,so it will run else part
+            $sql = "select * from emp";         // emp has no rows, so the else part runs
             $result = mysqli_query($conn,$sql);
             if(mysqli_num_rows($result) > 0){
                 echo "<table class='table'>";

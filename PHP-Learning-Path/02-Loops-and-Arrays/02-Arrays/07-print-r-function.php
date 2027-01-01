@@ -1,18 +1,18 @@
 <?php
-    # The function is used to display information in a way that's redable by humans.
-    # Syntax - print_r($array_name,Bool_Return);
+    # print_r() shows the content of a variable in a way that is easy to read.
+    # Syntax - print_r($array_name, return);
 
-    // Return can be True or False. By default there is False.
-    // When Return is set to TRUE,print_r() will return the information rather than print it
-    // It is generally use for cheking the indexing of array is correct or not.
+    // return can be true or false. The default is false.
+    // When it is true, print_r() returns the information and does not print it.
+    // It is mostly used to check the keys and values of an array.
 
     # Example 
 
-    $name = array("Rahul","Sonam","Sumit","Rohan");
+    $name = ["Rahul","Sonam","Sumit","Rohan"];
 
-    // print_r($name);         // It will print information
+    // print_r($name);         // prints the information
     
-    $results = print_r($name,TRUE); // When Return is set print_r() will return the
-                                    // information rather than print it.
+    $results = print_r($name,TRUE); // returns the information, so we can
+                                    // save it in a variable.
     echo $results;
 ?>

@@ -11,7 +11,7 @@ $sum = $value1 + $value2;
 // echo "Value is: ", $value1;
 // echo $value1 + $value2;
 // echo ($value1 + $value2);
-// echo "Total". $value1 + $value2;
+// echo "Total". $value1 + $value2;     // PHP 8 runs + first. In PHP 7 the . ran first, so use brackets
 // echo "Total". ($value1 + $value2);
 // echo "Total: ". $sum;
 // echo "Total of " . $value1 . " and " .$value2 . " is " . $sum;
@@ -24,11 +24,9 @@ echo "Welcome to ". $name;
 echo "<h1>"."Welcome to ". $name ."</h1>";
 echo $name . "<b>and</b>" . $name;
 
-// You can use print at place of echo like below
+// You can use print instead of echo, like below
 
 echo $name;
 echo "<br>";
-print $name
-
-
+print $name;
 ?>

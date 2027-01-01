@@ -10,6 +10,6 @@
         echo "Connection failed!";
         exit();
     } else {
-        // echo "Connected Successfuly<hr>";
+        // echo "Connected Successfully<hr>";
     }
 ?>

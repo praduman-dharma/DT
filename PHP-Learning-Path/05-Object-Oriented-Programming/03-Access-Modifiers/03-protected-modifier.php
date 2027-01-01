@@ -1,7 +1,7 @@
 <?php
-    // Cannot access Protected Property or Method Outside Class or Object
-    // Protected Property or Class can be accessed within same class and 
-    // Child Class can access Parent's or GrandParent's Protected Property or Method
+    // A protected property or method can be accessed inside the same class
+    // and inside its child and grandchild classes.
+    // It can't be accessed from outside the class.
 
     class Father{
         protected $a = 30;

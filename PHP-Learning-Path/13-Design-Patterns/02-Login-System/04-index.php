@@ -22,7 +22,7 @@ if (isset($_POST["submit"])) {
         $_SESSION['user'] = $row['email'];
         $_SESSION['role'] = $row['role'];
 
-        $pages = array("admin" => "08-admin.php", "manager" => "09-manager.php", "user" => "05-user.php");
+        $pages = ["admin" => "08-admin.php", "manager" => "09-manager.php", "user" => "05-user.php"];
         header("location:" . ($pages[$row['role']] ?? "05-user.php"));
         exit;
     }

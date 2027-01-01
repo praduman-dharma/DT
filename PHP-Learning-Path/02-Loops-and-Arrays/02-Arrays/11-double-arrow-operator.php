@@ -1,7 +1,7 @@
 <?php
-    # => - There is no specific name for this operator but usually it is called
-    // double arrow Operator or arrow Operator.
+    # =>  This is usually called the double arrow operator.
+    // In an array it connects a key with its value: key => value.
 
-    $name = array(1 => "Rahul", 3 => "Sumit", 5 => "Rohan");
+    $name = [1 => "Rahul", 3 => "Sumit", 5 => "Rohan"];
     echo $name[5];
 ?>

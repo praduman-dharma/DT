@@ -27,4 +27,17 @@
     echo "<br>";
 
     echo $apple->get_color();
+    echo "<br>";
+
+    # Constructor promotion (PHP 8+)
+    # Write public (or private/protected) in the brackets of __construct().
+    # PHP then creates the property and saves the value for you.
+
+    class Vegetable {
+        function __construct(public $name, public $color){
+        }
+    }
+
+    $carrot = new Vegetable("Carrot","Orange");
+    echo $carrot->name . " " . $carrot->color;
 ?>

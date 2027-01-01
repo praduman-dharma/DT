@@ -1,5 +1,5 @@
 <?php
-    // Public Property or Method Can be accessed from anywhere
+    // A public property or method can be accessed from anywhere.
     // Example 1
     // class Father{
     //     public $a;        

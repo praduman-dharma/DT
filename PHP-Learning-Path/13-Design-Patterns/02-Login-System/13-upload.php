@@ -29,7 +29,7 @@
                 $img_ex = pathinfo($img_name, PATHINFO_EXTENSION);
                 $img_ex_lc = strtolower($img_ex);
 
-                $allowed_exs = array("jpg", "jpeg", "png");
+                $allowed_exs = ["jpg", "jpeg", "png"];
 
                 if (in_array($img_ex_lc,$allowed_exs)) {
                     $new_img_name = uniqid("IMG-", true).'.'.$img_ex_lc;
@@ -40,7 +40,7 @@
                     $stmt = mysqli_prepare($conn, "INSERT INTO `form`(name,email,gender,image_url,country,pass,role) values(?,?,?,?,?,?,?)");
                     mysqli_stmt_bind_param($stmt, "sssssss", $name, $email, $gender, $new_img_name, $country, $pass, $role);
                     mysqli_stmt_execute($stmt);
-                    echo "Uploaded Successfuly";
+                    echo "Uploaded Successfully";
                     header("Location: 08-admin.php");
 
                 } else {

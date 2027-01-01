@@ -1,21 +1,23 @@
 <?php
-    # Super Globals Variable
-    // $GLOBALS  - ye ek array he, jo ki har ek global variable ko store karke rakhta he k
-    // apne index me store karta he
+    # Super Global Variables
+    # They are built into PHP and are available everywhere, also inside functions.
+
+    // $GLOBALS - an array that holds every global variable.
+    // The name of the variable is the key, so $a is $GLOBALS['a'].
 
     $a = 10;
     $b = 20;
 
     function display()
     {
-        echo $GLOBALS['a'] ."<br>";          # With $GLOBALS keyword we can use variable in 
-                                             # other file
-        echo $GLOBALS['b']; 
+        echo $GLOBALS['a'] . "<br>";         # With $GLOBALS we can use a global variable
+                                             # inside a function, without the global keyword
+        echo $GLOBALS['b'];
     }
 
     display();
 
-    // Name of Super Global Variables
+    // Names of the Super Global Variables
     # $GLOBALS
     # $_SERVER
     # $_REQUEST

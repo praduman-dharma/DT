@@ -1,15 +1,14 @@
 <?php
     // include_once and require_once
 
-    // include_once  - ek hi bar load hoga ,ek se jyada bar load nahi hoga,it reduces page 
-    // loading time
+    // include_once - loads the file only once. If the file is already loaded, it is skipped.
+    //                If the file does not exist, the script shows a warning and continues.
 
-    // require_once - sirf ek hi bar require hoga,
+    // require_once - also loads the file only once.
+    //                If the file does not exist, the script stops with an error.
 
-
-
-    include_once("02-header-file.php");  
-    include_once("02-header-file.php");  // It loads the file only once.
+    include_once("02-header-file.php");
+    include_once("02-header-file.php");  // skipped, the file is already loaded
 ?>
     <h2>Main Content</h2>
 

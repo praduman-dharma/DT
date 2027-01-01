@@ -1,20 +1,20 @@
 <?php
-# foreach loop works only on arrays, and is used to loop through each key/value pair in array.
-    // syntax -
-    //             foreach($array_name as $value){
-    //                 block of statement;
-    //             }
-    // // syntax -
-    //             foreach($array_name as $value):
-    //                 block of statement;
-    //             endforeach;
+    # foreach loop
+    # It loops through each key/value pair of an array. It also works on objects.
 
+    // Syntax 1
+    //     foreach($array_name as $value){
+    //         block of statements;
+    //     }
 
-    # foreach with numeric array
+    // Syntax 2
+    //     foreach($array_name as $value):
+    //         block of statements;
+    //     endforeach;
 
-    // Example
+    # foreach with Indexed array
 
-    // $name = array("Rahul","Sonam","Sumit","Rohan");  # below array return using function
+    // $name = ["Rahul", "Sonam", "Sumit", "Rohan"];     # same array as below, written in one line
 
     // $name[0] = "Rahul";
     // $name[1] = "Sonam";
@@ -25,32 +25,28 @@
     //     echo $value . "<br>";
     // }
 
-
-    // foreach($name as $value):            # above code return in another format
-    //     echo $value . "<br>";           
+    // foreach($name as $value):              # above code written in another format
+    //     echo $value . "<br>";
     // endforeach;
 
-    // foreach($name as $key => $value):      # for printing keys/index and values.
+    // foreach($name as $key => $value):      # for printing keys/index and values
     //     echo $key . " " . $value . "<br>";
     // endforeach;
 
-
     # foreach with Associative array
 
-    $fees = array("Rahul" => 500 , "Sonam" => 300, "Sumit" => 600);
-
+    $fees = ["Rahul" => 500, "Sonam" => 300, "Sumit" => 600];
 
     // foreach($fees as $money){
     //     echo $money . "<br>";
     // }
 
-    // foreach($fees as $keys => $money){
-    //     echo $keys . "=". $money . "<br>";
+    // foreach($fees as $key => $money){
+    //     echo $key . "=" . $money . "<br>";
     // }
 
-    foreach($fees as $keys => $money):
-        echo $keys . "=". $money . "<br>";
-        // echo "Key:".  $keys . " Value:" .$value . "<br>";
+    foreach($fees as $key => $money):
+        echo $key . "=" . $money . "<br>";
+        // echo "Key:" . $key . " Value:" . $money . "<br>";
     endforeach;
-
 ?>

@@ -1,15 +1,15 @@
 <?php
-    # Anonymous Function, also known as closures of Lambda,allow the creation of function
-    // which have no speacial name.
+    # Anonymous functions, also known as closures or lambda functions,
+    # are functions without a name.
 
-        // Can be stored in a Variable
-        // Can be Returned in a Function
-        // Can be pass in a Function
+        // Can be stored in a variable
+        // Can be returned from a function
+        // Can be passed to a function
 
     // Syntax - 
         // function(){
         //     block of statement;
-        // };                          // don't forget write semicolon.
+        // };                          // don't forget the semicolon
 
     # Normal function
     // function show(){
@@ -36,7 +36,7 @@
     # 3
     # Anonymous function
     // $r = 10;                             // global variable
-    // $a = function() use($r){            // we can use global variable by using use keyword
+    // $a = function() use($r){            // the use keyword gives the function a copy of $r
     //         echo "Anonymous Function $r";
     //     };
     
@@ -46,7 +46,7 @@
     # Anonymous function
     $y = 34;                // global variable
     $r = 10;                // global variable
-    $a = function($p) use($r){              // we can use global variable by using use keyword
+    $a = function($p) use($r){              // the use keyword gives the function a copy of $r
             echo "Anonymous Function $r $p";
         };
     

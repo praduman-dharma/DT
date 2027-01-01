@@ -7,7 +7,7 @@
         $username = $_POST["username"];
         $password = $_POST["pass"];
         if(strlen($username) <= 8){
-            echo "<span style='color:red'>Username should be more than 8 character</span>";
+            echo "<span style='color:red'>Username should be more than 8 characters</span>";
         }
     }
 ?>
@@ -15,7 +15,6 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Validation</title>
 </head>

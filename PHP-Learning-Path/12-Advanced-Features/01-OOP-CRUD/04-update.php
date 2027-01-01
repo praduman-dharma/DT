@@ -9,89 +9,89 @@
  $r = mysqli_fetch_assoc($res);
  if(isset($_REQUEST["update"])){
     if(empty($_REQUEST['fname']) || empty($_REQUEST['lname']) || empty($_REQUEST['email'])){
-		echo "<p style='color:red'>Please,Fill All Fields</p>";
-	 } else {
-	 $fname = $_POST['fname'];
-	 $lname = $_POST['lname'];
-	 $email = $_POST['email'];
-	 $gender = $_POST['gender'];
-	 $age = $_POST['age'];
+        echo "<p style='color:red'>Please,Fill All Fields</p>";
+     } else {
+     $fname = $_POST['fname'];
+     $lname = $_POST['lname'];
+     $email = $_POST['email'];
+     $gender = $_POST['gender'];
+     $age = $_POST['age'];
 
-	$res = $database->update($fname, $lname, $email, $gender, $age, $id);
-	if($res){
-	 	$r = mysqli_fetch_assoc($database->read($id));   // show the new values in the form
-	 	echo "Successfully updated data";
-	}else{
-	 	echo "failed to update data";
-	}
+    $res = $database->update($fname, $lname, $email, $gender, $age, $id);
+    if($res){
+        $r = mysqli_fetch_assoc($database->read($id));   // show the new values in the form
+        echo "Successfully updated data";
+    }else{
+        echo "failed to update data";
+    }
   }
 }
 ?>
 <!DOCTYPE html>
 <html>
 <head>
-	<title>Simple CRUD Application in PHP & MySQL - Update</title>
-	<!-- Latest compiled and minified CSS -->
-	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" >
+    <title>Simple CRUD Application in PHP & MySQL - Update</title>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" >
 
-	<!-- Latest compiled and minified JavaScript -->
-	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" ></script>
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" ></script>
 </head>
 <body>
 <div class="container">
-	<div class="row">
+    <div class="row">
 <form method="post" class="form-horizontal col-md-6 col-md-offset-3">
-	<h2>Update Operation in CRUD Application</h2>
-	<div class="form-group">
-	    <label for="input1" class="col-sm-2 control-label">First Name</label>
-	    <div class="col-sm-10">
-	      <input type="text" name="fname"  class="form-control" id="input1" value="<?php echo htmlspecialchars((string)$r['firstname']); ?>" placeholder="First Name" />
-	    </div>
-	</div>
+    <h2>Update Operation in CRUD Application</h2>
+    <div class="form-group">
+        <label for="input1" class="col-sm-2 control-label">First Name</label>
+        <div class="col-sm-10">
+          <input type="text" name="fname"  class="form-control" id="input1" value="<?php echo htmlspecialchars((string)$r['firstname']); ?>" placeholder="First Name" />
+        </div>
+    </div>
 
-	<div class="form-group">
-	    <label for="input1" class="col-sm-2 control-label">Last Name</label>
-	    <div class="col-sm-10">
-	      <input type="text" name="lname"  class="form-control" id="input1" value="<?php echo htmlspecialchars((string)$r['lastname']); ?>" placeholder="Last Name" />
-	    </div>
-	</div>
+    <div class="form-group">
+        <label for="input1" class="col-sm-2 control-label">Last Name</label>
+        <div class="col-sm-10">
+          <input type="text" name="lname"  class="form-control" id="input1" value="<?php echo htmlspecialchars((string)$r['lastname']); ?>" placeholder="Last Name" />
+        </div>
+    </div>
 
-	<div class="form-group">
-	    <label for="input1" class="col-sm-2 control-label">E-Mail</label>
-	    <div class="col-sm-10">
-	      <input type="email" name="email"  class="form-control" id="input1" value="<?php echo htmlspecialchars((string)$r['email']); ?>" placeholder="E-Mail" />
-	    </div>
-	</div>
+    <div class="form-group">
+        <label for="input1" class="col-sm-2 control-label">E-Mail</label>
+        <div class="col-sm-10">
+          <input type="email" name="email"  class="form-control" id="input1" value="<?php echo htmlspecialchars((string)$r['email']); ?>" placeholder="E-Mail" />
+        </div>
+    </div>
 
-	<div class="form-group" class="radio">
-	<label for="input1" class="col-sm-2 control-label">Gender</label>
-	<div class="col-sm-10">
-	  <label>
-	    <input type="radio" name="gender" id="optionsRadios1" value="male" <?php if($r['gender'] == 'male'){ echo "checked";} ?>> Male
-	  </label>
-	  <label>
-	    <input type="radio" name="gender" id="optionsRadios1" value="female" <?php if($r['gender'] == 'female'){ echo "checked";} ?>> Female
-	  </label>
-	</div>
-	</div>
+    <div class="form-group" class="radio">
+    <label for="input1" class="col-sm-2 control-label">Gender</label>
+    <div class="col-sm-10">
+      <label>
+        <input type="radio" name="gender" id="optionsRadios1" value="male" <?php if($r['gender'] == 'male'){ echo "checked";} ?>> Male
+      </label>
+      <label>
+        <input type="radio" name="gender" id="optionsRadios1" value="female" <?php if($r['gender'] == 'female'){ echo "checked";} ?>> Female
+      </label>
+    </div>
+    </div>
 
-	<div class="form-group">
-	<label for="input1" class="col-sm-2 control-label">Age</label>
-	<div class="col-sm-10">
-		<select name="age" class="form-control">
-			<option value="0">Select Your Age</option>
-			<option value="20" <?php if($r['age'] == '20'){ echo "selected";} ?>>20</option>
-			<option value="21" <?php if($r['age'] == '21'){ echo "selected";} ?>>21</option>
-			<option value="22" <?php if($r['age'] == '22'){ echo "selected";} ?>>22</option>
-			<option value="23" <?php if($r['age'] == '23'){ echo "selected";} ?> >23</option>
-			<option value="24" <?php if($r['age'] == '24'){ echo "selected";} ?>>24</option>
-			<option value="25" <?php if($r['age'] == '25'){ echo "selected";} ?>>25</option>
-		</select>
-	</div>
-	</div>
-	<input type="submit" class="btn btn-primary col-md-2 col-md-offset-10" value="Update" name="update"/>
+    <div class="form-group">
+    <label for="input1" class="col-sm-2 control-label">Age</label>
+    <div class="col-sm-10">
+        <select name="age" class="form-control">
+            <option value="0">Select Your Age</option>
+            <option value="20" <?php if($r['age'] == '20'){ echo "selected";} ?>>20</option>
+            <option value="21" <?php if($r['age'] == '21'){ echo "selected";} ?>>21</option>
+            <option value="22" <?php if($r['age'] == '22'){ echo "selected";} ?>>22</option>
+            <option value="23" <?php if($r['age'] == '23'){ echo "selected";} ?> >23</option>
+            <option value="24" <?php if($r['age'] == '24'){ echo "selected";} ?>>24</option>
+            <option value="25" <?php if($r['age'] == '25'){ echo "selected";} ?>>25</option>
+        </select>
+    </div>
+    </div>
+    <input type="submit" class="btn btn-primary col-md-2 col-md-offset-10" value="Update" name="update"/>
 </form>
-	</div>
+    </div>
 </div>
 </body>
 </html>

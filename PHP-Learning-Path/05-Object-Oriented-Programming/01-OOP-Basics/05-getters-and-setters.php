@@ -1,4 +1,6 @@
 <?php
+    # Getters and Setters
+    # A setter saves a value in a property, a getter returns it.
 
     class Fruit{
         public $name;
@@ -38,7 +40,6 @@
     echo "Name:" . $banana->get_name();
     echo "Color:" . $banana->get_color();
 
-    var_dump($apple instanceof Fruit);        // Checking that $apple is instance of Fruit 
-                                              // or not
+    var_dump($apple instanceof Fruit);        // checks if $apple is an object of Fruit
 
 ?>

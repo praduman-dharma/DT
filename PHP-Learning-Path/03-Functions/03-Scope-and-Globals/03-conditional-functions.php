@@ -1,27 +1,28 @@
 <?php
-    // Conditonal Function - Can't call Condition Function before it's definition
+    # Conditional Function - a function defined inside an if block.
+    # It can't be called before its definition.
 
     // if(TRUE)
     // {
     //     function display()
     //     {
-    //         echo "Conditiona Function";
+    //         echo "Conditional Function";
     //     }
     // }
 
     // display();
 
-    # calling function with Condition
+    # Calling the function with a condition
 
     if(TRUE)
     {
         function display()
         {
-            echo "Conditiona Function";
+            echo "Conditional Function";
         }
     }
 
-    if(TRUE)            // Calling function with Condition
+    if(TRUE)            // Calling the function with a condition
     {
         display();
     }

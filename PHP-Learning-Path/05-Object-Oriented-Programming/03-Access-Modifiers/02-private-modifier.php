@@ -1,10 +1,7 @@
 <?php
-    // Private Property or Method can be accessed only within same class
-    // Private Property cannot be access outside class or with object
-    // In Inheritance, Child Class cannot access Parent's Private Property or 
-    // Method
+    // A private property or method can be accessed only inside the same class.
+    // It can't be accessed from outside the class or from a child class.
 
-    # Example 1
     class Father{
         private $a;
         public function displayParent(){
@@ -14,10 +11,7 @@
     }
 
     $obj = new Father;
-    // $obj->a;     // This show error,because you can't access private properties
+    // $obj->a;     // Error, because you can't access a private property here
 
     $obj->displayParent();
-
-    # Example 2
-    
 ?>

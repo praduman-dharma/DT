@@ -11,11 +11,11 @@
     header('Content-Type: application/json');
     header('Access-Control-Allow-Origin: *');
     header('Access-Control-Allow-Methods: POST');
-    header('Access-Control-Allow-Headers: Access-Control-Allow-Headers,Content-Type,Access-Control-Allow-Methods, Authorization, X-Ray-Requested-With');
+    header('Access-Control-Allow-Headers: Access-Control-Allow-Headers,Content-Type,Access-Control-Allow-Methods, Authorization, X-Requested-With');
 
-    // X-Ray-Requested-With > this is use for inserting data that comes from ajax only
+    // X-Requested-With > many AJAX libraries send this header, so the server can recognise an AJAX request
 
-    $data = json_decode(file_get_contents('php://input'), true);  // php://input > this can read any kind or data
+    $data = json_decode(file_get_contents('php://input'), true);  // php://input > reads the raw data of the request body
     
     $name = $data["sname"];
     $age = $data["sage"];
@@ -26,10 +26,10 @@
     $stmt = mysqli_prepare($conn, "INSERT INTO students(student_name,age,city) VALUES (?,?,?)");
     mysqli_stmt_bind_param($stmt, "sis", $name, $age, $city);
     if(mysqli_stmt_execute($stmt)){
-        echo json_encode(array("message" => "Student Record Inserted.","status" => True));
+        echo json_encode(["message" => "Student Record Inserted.","status" => True]);
     
     } else {
     
-        echo json_encode(array("message" => "Student Record Not Inserted.","status" => false));
+        echo json_encode(["message" => "Student Record Not Inserted.","status" => false]);
 
     }

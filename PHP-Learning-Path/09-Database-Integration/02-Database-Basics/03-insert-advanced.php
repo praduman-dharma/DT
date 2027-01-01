@@ -12,7 +12,7 @@
         die("Connection Failed" . mysqli_connect_error());
     }
     else {
-        // echo "Connection Successfuly <hr>";
+        // echo "Connection Successful <hr>";
     }
 
     if(isset($_REQUEST["submit"])){
@@ -28,7 +28,7 @@
             $stmt = mysqli_prepare($conn, "INSERT INTO students(name,roll,address) VALUES(?,?, ?)");
             mysqli_stmt_bind_param($stmt, "sss", $name, $roll, $address);
             if(mysqli_stmt_execute($stmt)){
-                echo "New Record Inserted Successfuly";
+                echo "New Record Inserted Successfully";
             } 
             else {
                 echo "Unable to Insert Data";

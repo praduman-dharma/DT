@@ -11,12 +11,12 @@
     // echo "Rest of the code";
 
     # Example 2
-    # We can also write above code like below 
+    # We can also write the above code like below
 
-    // if (10>2):                          # first { (curly bracket) replace by :(colon)
+    // if (10>2):                          # first { (curly bracket) is replaced by : (colon)
     //     echo "Yes, It is True 1 <br>";
-    //     echo "Yes, It is True 2 <br>";  # You can write multiple block of statement
-    // endif;                              # and } (ending curly bracket) replace  by endif;
+    //     echo "Yes, It is True 2 <br>";  # You can write many statements
+    // endif;                              # and } (ending curly bracket) is replaced by endif;
 
     // echo "Rest of the code  <br>";
 
@@ -29,11 +29,11 @@
     //     echo "Main 1 <br>";
     //     if (10>5)
     //     {
-    //         echo "Nested Code excuted 1 <br/>";
+    //         echo "Nested Code executed 1 <br/>";
     //     }
     //     if (20>5)
     //     {
-    //         echo "Nested Code excuted 2 <br/>";
+    //         echo "Nested Code executed 2 <br/>";
     //     }
     // }
     
@@ -45,20 +45,20 @@
     // echo "Rest of the code";
 
 
-    # Example 2 - Example 1 in return in another format
+    # Example 2 - Example 1 written in another format
     
     if (10>5):                         
-        echo "Main 1 </br>";
-        if (10>2):                     # first { (curly bracket) replace by :(colon)       
-            echo "Nested code excuted 1 </br>";
-        endif;                         # and } (ending curly bracket)replace  by endif;
+        echo "Main 1 <br>";
+        if (10>2):                     # first { (curly bracket) is replaced by : (colon)       
+            echo "Nested code executed 1 <br>";
+        endif;                         # and } (ending curly bracket) is replaced by endif;
         if(20>5):
-            echo "Nested code excuted 2 </br>";
+            echo "Nested code executed 2 <br>";
         endif;
     endif;
 
     if(10>5):
-        echo "Main 2 </br>";
+        echo "Main 2 <br>";
     endif;
 
     echo "Rest of the code";

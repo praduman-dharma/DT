@@ -42,8 +42,8 @@
     // if ((5 > 3) || (5 < 3))       # OR
     // if ((5 > 3) or (5 < 3))
     // if ((5 > 3) xor (5 > 3))      # XOR
-    // if (!(5 > 3))                 # NOT - condition true hoga to false,
-    // if (!(5 < 3))                 #       condition false hoga to true
+    // if (!(5 > 3))                 # NOT - changes true to false
+    // if (!(5 < 3))                 #       and false to true
     if ((5 > 3) && (5 > 2))          # AND
     {
         echo "Condition is True <br>";

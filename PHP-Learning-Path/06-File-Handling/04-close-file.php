@@ -3,9 +3,9 @@
 
 ## fclose()
 
-// fclose() function isused to close an open file. Closing the file frees up the resources connected with that file.
+// The fclose() function closes an open file and frees the resources connected with it.
 
-// This function returns True if the file was closed successfully and False otherwise.
+// It returns true if the file was closed and false otherwise.
 
 // Syntax : fclose($file_handle);
 // Ex : fclose($handle);

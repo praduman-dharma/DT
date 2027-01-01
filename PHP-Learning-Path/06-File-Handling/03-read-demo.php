@@ -3,13 +3,14 @@
 
 // $handle = fopen(__DIR__ . "/sample-files/Paragraph.txt","r");
 $handle = fopen(__DIR__ . "/sample-files/Text.txt","r");
-// echo fgets($handle);     // It's only reads the first line.
-                         // agar aapko ko dusra phir tishra line read karvana he to
-                         // aapko loop use karna padega.
+// echo fgets($handle);     // It reads only the first line.
+                            // To read the second, third and other lines, use a loop.
 
-// feof($handle) >> jab file ke end me pahoch jayenge to ye function true return karega.
+// feof($handle) >> this function returns true when we reach the end of the file.
 
 while(!feof($handle)){
     $data = fgets($handle);
     echo $data . "<br>";
 }
+
+fclose($handle);
