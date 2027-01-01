@@ -1,6 +1,6 @@
 # PHP Learning Path - Comprehensive Training Structure
 
-A progressive PHP learning guide that organizes the examples from the original `PHP` folder by topic and learning order. The path currently contains 194 PHP examples, alongside HTML forms, sample data, and project assets.
+A progressive PHP learning guide that organizes the examples from the original `PHP` folder by topic and learning order. The path currently contains 180 PHP examples, alongside HTML forms, sample data, and project assets.
 
 ## 📚 Complete Learning Structure (15 Modules)
 
@@ -15,7 +15,7 @@ Master the basic building blocks of PHP programming.
 Learn to create dynamic web applications with PHP.
 
 - **04-HTML-and-Forms/** — Mixing HTML with PHP, form processing
-- **07-Form-Processing/** — Advanced form handling with validation and file uploads
+- **07-Form-Processing/** — Form validation and image upload
 - **10-Sessions-and-Cookies/** — User state management
 - **11-Email-Functionality/** — Sending emails from PHP applications
 
@@ -77,7 +77,7 @@ Industrial-strength PHP development.
 09-Database-Integration/
     └─ 01 (Setup) → 02 (Basics) → 03 (CRUD)
 07-Form-Processing/
-    └─ 01 (Basic Forms) → 02 (File Upload) → 03 (Validation)
+    └─ 01 (Form Validation) → 02 (Image Upload)
 ```
 
 ### Week 8: Advanced Topics
@@ -108,7 +108,7 @@ Industrial-strength PHP development.
 | **04-HTML-and-Forms** | Web integration | HTML forms, GET/POST data |
 | **05-OOP** | Object-oriented design | Classes, inheritance, polymorphism |
 | **06-File-Handling** | File I/O operations | Open, read, write, close files |
-| **07-Form-Processing** | Advanced forms | Validation, file uploads, security |
+| **07-Form-Processing** | Advanced forms | Validation, image upload |
 | **08-Regular-Expressions** | Pattern matching | Regex syntax, validation |
 | **09-Database-Integration** | MySQL integration | Connection, queries, CRUD |
 | **10-Sessions-and-Cookies** | User state | Session management, authentication |
@@ -207,7 +207,7 @@ Start this in the `PHP-Learning-Path` folder and open, for example, `http://loca
 
 ## 📖 Content Summary
 
-- **194 PHP examples** organized by topic
+- **180 PHP examples** organized by topic
 - **15 progressive modules** from basics to REST APIs
 - **Real-world examples** including login systems and CRUD apps
 - **Database integration** with MySQL
@@ -270,9 +270,8 @@ PHP-Learning-Path/
 │   └── sample-files/
 │
 ├── 07-Form-Processing/
-│   ├── 01-Basic-Forms/
-│   ├── 02-File-Upload/
-│   └── 03-Form-Validation/
+│   ├── 01-Form-Validation/
+│   └── 02-Image-Upload/
 │
 ├── 08-Regular-Expressions/
 │

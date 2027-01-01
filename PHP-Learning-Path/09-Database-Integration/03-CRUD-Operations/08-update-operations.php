@@ -87,7 +87,7 @@
                     </div>
                     <input type="hidden" name="id" value="<?php echo isset($row['id']) ? (int)$row['id'] : ''; ?>">
                     <button type="submit" class="btn btn-success" name="update">Update</button>
-                    <button type="submit" class="btn btn-warning" name="view"><a href="08-crud-advanced.php">View</a></button>
+                    <button type="submit" class="btn btn-warning" name="view"><a href="07-crud-advanced.php">View</a></button>
                 </form>
             </div>
         </div>

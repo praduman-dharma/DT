@@ -8,6 +8,10 @@
 </head>
 <body>
     <?php
+        # Registration with Accepted Terms
+        # The hidden field "submitted" tells us that the form was sent.
+        # An unchecked checkbox is not sent, so isset() shows if the user agreed.
+
         if(isset($_POST["submitted"])){
             if(!isset($_POST["agree"])){
                 echo "<p> You have not accepted our terms of service</p>";
@@ -15,7 +19,7 @@
                 echo "<h2>Thank you " . $_POST["firstname"] . "</h2>";
                 echo "<p> You have been registered as </p>" . $_POST["firstname"] . " " . $_POST["lastname"];
 
-                // echo '<p>Go <a href="11-user-registration.php">back</a> to the form</p>';
+                // echo '<p>Go <a href="03-user-registration.php">back</a> to the form</p>';
             }
         } else {
     ?>

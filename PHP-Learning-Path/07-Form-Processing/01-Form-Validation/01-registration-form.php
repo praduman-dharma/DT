@@ -10,7 +10,7 @@
     <?php
         # Registration Form
         # This page only shows the form.
-        # The data is sent to 02-registration-processing.php, which checks it.
+        # The data is sent to 02-registration-processing.php, which reads it.
         # location[] has [ ] because the user can select many cities.
     ?>
     <h1>Registration Form</h1>

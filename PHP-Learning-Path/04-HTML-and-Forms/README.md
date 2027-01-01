@@ -47,4 +47,4 @@ These first examples print user input directly to stay simple. In a real page us
 
 ## Next Steps
 - **05-Object-Oriented-Programming/** — Structure code with classes
-- **07-Form-Processing/** — Validation and file uploads
+- **07-Form-Processing/** — Validation and image upload

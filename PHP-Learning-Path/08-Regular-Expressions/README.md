@@ -13,7 +13,7 @@ The first two examples have their `echo` line commented out. Remove the `//` to 
 - Check that a phone number has exactly 10 digits
 - Count the vowels in a sentence
 
-You can see regular expressions in real forms in `07-Form-Processing/03-Form-Validation`.
+You can see regular expressions in real forms in `07-Form-Processing/01-Form-Validation`.
 
 ## Next Steps
 - **09-Database-Integration/** — Work with databases

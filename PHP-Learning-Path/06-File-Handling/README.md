@@ -18,4 +18,4 @@ The examples use the text files in `sample-files/`. `05-write-file.php` overwrit
 `__DIR__` is the folder of the current PHP file. `__DIR__ . "/sample-files/Text.txt"` works from wherever you start the script.
 
 ## Next Steps
-- **07-Form-Processing/** — Upload files with a form
+- **07-Form-Processing/** — Upload an image with a form

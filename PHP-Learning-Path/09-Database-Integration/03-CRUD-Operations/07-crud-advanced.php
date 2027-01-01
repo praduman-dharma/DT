@@ -105,7 +105,7 @@
                                     echo "<td>". htmlspecialchars((string)$row["name"]) . "</td>";
                                     echo "<td>". htmlspecialchars((string)$row["roll"]) . "</td>";
                                     echo "<td>". htmlspecialchars((string)$row["address"]) . "</td>";
-                                    echo '<td><form action="09-update-operations.php" method="post">
+                                    echo '<td><form action="08-update-operations.php" method="post">
                                             <input type="hidden" name="id" value='. $row['id'].'><input type="submit" class="btn btn-sm btn-warning" name="edit" value="Edit">
                                         </form></td>';
                                     echo '<td><form action="" method="post">

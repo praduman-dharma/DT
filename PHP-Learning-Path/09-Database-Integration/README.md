@@ -30,11 +30,10 @@ On PHP 8.1 and later a failed query stops the script with an exception, so messa
 - **02-delete-advanced.php** — Delete with a button in each row
 - **03-update-basic.php** — Update a fixed row
 - **04-update-advanced.php** — Edit a row in a form
-- **05-insert-and-delete.php** — Insert and delete on one page (first version)
-- **06-crud-operations.php** — Insert and delete on one page (cleaned up)
-- **07-crud-complete.php** — Update and delete on one page
-- **08-crud-advanced.php** — Full CRUD, with editing on a separate page
-- **09-update-operations.php** — Edit page for 08-crud-advanced.php
+- **05-crud-operations.php** — Insert and delete on one page
+- **06-crud-complete.php** — Update and delete on one page
+- **07-crud-advanced.php** — Full CRUD, with editing on a separate page
+- **08-update-operations.php** — Edit page for 07-crud-advanced.php
 
 ## Key Concepts
 

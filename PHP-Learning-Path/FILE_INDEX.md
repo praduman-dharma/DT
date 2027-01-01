@@ -559,58 +559,32 @@ sample-files/ folder
 
 ### 📝 Advanced Form Handling
 
-#### 01-Basic-Forms/
-```
-01-form-template.html
-  TEACHES: Registration form with username and password
-02-basic-form.php
-  TEACHES: Check the submitted password
-03-checkbox-form.html
-  TEACHES: Checkboxes
-04-checkbox-processing.php
-  TEACHES: Read checkboxes
-05-isset-validation.php
-  TEACHES: Check whether a variable is set with isset()
-06-radio-form.html
-  TEACHES: Radio buttons
-07-radio-processing.php
-  TEACHES: Read a radio button
-08-multi-field-form.html
-  TEACHES: Form with several fields and a listbox
-09-multi-field-processing.php
-  TEACHES: Loop over all submitted data
-10-same-page-form.php
-  TEACHES: Show and process a form on the same page
-11-user-registration.php
-  TEACHES: Registration with accepted terms
-```
+Read `04-HTML-and-Forms/02-Form-Handling` first. It teaches how to read each form field.
 
-#### 02-File-Upload/
-```
-01-file-upload-form.html
-  TEACHES: File upload form
-02-file-upload.php
-  TEACHES: Save the uploaded file
-03-image-upload.php
-  TEACHES: Upload an image on the same page
-```
-
-#### 03-Form-Validation/
+#### 01-Form-Validation/
 ```
 01-registration-form.php
   TEACHES: Registration form with different input types
 02-registration-processing.php
   TEACHES: Read the registration form
-03-email-validation.php
+03-user-registration.php
+  TEACHES: Registration with accepted terms
+04-email-validation.php
   TEACHES: Validate an email with filter_var()
-04-form-validation.php
+05-form-validation.php
   TEACHES: Validate name, email and password (regex)
-05-registration-validation.php
+06-registration-validation.php
   TEACHES: Validate every field of a registration form
-06-registration-with-cookies.php
+07-registration-with-cookies.php
   TEACHES: Same form, values stored in cookies
 style.css
-  TEACHES: Styles for 05 and 06
+  TEACHES: Styles for 06 and 07
+```
+
+#### 02-Image-Upload/
+```
+01-image-upload.php
+  TEACHES: Upload an image and show it on the same page
 ```
 
 ---
@@ -665,16 +639,14 @@ Import `setup.sql` first. It creates the databases and tables.
   TEACHES: Update a fixed row
 04-update-advanced.php
   TEACHES: Edit a row in a form
-05-insert-and-delete.php
-  TEACHES: Insert and delete on one page (first version)
-06-crud-operations.php
-  TEACHES: Insert and delete on one page (cleaned up)
-07-crud-complete.php
+05-crud-operations.php
+  TEACHES: Insert and delete on one page
+06-crud-complete.php
   TEACHES: Update and delete on one page
-08-crud-advanced.php
+07-crud-advanced.php
   TEACHES: Full CRUD, with editing on a separate page
-09-update-operations.php
-  TEACHES: Edit page for 08-crud-advanced.php
+08-update-operations.php
+  TEACHES: Edit page for 07-crud-advanced.php
 ```
 
 ---
@@ -901,22 +873,10 @@ See `15-REST-API/README.md` for request examples.
 
 #### GSPHPTutorial/
 ```
-01-connect-and-select.php
-  TEACHES: Connect and select rows
-02-display-in-table.php
+01-display-in-table.php
   TEACHES: Show rows in an HTML table
-03-empty-result.php
+02-empty-result.php
   TEACHES: Handle a query without results
-04-insert-data.php
-  TEACHES: Insert a fixed row
-05-insert-advanced.php
-  TEACHES: Insert form data
-06-retrieve-insert.php
-  TEACHES: Insert and show data on one page
-07-delete-data.php
-  TEACHES: Delete a fixed row
-08-delete-advanced.php
-  TEACHES: Delete with a button in each row
 ```
 
 ---
